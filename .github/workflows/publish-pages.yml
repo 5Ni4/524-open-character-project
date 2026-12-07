@@ -80,11 +80,13 @@ jobs:
           for page in ('site/index.html', 'site/works/index.html'):
               assert 'href="/wallpapers/"' in pathlib.Path(page).read_text()
           print(f'Validated {len(wallpapers.downloads)} wallpapers, previews and navigation.')
-          for page in ('site/index.html', 'site/works/index.html', 'site/wallpapers/index.html'):
+          for page in ('site/index.html', 'site/works/index.html', 'site/wallpapers/index.html', 'site/privacy/index.html'):
               html = pathlib.Path(page).read_text()
-              assert html.count('src="/analytics.js"') == 1, page
-              assert 'href="/privacy/"' in html, page
-          assert pathlib.Path('site/privacy/index.html').is_file()
+              assert html.count('src="/analytics.js?v=consent-20261208"') == 1, page
+              assert 'href="/analytics.css"' in html, page
+              if page != 'site/privacy/index.html':
+                  assert 'href="/privacy/"' in html, page
+                  assert 'href="/privacy/#analytics-settings"' in html, page
           PY
 
       - name: Publish to the existing Cloudflare Pages project
@@ -116,6 +118,7 @@ jobs:
             ['/works/', 'site/works/index.html'],
             ['/app.js', 'site/app.js'],
             ['/analytics.js', 'site/analytics.js'],
+            ['/analytics.css', 'site/analytics.css'],
             ['/privacy/', 'site/privacy/index.html'],
             ['/styles.css', 'site/styles.css'],
             ['/wallpapers/', 'site/wallpapers/index.html'],
