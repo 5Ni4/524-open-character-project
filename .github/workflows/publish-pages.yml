@@ -86,7 +86,8 @@ jobs:
               assert 'href="/analytics.css"' in html, page
               if page != 'site/privacy/index.html':
                   assert 'href="/privacy/"' in html, page
-                  assert 'href="/privacy/#analytics-settings"' in html, page
+              else:
+                  assert 'id="analytics-settings"' in html, page
           PY
 
       - name: Publish to the existing Cloudflare Pages project
