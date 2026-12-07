@@ -43,6 +43,7 @@ jobs:
           node --check site/app.js
           python3 - <<'PY'
           import json, pathlib, re
+          from html.parser import HTMLParser
           config = json.loads(pathlib.Path('wrangler.jsonc').read_text())
           assert config['name'] == '524-open-character-project'
           assert config['pages_build_output_dir'] == './site'
@@ -53,6 +54,31 @@ jobs:
           assert pathlib.Path('site/works/index.html').is_file()
           assert pathlib.Path('functions/api/works.js').is_file()
           print(f'Validated {len(works)} unique works and the gallery page.')
+
+          class WallpaperAssets(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.downloads = []
+                  self.previews = []
+
+              def handle_starttag(self, tag, attributes):
+                  attrs = dict(attributes)
+                  if tag == 'a' and 'download' in attrs:
+                      self.downloads.append(attrs['href'])
+                  if tag == 'img' and attrs.get('src', '').startswith('/assets/wallpapers/'):
+                      self.previews.append(attrs['src'])
+
+          wallpapers = WallpaperAssets()
+          wallpapers.feed(pathlib.Path('site/wallpapers/index.html').read_text())
+          assert wallpapers.downloads and len(wallpapers.downloads) == len(set(wallpapers.downloads))
+          assert len(wallpapers.previews) == len(set(wallpapers.previews))
+          assert set(wallpapers.previews) == {url.removesuffix('.png') + '.webp' for url in wallpapers.downloads}
+          for url in wallpapers.downloads + wallpapers.previews:
+              assert re.fullmatch(r'/assets/wallpapers/[a-z0-9-]+\.(?:png|webp)', url), url
+              assert pathlib.Path('site' + url).is_file(), url
+          for page in ('site/index.html', 'site/works/index.html'):
+              assert 'href="/wallpapers/"' in pathlib.Path(page).read_text()
+          print(f'Validated {len(wallpapers.downloads)} wallpapers, previews and navigation.')
           PY
 
       - name: Publish to the existing Cloudflare Pages project
@@ -79,15 +105,25 @@ jobs:
           import fs from 'node:fs';
           import { setTimeout } from 'node:timers/promises';
           const origin = 'https://524-open-character-project.pages.dev';
-          const files = [['/', 'site/index.html'], ['/works/', 'site/works/index.html'], ['/app.js', 'site/app.js'], ['/styles.css', 'site/styles.css']];
+          const files = [
+            ['/', 'site/index.html'],
+            ['/works/', 'site/works/index.html'],
+            ['/app.js', 'site/app.js'],
+            ['/styles.css', 'site/styles.css'],
+            ['/wallpapers/', 'site/wallpapers/index.html'],
+            ['/wallpapers.css', 'site/wallpapers.css'],
+            ...fs.readdirSync('site/assets/wallpapers').map(name => [
+              `/assets/wallpapers/${name}`, `site/assets/wallpapers/${name}`,
+            ]),
+          ];
           let lastFailure;
           for (let attempt = 0; attempt < 6; attempt++) {
             try {
               for (const [url, path] of files) {
                 const response = await fetch(`${origin}${url}?verify=${process.env.GITHUB_SHA}-${attempt}`, { signal: AbortSignal.timeout(15000) });
-                if (!response.ok || await response.text() !== fs.readFileSync(path, 'utf8')) throw new Error(`${url} has not updated to this revision.`);
+                if (!response.ok || !Buffer.from(await response.arrayBuffer()).equals(fs.readFileSync(path))) throw new Error(`${url} has not updated to this revision.`);
               }
-              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published and verified the top page, gallery, JavaScript and CSS at ${origin}/works/\n`);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published and verified the top page, work gallery, wallpaper downloads, JavaScript and CSS at ${origin}/works/\n`);
               process.exit(0);
             } catch (error) {
               lastFailure = error;

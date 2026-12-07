@@ -1,0 +1,101 @@
+.wallpaper-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  margin-bottom: clamp(58px, 8vw, 92px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ddf5fa;
+}
+
+.wallpaper-teaser-copy { padding: clamp(24px, 5vw, 52px); }
+.wallpaper-teaser h2,
+.wallpaper-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 54px);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -.06em;
+}
+
+.wallpaper-teaser p {
+  margin: 12px 0 20px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.wallpaper-teaser img,
+.wallpaper-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wallpaper-heading { padding: clamp(24px, 5vw, 54px) 0 28px; }
+.wallpaper-heading p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.wallpaper-heading .wallpaper-format {
+  margin-top: 6px;
+  color: #496466;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 30px);
+  margin-top: 0;
+  margin-bottom: clamp(44px, 8vw, 78px);
+  padding: 0;
+  list-style: none;
+}
+
+.wallpaper-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.wallpaper-card-copy {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 16px 18px;
+}
+
+.wallpaper-card h2 {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.wallpaper-card .wallpaper-download,
+.wallpaper-teaser .button {
+  min-height: 44px;
+  gap: 8px;
+  padding-inline: 16px;
+  font-size: 13px;
+}
+
+.wallpaper-card .wallpaper-download:focus-visible,
+.wallpaper-teaser .button:focus-visible {
+  outline: 3px solid var(--cyan-dark);
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .wallpaper-teaser,
+  .wallpaper-grid { grid-template-columns: 1fr; }
+  .wallpaper-page .main-nav a:nth-child(2) { display: inline; }
+}
