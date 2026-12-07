@@ -4,6 +4,7 @@
   const disableKey = 'ga-disable-' + measurementId;
   const isProduction = location.origin === 'https://524-open-character-project.pages.dev';
   const settings = document.getElementById('analytics-settings');
+  const status = settings?.querySelector('[role="status"]');
   const browserOptOut = navigator.globalPrivacyControl === true;
   const actions = `
     <div class="analytics-actions">
@@ -11,8 +12,6 @@
       <button type="button" data-analytics-choice="granted">許可する</button>
     </div>`;
   let tagLoaded = false;
-  let banner;
-  let status;
 
   function savedChoice() {
     try {
@@ -66,25 +65,10 @@
     if (isProduction && !allowed) removeAnalyticsCookies();
     if (!window[disableKey] && !tagLoaded) loadAnalytics();
 
-    if (settings) {
+    if (status) {
       status.textContent = browserOptOut
         ? 'ブラウザの設定により、アクセス解析は無効です。'
         : allowed ? 'アクセス解析を許可しています。' : 'アクセス解析は無効です。';
-    } else if (choice === null && !browserOptOut && !banner?.isConnected) {
-      banner = document.createElement('section');
-      banner.className = 'analytics-banner';
-      banner.setAttribute('aria-labelledby', 'analytics-banner-title');
-      banner.innerHTML = `
-        <div class="analytics-banner-copy">
-          <h2 id="analytics-banner-title">アクセス解析について</h2>
-          <p>サイトの改善のため、Google アナリティクスによる閲覧の計測を許可しますか？ <a href="/privacy/">プライバシー</a></p>
-          <p class="analytics-notice" role="status"></p>
-        </div>
-        ${actions}`;
-      banner.addEventListener('click', choose);
-      document.body.append(banner);
-    } else if (choice !== null || browserOptOut) {
-      banner?.remove();
     }
   }
 
@@ -95,11 +79,7 @@
       localStorage.setItem(consentKey, choice);
     } catch {
       applyChoice(null);
-      if (settings) {
-        status.textContent = '選択を保存できません。このページではアクセス解析を停止しています。';
-      } else {
-        banner.querySelector('.analytics-notice').textContent = '選択を保存できません。このページではアクセス解析を停止しています。';
-      }
+      status.textContent = '選択を保存できません。このページではアクセス解析を停止しています。';
       return;
     }
     applyChoice(choice);
@@ -107,7 +87,6 @@
 
   if (settings) {
     settings.insertAdjacentHTML('beforeend', actions);
-    status = settings.querySelector('[role="status"]');
     settings.querySelector('[data-analytics-choice="granted"]').disabled = browserOptOut;
     settings.addEventListener('click', choose);
     settings.hidden = false;
