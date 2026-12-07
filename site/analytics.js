@@ -13,16 +13,12 @@
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   });
+  gtag('set', 'page_location', location.origin + location.pathname);
+  gtag('set', 'page_referrer', document.referrer ? new URL(document.referrer).origin : '');
   gtag('js', new Date());
   gtag('config', measurementId, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    send_page_view: false,
-  });
-  gtag('event', 'page_view', {
-    send_to: measurementId,
-    page_location: location.origin + location.pathname,
-    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
   });
 
   const tag = document.createElement('script');
