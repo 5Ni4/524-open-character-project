@@ -57,10 +57,41 @@ button { color: inherit; }
 .weather-switch legend { padding: 0; margin-bottom: 7px; font-size: 12px; font-weight: 800; }
 .weather-options { display: flex; flex-wrap: wrap; gap: 4px; }
 .weather-options label { position: relative; cursor: pointer; }
-.weather-options span { display: grid; min-width: 48px; min-height: 44px; padding: 0 9px; place-items: center; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 700; }
-.weather-options label:hover span { border-color: var(--cyan-dark); }
-.weather-options input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--white); }
-.weather-options input:focus-visible + span { outline: 2px solid var(--cyan-dark); outline-offset: 3px; }
+.weather-option {
+  position: relative;
+  display: flex;
+  min-width: 50px;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.weather-option img { display: block; }
+.weather-options label:hover .weather-option { border-color: var(--cyan-dark); }
+.weather-options input:checked + .weather-option { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.weather-options input:focus-visible + .weather-option { outline: 2px solid var(--cyan-dark); outline-offset: 3px; }
+.weather-options :is([value="snowy"], [value="rainy"]) + .weather-option img { transform: translateY(-3px); }
+.weather-options :is([value="snowy"], [value="rainy"]) + .weather-option::before {
+  position: absolute;
+  top: 23px;
+  left: calc(50% - 6px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #4093c4;
+  box-shadow: 5px 2px #4093c4, 10px 0 #4093c4;
+  content: "";
+}
+.weather-options [value="rainy"] + .weather-option::before { width: 2px; height: 5px; transform: skewX(-20deg); }
+.weather-options input:checked + .weather-option::before { background: #9cdbfa; box-shadow: 5px 2px #9cdbfa, 10px 0 #9cdbfa; }
 [data-weather="cloudy"] { --weather-paper: #f0f3f7; }
 [data-weather="cloudy"] .hero { background-color: #e4e9f2; }
 [data-weather="snowy"] { --weather-paper: #f8faff; }
@@ -94,6 +125,8 @@ button { color: inherit; }
 
 .section-wrap { width: min(1080px, calc(100% - 48px)); margin-right: auto; margin-left: auto; }
 .news-section { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(24px, 5vw, 64px); margin-bottom: 48px; padding: 16px clamp(16px, 4vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.heading-with-icon { display: flex; align-items: center; gap: 6px; }
+.heading-with-icon img { flex: 0 0 auto; }
 .news-section h2 { margin: 9px 0 0; font-size: 19px; line-height: 1.5; }
 .news-list { margin: 0; padding: 0; list-style: none; }
 .news-list li { display: grid; grid-template-columns: 6em minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 9px 0; font-size: 14px; line-height: 1.6; }
