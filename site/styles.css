@@ -237,9 +237,6 @@ button { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-.gallery-category-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
-.gallery-category-link { display: inline-flex; min-height: 42px; align-items: center; padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 14px; font-weight: 700; text-decoration: none; }
-.gallery-category-link:hover { border-color: var(--cyan-dark); color: var(--cyan-dark); }
 .gallery-preview-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 28px; }
 .gallery-preview-footer p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .gallery-preview-footer .button { flex-shrink: 0; gap: 0; font-size: 14px; }

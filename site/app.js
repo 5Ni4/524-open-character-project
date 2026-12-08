@@ -1151,20 +1151,6 @@ function previewItems(items) {
   return [...selected, ...items.filter((item) => !selected.includes(item))].slice(0, 3);
 }
 
-function updateGalleryLinks() {
-  const categoryLinks = document.querySelector("#category-links");
-  if (!categoryLinks) return;
-  categoryLinks.replaceChildren();
-  galleryCategories.forEach((category) => {
-    if (!state.items.some((item) => item.category === category)) return;
-    const link = document.createElement("a");
-    link.className = "gallery-category-link";
-    link.href = `/works/?category=${encodeURIComponent(category)}`;
-    link.textContent = category;
-    categoryLinks.append(link);
-  });
-}
-
 function updateGalleryQuery() {
   if (isGalleryPreview || !window.history?.replaceState) return;
   const params = new URLSearchParams();
@@ -1236,7 +1222,6 @@ function renderWorks() {
     loadMoreButton.disabled = state.loading;
     loadMoreButton.textContent = state.loading ? "読み込み中…" : "もっとみる";
   }
-  updateGalleryLinks();
   updateCarouselControls();
   loadXEmbeds();
 }
