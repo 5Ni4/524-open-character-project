@@ -23,13 +23,13 @@
     <title>524のひみつ基地</title>
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
     <link rel="preconnect" href="https://platform.twitter.com" />
-    <link rel="stylesheet" href="/styles.css?v=weather-button-20261208" />
+    <link rel="stylesheet" href="/styles.css?v=work-links-20261208" />
     <link rel="stylesheet" href="/wallpapers.css?v=navy-weather-20261208" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
     <script src="/news.js" defer></script>
     <script src="/weather.js?v=weather-button-20261208" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
-    <script src="/app.js?v=gallery-filters-20261208" defer></script>
+    <script src="/app.js?v=work-links-20261208" defer></script>
   </head>
   <body data-weather="sunny">
     <a class="skip-link" href="#works">作品一覧へ</a>
@@ -108,25 +108,15 @@
         <div class="section-heading">
           <div>
             <p class="section-kicker">みんなの創作が集まる場所</p>
-            <h2 id="works-title" class="heading-with-icon"><img src="/assets/mizuiro-icons/07-gallery-C.webp" alt="" width="34" height="34" loading="lazy" />みんなの作品</h2>
+            <div class="works-heading-row">
+              <h2 id="works-title" class="heading-with-icon"><img src="/assets/mizuiro-icons/07-gallery-C.webp" alt="" width="34" height="34" loading="lazy" />みんなの作品</h2>
+              <a class="works-all-link" href="/works/">すべてみる <span aria-hidden="true">→</span></a>
+            </div>
             <p class="section-description">イラストも、グッズも、物語も。それぞれの「524」をのぞいてみよう。</p>
           </div>
-
         </div>
         <div class="gallery-status" id="gallery-status" role="status" aria-live="polite"></div>
-        <div class="tweet-carousel" role="region" aria-roledescription="カルーセル" aria-labelledby="works-title">
-          <div class="works-grid tweet-carousel-track" id="works-grid" data-mode="preview" aria-busy="true" tabindex="0" aria-label="Xの作品投稿" aria-describedby="carousel-help"></div>
-          <div class="gallery-preview-footer">
-            <div class="carousel-navigation">
-              <p id="carousel-help">横にスワイプしてみる</p>
-              <div class="carousel-controls" role="group" aria-label="投稿の切り替え">
-                <button type="button" id="carousel-prev" aria-label="前の投稿へ" aria-controls="works-grid" disabled><span class="carousel-button-label">前へ</span><span class="carousel-button-arrow" aria-hidden="true">←</span></button>
-                <button type="button" id="carousel-next" aria-label="次の投稿へ" aria-controls="works-grid" disabled><span class="carousel-button-label">次へ</span><span class="carousel-button-arrow" aria-hidden="true">→</span></button>
-              </div>
-            </div>
-            <a class="button button-primary" href="/works/">作品をすべて見る</a>
-          </div>
-        </div>
+        <div class="works-grid" id="works-grid" data-mode="preview" aria-busy="true"></div>
       </section>
 
       <section class="section-wrap line-invite" aria-labelledby="line-invite-title">

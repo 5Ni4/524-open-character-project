@@ -8,8 +8,6 @@ const form = document.querySelector("#submission-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = document.querySelector("#submit-button");
 const isGalleryPreview = grid?.dataset.mode === "preview";
-const carouselPrevious = document.querySelector("#carousel-prev");
-const carouselNext = document.querySelector("#carousel-next");
 const galleryCategories = ["イラスト・画像", "設定・アイデア", "グッズ", "写真・実物", "その他"];
 const initialParams = new URLSearchParams(window.location?.search || "");
 
@@ -1021,20 +1019,6 @@ function safeXPostUrl(value) {
 
 const CODE_ADDED_NORMALIZED_POST_URLS = new Set(CODE_ADDED_WORKS.map((item) => safeXPostUrl(item.post_url)));
 
-function safeXProfileUrl(value) {
-  if (!value) return "";
-  try {
-    const url = new URL(value);
-    const host = url.hostname.toLowerCase();
-    if (!new Set(["x.com", "www.x.com", "twitter.com", "www.twitter.com"]).has(host)) return "";
-    const segments = url.pathname.split("/").filter(Boolean);
-    if (segments.length !== 1 || segments[0].toLowerCase() === "i") return "";
-    return `https://x.com/${segments[0]}`;
-  } catch {
-    return "";
-  }
-}
-
 function emptyState(title, message, withLink = false) {
   const wrapper = document.createElement("div");
   wrapper.className = "empty-state";
@@ -1057,162 +1041,50 @@ function emptyState(title, message, withLink = false) {
   return wrapper;
 }
 
-function formatDate(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "short", day: "numeric" }).format(date);
-}
-
 function workImageUrl(value) {
   if (typeof value !== "string" || !value.startsWith("/assets/")) return "";
   const url = new URL(value, location.origin);
   return url.origin === location.origin && url.pathname.startsWith("/assets/") ? url.href : "";
 }
 
-function workPostEmbed(postUrl) {
-  const embed = document.createElement("div");
-  embed.className = "tweet-shell";
-  embed.dataset.postId = postUrl.split("/").pop();
-  const target = document.createElement("div");
-  target.className = "tweet-embed";
-  const fallback = document.createElement("a");
-  fallback.className = "tweet-fallback";
-  fallback.href = postUrl;
-  fallback.target = "_blank";
-  fallback.rel = "noopener noreferrer";
-  fallback.textContent = "Xで投稿を見る";
-  embed.append(target, fallback);
-  return embed;
-}
-
-function openWorkPost(item, postUrl) {
-  const dialog = document.createElement("dialog");
-  dialog.className = "work-post-dialog";
-  const title = document.createElement("h2");
-  title.textContent = item.title || "作品の投稿";
-  dialog.setAttribute("aria-label", title.textContent);
-  const close = document.createElement("button");
-  close.className = "work-post-close";
-  close.type = "button";
-  close.textContent = "閉じる";
-  close.addEventListener("click", () => dialog.close());
-  const header = document.createElement("header");
-  header.append(title, close);
-  const embed = workPostEmbed(postUrl);
-  dialog.append(header, embed);
-  dialog.addEventListener("close", () => dialog.remove(), { once: true });
-  document.body.append(dialog);
-  dialog.showModal();
-  renderXEmbed(embed);
-}
-
-function addWorkImage(card, item, postUrl, imageUrl) {
-  card.classList.add("work-card--image");
-  const button = document.createElement("button");
-  button.className = "work-image-button";
-  button.type = "button";
-  button.setAttribute("aria-haspopup", "dialog");
-  button.setAttribute("aria-label", `${item.title || "作品"}の投稿を開く`);
-  const image = document.createElement("img");
-  image.src = imageUrl;
-  image.alt = item.preview_alt || item.title || "";
-  image.loading = "lazy";
-  image.decoding = "async";
-  button.append(image);
-  button.addEventListener("click", () => openWorkPost(item, postUrl));
-
-  const preview = document.createElement("div");
-  preview.className = "work-image-preview";
-  const author = document.createElement("button");
-  author.className = "work-preview-author";
-  author.type = "button";
-  author.textContent = item.creator_name || "作品の投稿";
-  author.setAttribute("aria-label", `${item.creator_name || "作者"}の投稿を開く`);
-  author.setAttribute("aria-haspopup", "dialog");
-  author.addEventListener("click", () => openWorkPost(item, postUrl));
-  const embed = workPostEmbed(postUrl);
-  preview.append(author, embed);
-  card.append(button, preview);
-
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-  card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && canHover.matches) renderXEmbed(embed);
-  });
-  card.addEventListener("focusin", () => {
-    if (canHover.matches) renderXEmbed(embed);
-  });
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") preview.hidden = true;
-  });
-  card.addEventListener("pointerleave", () => { preview.hidden = false; });
-  card.addEventListener("focusout", (event) => {
-    if (!card.contains(event.relatedTarget)) preview.hidden = false;
-  });
-  image.addEventListener("error", () => {
-    const fallback = addWorkCard(item, false);
-    card.replaceWith(fallback);
-    renderXEmbed(fallback.querySelector(".tweet-shell"));
-  }, { once: true });
-}
-
-function addWorkCard(item, allowImage = true) {
+function addWorkCard(item) {
   const postUrl = safeXPostUrl(item.post_url);
   if (!postUrl) return null;
 
   const card = document.createElement("article");
   card.className = "work-card";
-  if (isGalleryPreview) {
-    card.setAttribute("role", "group");
-    card.setAttribute("aria-roledescription", "スライド");
-    card.setAttribute("aria-label", item.title || "Xの作品投稿");
-  }
-  card.dataset.category = typeof item.category === "string" ? item.category : "その他";
-  card.dataset.search = [item.title, item.creator_name, item.comment, item.category].filter(Boolean).join(" ").toLocaleLowerCase("ja");
+  const link = document.createElement("a");
+  link.className = "work-card-link";
+  link.href = postUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
 
-  const imageUrl = allowImage && workImageUrl(item.preview_image);
+  const imageUrl = workImageUrl(item.preview_image);
   if (imageUrl) {
-    addWorkImage(card, item, postUrl, imageUrl);
-    return card;
+    const image = document.createElement("img");
+    image.className = "work-card-image";
+    image.src = imageUrl;
+    image.alt = item.preview_alt || "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => image.remove(), { once: true });
+    link.append(image);
   }
 
-  const meta = document.createElement("div");
-  meta.className = "work-card-meta";
-  const category = document.createElement("span");
-  category.className = "category-pill";
-  category.textContent = card.dataset.category;
-  const date = document.createElement("time");
-  date.className = "work-date";
-  const dateValue = item.publishedAt || item.createdAt;
-  if (dateValue) {
-    date.dateTime = dateValue;
-    date.textContent = formatDate(dateValue);
-  }
-  meta.append(category, date);
-
-  const author = document.createElement("p");
-  author.className = "work-author";
-  const dot = document.createElement("span");
-  dot.className = "author-dot";
-  dot.setAttribute("aria-hidden", "true");
-  const profileUrl = safeXProfileUrl(item.creator_url);
-  if (profileUrl && item.creator_name) {
-    const profile = document.createElement("a");
-    profile.href = profileUrl;
-    profile.target = "_blank";
-    profile.rel = "noopener noreferrer";
-    profile.textContent = item.creator_name;
-    author.append(dot, profile);
-  } else {
-    author.append(dot, document.createTextNode(item.creator_name || "作者"));
-  }
-
-  const note = document.createElement("p");
-  note.className = "work-note";
-  note.textContent = item.comment || "";
-  if (!note.textContent) note.hidden = true;
-
-  card.append(meta, author, note, workPostEmbed(postUrl));
+  const caption = document.createElement("div");
+  caption.className = "work-card-caption";
+  const title = document.createElement("h3");
+  title.textContent = (typeof item.title === "string" && item.title.trim()) || "作品を見る";
+  const destination = document.createElement("span");
+  destination.className = "work-card-destination";
+  destination.textContent = "Xで見る";
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = " ↗";
+  destination.append(arrow);
+  caption.append(title, destination);
+  link.append(caption);
+  card.append(link);
   return card;
 }
 
@@ -1245,40 +1117,6 @@ function updateGalleryQuery() {
   window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
 }
 
-function carouselLimit() {
-  return Math.max(0, (grid.scrollWidth || 0) - (grid.clientWidth || 0));
-}
-
-function updateCarouselControls() {
-  if (!isGalleryPreview || !carouselPrevious || !carouselNext) return;
-  const limit = carouselLimit();
-  const left = Math.max(0, grid.scrollLeft || 0);
-  carouselPrevious.disabled = left <= 2 || limit <= 2;
-  carouselNext.disabled = left >= limit - 2 || limit <= 2;
-}
-
-function scrollCarousel(left) {
-  const target = Math.max(0, Math.min(left, carouselLimit()));
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (grid.scrollTo) {
-    grid.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
-  } else {
-    grid.scrollLeft = target;
-  }
-  updateCarouselControls();
-}
-
-function moveCarousel(direction) {
-  if (!isGalleryPreview) return;
-  const left = grid.scrollLeft || 0;
-  const start = grid.getBoundingClientRect().left;
-  const positions = Array.from(grid.children, (card) => card.getBoundingClientRect().left - start + left);
-  const next = direction > 0
-    ? positions.find((position) => position > left + 4) ?? carouselLimit()
-    : positions.reverse().find((position) => position < left - 4) ?? 0;
-  scrollCarousel(next <= 4 ? 0 : next);
-}
-
 function renderWorks() {
   const matchingItems = visibleItems();
   const items = isGalleryPreview ? previewItems(matchingItems) : matchingItems;
@@ -1307,70 +1145,6 @@ function renderWorks() {
     loadMoreButton.disabled = state.loading;
     loadMoreButton.textContent = state.loading ? "読み込み中…" : "もっとみる";
   }
-  updateCarouselControls();
-  loadXEmbeds();
-}
-
-let widgetLoading;
-function getXWidgets() {
-  if (window.twttr?.widgets?.createTweet) return Promise.resolve(window.twttr.widgets);
-  if (widgetLoading) return widgetLoading;
-  widgetLoading = new Promise((resolve) => {
-    const script = document.createElement("script");
-    script.src = "https://platform.twitter.com/widgets.js";
-    script.async = true;
-    script.charset = "utf-8";
-    script.onload = () => resolve(window.twttr?.widgets?.createTweet ? window.twttr.widgets : null);
-    script.onerror = () => resolve(null);
-    document.head.append(script);
-  });
-  return widgetLoading;
-}
-
-async function renderXEmbed(shell) {
-  if (!shell.isConnected || shell.dataset.embedState) return;
-  shell.dataset.embedState = "loading";
-  const widgets = await getXWidgets();
-  if (!shell.isConnected) return;
-  const target = shell.querySelector(".tweet-embed");
-  const fallback = shell.querySelector(".tweet-fallback");
-  try {
-    const tweet = widgets && await widgets.createTweet(shell.dataset.postId, target, {
-      lang: "ja",
-      dnt: true,
-      conversation: "none",
-      align: "center",
-    });
-    if (!shell.isConnected) return;
-    if (tweet) {
-      fallback.hidden = true;
-      shell.dataset.embedState = "ready";
-      shell.classList.add("is-embedded");
-      return;
-    }
-  } catch {
-    // Keep the original post accessible if X cannot render it.
-  }
-  shell.dataset.embedState = "unavailable";
-  shell.classList.add("is-unavailable");
-}
-
-let embedObserver;
-function loadXEmbeds() {
-  embedObserver?.disconnect();
-  const shells = grid.querySelectorAll(".work-card:not(.work-card--image) .tweet-shell[data-post-id]");
-  if (!("IntersectionObserver" in window)) {
-    shells.forEach(renderXEmbed);
-    return;
-  }
-  embedObserver = new window.IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      renderXEmbed(entry.target);
-    });
-  }, { rootMargin: isGalleryPreview ? "400px 240px" : "400px 0px" });
-  shells.forEach((shell) => embedObserver.observe(shell));
 }
 
 async function fetchPage(offset = 0) {
@@ -1397,7 +1171,7 @@ async function fetchPage(offset = 0) {
     state.cmsTotalCount = Math.max(0, Number(data.totalCount || 0) - state.cmsDuplicateCount);
     state.totalCount = state.cmsTotalCount + CODE_ADDED_WORKS.length;
     if (keepExistingCards) {
-      // Keep embeds already loading when no additional CMS source is configured.
+      // Keep the visible cards when no additional CMS source is configured.
       if (loadMoreButton) loadMoreButton.hidden = true;
     } else {
       renderWorks();
@@ -1457,21 +1231,6 @@ async function readConfig() {
   } catch {
     formStatus.textContent = "投稿受付の状態を確認できませんでした。時間をおいて再度お試しください。";
   }
-}
-
-carouselPrevious?.addEventListener("click", () => moveCarousel(-1));
-carouselNext?.addEventListener("click", () => moveCarousel(1));
-if (isGalleryPreview) {
-  grid.addEventListener("scroll", updateCarouselControls, { passive: true });
-  window.addEventListener?.("resize", updateCarouselControls);
-  grid.addEventListener("keydown", (event) => {
-    if (event.target !== grid) return;
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    if (event.key === "Home") scrollCarousel(0);
-    else if (event.key === "End") scrollCarousel(carouselLimit());
-    else moveCarousel(event.key === "ArrowRight" ? 1 : -1);
-  });
 }
 
 filters?.addEventListener("click", (event) => {
