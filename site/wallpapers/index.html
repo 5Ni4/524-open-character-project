@@ -16,13 +16,14 @@
     <link rel="canonical" href="https://524-open-character-project.pages.dev/wallpapers/" />
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
     <link rel="stylesheet" href="/styles.css?v=navy-weather-20261208" />
-    <link rel="stylesheet" href="/wallpapers.css?v=catalog-save-icon-20261208" />
+    <link rel="stylesheet" href="/wallpapers.css?v=back-to-top-20261209" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
+    <script src="/wallpapers.js" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
   </head>
   <body class="gallery-page wallpaper-page">
     <a class="skip-link" href="#wallpaper-list">壁紙一覧へ</a>
-    <header class="site-header">
+    <header class="site-header" id="wallpaper-top" tabindex="-1">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
         <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
         <span class="brand-name">524のひみつ基地</span>
@@ -487,6 +488,11 @@
           </ul>
         </section>
       </section>
+      <div class="section-wrap wallpaper-top-link-wrap">
+        <a class="wallpaper-top-link" href="#wallpaper-top">
+          <span aria-hidden="true">↑</span> ページの先頭へ
+        </a>
+      </div>
     </main>
     <footer class="site-footer">
       <a class="footer-brand" href="/"><img class="brand-icon" src="/assets/favicon-524.png" alt="" /><span>524のひみつ基地</span></a>

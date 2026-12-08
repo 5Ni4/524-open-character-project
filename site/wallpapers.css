@@ -166,3 +166,44 @@
   .wallpaper-teaser,
   .wallpaper-grid { grid-template-columns: 1fr; }
 }
+
+.wallpaper-top-link-wrap { margin-bottom: 24px; }
+
+.wallpaper-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgb(22 38 58 / 18%);
+}
+
+.wallpaper-top-link.is-floating {
+  position: fixed;
+  z-index: 6;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.wallpaper-top-link[hidden] { display: none; }
+
+.wallpaper-top-link:hover {
+  color: var(--ink);
+  background: #ddf5fa;
+}
+
+.wallpaper-top-link:focus-visible {
+  outline: 3px solid var(--cyan-dark);
+  outline-offset: 3px;
+}
+
+.wallpaper-page:has(.wallpaper-top-link.is-floating) .wallpaper-top-link-wrap {
+  margin-bottom: 0;
+}
