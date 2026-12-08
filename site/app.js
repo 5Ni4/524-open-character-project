@@ -1065,7 +1065,7 @@ function addWorkCard(item) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 
-  const imageUrl = workImageUrl(item.preview_image);
+  const imageUrl = isGalleryPreview ? workImageUrl(item.preview_image) : "";
   if (imageUrl) {
     const image = document.createElement("img");
     image.className = "work-card-image";
@@ -1091,6 +1091,7 @@ function addWorkCard(item) {
   caption.append(title, destination);
   link.append(caption);
   card.append(link);
+  if (!isGalleryPreview) card.dataset.postId = postUrl.split("/").pop();
   return card;
 }
 
@@ -1125,12 +1126,128 @@ function updateGalleryQuery() {
   window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
 }
 
+const pendingWorkEmbeds = new Set();
+const MAX_WORK_EMBEDS_LOADING = 3;
+const WORK_EMBED_MARGIN = 100;
+const WORK_EMBED_TIMEOUT = 12000;
+let workEmbedObserver;
+let workWidgetsPromise;
+let workEmbedsAvailable = true;
+let workEmbedsLoading = 0;
+
+function getWorkWidgets() {
+  if (window.twttr?.widgets?.createTweet) return Promise.resolve(window.twttr.widgets);
+  if (!workWidgetsPromise) {
+    workWidgetsPromise = new Promise((resolve) => {
+      const script = document.createElement("script");
+      const finish = (widgets) => {
+        window.clearTimeout(timeout);
+        resolve(widgets?.createTweet ? widgets : null);
+      };
+      const timeout = window.setTimeout(() => {
+        script.remove();
+        finish(null);
+      }, WORK_EMBED_TIMEOUT);
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.onload = () => {
+        if (window.twttr?.widgets?.createTweet) finish(window.twttr.widgets);
+        else if (window.twttr?.ready) window.twttr.ready((api) => finish(api.widgets));
+        else finish(null);
+      };
+      script.onerror = () => finish(null);
+      document.head.append(script);
+    });
+  }
+  return workWidgetsPromise;
+}
+
+function isWorkNearViewport(card) {
+  if (!card.isConnected) return false;
+  const bounds = card.getBoundingClientRect();
+  return bounds.bottom > -WORK_EMBED_MARGIN && bounds.top < window.innerHeight + WORK_EMBED_MARGIN;
+}
+
+async function renderWorkEmbed(card) {
+  const widgets = await getWorkWidgets();
+  if (!widgets) {
+    workEmbedsAvailable = false;
+    workEmbedObserver.disconnect();
+    pendingWorkEmbeds.clear();
+    grid.classList.remove("works-grid--embeds");
+    return;
+  }
+  if (!isWorkNearViewport(card)) {
+    if (card.isConnected) workEmbedObserver.observe(card);
+    return;
+  }
+
+  const fallback = card.querySelector(".work-card-link");
+  const mount = document.createElement("div");
+  mount.className = "work-post-embed is-loading";
+  card.append(mount);
+  let timeout;
+  try {
+    const rendered = await Promise.race([
+      widgets.createTweet(card.dataset.postId, mount, { lang: "ja", dnt: true, align: "center", conversation: "none" }),
+      new Promise((resolve) => { timeout = window.setTimeout(() => resolve(null), WORK_EMBED_TIMEOUT); }),
+    ]);
+    if (rendered && card.isConnected) {
+      card.dataset.postState = "ready";
+      mount.classList.remove("is-loading");
+      if (fallback === document.activeElement) {
+        fallback.addEventListener("blur", () => { fallback.hidden = true; }, { once: true });
+      } else {
+        fallback.hidden = true;
+      }
+      return;
+    }
+  } catch {
+    // The original X link is still available.
+  } finally {
+    window.clearTimeout(timeout);
+  }
+  mount.remove();
+  card.dataset.postState = "unavailable";
+}
+
+function loadVisibleWorkEmbeds() {
+  for (const card of pendingWorkEmbeds) {
+    if (workEmbedsLoading >= MAX_WORK_EMBEDS_LOADING) return;
+    pendingWorkEmbeds.delete(card);
+    if (!isWorkNearViewport(card)) continue;
+    workEmbedObserver.unobserve(card);
+    workEmbedsLoading++;
+    renderWorkEmbed(card).finally(() => {
+      workEmbedsLoading--;
+      loadVisibleWorkEmbeds();
+    });
+  }
+}
+
+function observeWorkEmbeds(cards) {
+  if (isGalleryPreview || !workEmbedsAvailable || !("IntersectionObserver" in window)) return;
+  workEmbedObserver?.disconnect();
+  pendingWorkEmbeds.clear();
+  workEmbedObserver = new IntersectionObserver((entries, observer) => {
+    if (observer !== workEmbedObserver || !workEmbedsAvailable) return;
+    for (const entry of entries) {
+      if (entry.isIntersecting) pendingWorkEmbeds.add(entry.target);
+      else pendingWorkEmbeds.delete(entry.target);
+    }
+    loadVisibleWorkEmbeds();
+  }, { rootMargin: `${WORK_EMBED_MARGIN}px 0px` });
+  grid.classList.add("works-grid--embeds");
+  cards.forEach((card) => workEmbedObserver.observe(card));
+}
+
 function renderWorks() {
   const matchingItems = visibleItems();
   const items = isGalleryPreview ? previewItems(matchingItems) : matchingItems;
   grid.replaceChildren();
   const cards = items.map((item) => addWorkCard(item)).filter(Boolean);
-  cards.forEach((card) => grid.append(card));
+  grid.append(...cards);
+  observeWorkEmbeds(cards);
   grid.setAttribute("aria-busy", "false");
 
   const hasWorkSource = state.configured || CODE_ADDED_WORKS.length > 0;

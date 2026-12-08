@@ -154,6 +154,17 @@ button { color: inherit; }
   background: var(--white);
   text-decoration: none;
 }
+.gallery-page .works-grid { align-items: start; }
+.works-grid--embeds .work-card { position: relative; flex-direction: column; }
+.works-grid--embeds .work-card:not([data-post-state]) > .work-card-link {
+  min-height: clamp(270px, 32vw, 330px);
+  justify-content: center;
+}
+.works-grid--embeds .work-card:not([data-post-state]) .work-card-caption { flex: 0 1 auto; }
+.work-post-embed { width: 100%; min-width: 0; }
+.work-post-embed.is-loading { position: absolute; top: 0; visibility: hidden; }
+.work-post-embed .twitter-tweet { margin: 0 auto !important; }
+.work-card-link[hidden] { display: none; }
 .work-card-link:hover { border-color: var(--cyan-dark); }
 .work-card-link:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
 .work-card-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface-tint); }
