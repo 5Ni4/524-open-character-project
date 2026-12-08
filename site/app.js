@@ -189,20 +189,24 @@ const CODE_ADDED_WORKS = [
     "comment": ""
   },
   {
-    "title": "食パンのベッドで眠る524（#おやすみ524）",
+    "title": "食パンのベッドで眠る524",
     "post_url": "https://x.com/524_party/status/2103869843632197793",
+    "preview_image": "/assets/work-previews/toast-bed.webp",
+    "preview_alt": "食パンのベッドで目玉焼きの布団をかけて眠る524",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
-    "comment": ""
+    "comment": "#おやすみ524"
   },
   {
-    "title": "クロワッサンのベッドで眠る524（#おやすみ524）",
+    "title": "クロワッサンのベッドで眠る524",
     "post_url": "https://x.com/524_party/status/2104208743588413811",
+    "preview_image": "/assets/work-previews/croissant-bed.webp",
+    "preview_alt": "月と星の下、クロワッサンのベッドで眠る524",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
-    "comment": ""
+    "comment": "#おやすみ524"
   },
   {
     "title": "524タピ",
@@ -247,6 +251,8 @@ const CODE_ADDED_WORKS = [
   {
     "title": "映画館を埋めつくす524たち",
     "post_url": "https://x.com/524_party/status/2104905358175285328",
+    "preview_image": "/assets/work-previews/cinema-seats.webp",
+    "preview_alt": "赤い映画館の座席に並ぶ色とりどりの524たち",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
@@ -1098,14 +1104,16 @@ function visibleItems() {
 }
 
 function previewItems(items) {
+  const withImages = items.filter((item) => workImageUrl(item.preview_image));
+  const candidates = withImages.length >= 3 ? withImages : items;
   const selected = [];
   for (const category of ["イラスト・画像", "グッズ", "設定・アイデア"]) {
-    const item = items.find((work) => work.category === category
+    const item = candidates.find((work) => work.category === category
       && !selected.some((chosen) => chosen.creator_url === work.creator_url))
-      || items.find((work) => work.category === category);
+      || candidates.find((work) => work.category === category);
     if (item) selected.push(item);
   }
-  return [...selected, ...items.filter((item) => !selected.includes(item))].slice(0, 3);
+  return [...selected, ...candidates.filter((item) => !selected.includes(item))].slice(0, 3);
 }
 
 function updateGalleryQuery() {
