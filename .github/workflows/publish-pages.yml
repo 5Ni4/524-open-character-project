@@ -43,6 +43,7 @@ jobs:
           node --check site/app.js
           node --check site/analytics.js
           node --check site/news.js
+          node --check site/weather.js
           node --check functions/api/news.js
           python3 - <<'PY'
           import json, pathlib, re
@@ -88,7 +89,7 @@ jobs:
           for page in ('site/index.html', 'site/works/index.html', 'site/wallpapers/index.html', 'site/projects/index.html', 'site/privacy/index.html'):
               html = pathlib.Path(page).read_text()
               assert html.count('src="/analytics.js?v=settings-20261208"') == 1, page
-              assert 'href="/analytics.css"' in html, page
+              assert re.search(r'href="/analytics\.css(?:\?[^"]+)?"', html), page
               if page != 'site/privacy/index.html':
                   assert 'href="/privacy/"' in html, page
               else:
@@ -131,6 +132,7 @@ jobs:
             ['/works/', 'site/works/index.html'],
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
+            ['/weather.js', 'site/weather.js'],
             ['/projects/', 'site/projects/index.html'],
             ['/app.js', 'site/app.js'],
             ['/analytics.js', 'site/analytics.js'],

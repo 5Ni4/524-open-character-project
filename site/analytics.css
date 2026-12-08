@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 
-.analytics-actions button:hover:not(:disabled) { background: #e3f4f5; }
+.analytics-actions button:hover:not(:disabled) { background: var(--surface-tint); }
 .analytics-actions button:disabled { opacity: .55; cursor: default; }
 .analytics-actions button:focus-visible {
   outline: 2px solid var(--cyan-dark);

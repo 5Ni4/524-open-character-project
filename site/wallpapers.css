@@ -48,7 +48,7 @@
 
 .wallpaper-series .wallpaper-format {
   margin: 6px 0 0;
-  color: #496466;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 700;
 }

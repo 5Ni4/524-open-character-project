@@ -23,14 +23,15 @@
     <title>524のひみつ基地</title>
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
     <link rel="preconnect" href="https://platform.twitter.com" />
-    <link rel="stylesheet" href="/styles.css?v=cool-paper-20261208" />
-    <link rel="stylesheet" href="/wallpapers.css?v=header-20261208" />
-    <link rel="stylesheet" href="/analytics.css" />
+    <link rel="stylesheet" href="/styles.css?v=navy-weather-20261208" />
+    <link rel="stylesheet" href="/wallpapers.css?v=navy-weather-20261208" />
+    <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
     <script src="/news.js" defer></script>
+    <script src="/weather.js" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
     <script src="/app.js?v=gallery-filters-20261208" defer></script>
   </head>
-  <body>
+  <body data-weather="sunny">
     <a class="skip-link" href="#works">作品一覧へ</a>
     <header class="site-header">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
@@ -52,6 +53,15 @@
           <h1 id="hero-title">みんなで夢を<br />広げよう。</h1>
           <p class="hero-intro">不思議生命体524と、みんなのイラストや物語が集まる場所。</p>
           <a class="button button-primary hero-link" href="/works/">作品を見る</a>
+          <fieldset class="weather-switch" data-weather-switch hidden>
+            <legend>ひみつ基地の天気</legend>
+            <div class="weather-options">
+              <label><input class="visually-hidden" type="radio" name="weather" value="sunny" checked /><span>はれ</span></label>
+              <label><input class="visually-hidden" type="radio" name="weather" value="cloudy" /><span>くもり</span></label>
+              <label><input class="visually-hidden" type="radio" name="weather" value="snowy" /><span>ゆき</span></label>
+              <label><input class="visually-hidden" type="radio" name="weather" value="rainy" /><span>あめ</span></label>
+            </div>
+          </fieldset>
         </div>
         <div class="hero-art">
           <div class="art-frame"><img src="/assets/524-dreams.png" alt="星の道に囲まれた524。ロケット、雲の上の家、望遠鏡のある塔、本が描かれています。" /></div>
