@@ -109,6 +109,22 @@ button { color: inherit; }
 .tweet-fallback { display: inline-flex; align-items: center; gap: 8px; padding: 16px; color: var(--cyan-dark); font-size: 14px; font-weight: 700; text-decoration: none; }
 .tweet-fallback[hidden] { display: none; }
 .tweet-fallback:hover { text-decoration: underline; }
+.work-card--image { position: relative; padding: 0; border-radius: 14px; }
+.work-image-button { display: block; width: 100%; padding: 0; aspect-ratio: 1; border: 0; background: #f0eee6; cursor: pointer; }
+.work-image-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.work-image-button:focus-visible { outline: 3px solid var(--cyan-dark); outline-offset: -5px; }
+.work-image-preview { display: none; }
+.work-post-dialog { width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); color: var(--ink); }
+.work-post-dialog::backdrop { background: #17383b99; }
+.work-post-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.work-post-dialog h2 { margin: 0; font-size: 16px; line-height: 1.5; }
+.work-post-close { min-height: 44px; flex: 0 0 auto; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .work-card--image:is(:hover, :focus-within) .work-image-preview:not([hidden]) { display: block; }
+  .work-image-preview { position: absolute; inset: auto 0 0; max-height: 78%; overflow: auto; padding: 10px; border-radius: 12px 12px 0 0; background: var(--white); box-shadow: 0 -4px 18px #17383b30; }
+  .work-preview-author { min-height: 32px; padding: 0 4px; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .work-preview-author:hover { text-decoration: underline; }
+}
 .empty-state { display: grid; min-height: 230px; place-items: center; padding: 35px 20px; border: 1px dashed rgba(23,56,59,.25); border-radius: 24px; background: rgba(255,255,255,.45); text-align: center; }
 .empty-icon { display: grid; width: 52px; height: 52px; margin: 0 auto 12px; place-items: center; border-radius: 18px; color: var(--orange); background: var(--yellow); font-family: "DM Sans", sans-serif; font-size: 20px; font-weight: 900; transform: rotate(-5deg); }
 .empty-state h3 { margin: 0; font-size: 15px; font-weight: 900; }
@@ -211,7 +227,7 @@ button { color: inherit; }
   .filter-list { gap: 6px; }
   .filter-chip { min-height: 32px; padding: 0 10px; font-size: 9px; }
   .works-grid { grid-template-columns: 1fr; gap: 13px; }
-  .work-card { padding: 12px; }
+  .work-card:not(.work-card--image) { padding: 12px; }
   .hashtag-section { padding: 48px 0 60px; }
   .hashtag-doodle { font-size: 68px; }
   .hashtag-grid { grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -1064,7 +1064,99 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "short", day: "numeric" }).format(date);
 }
 
-function addWorkCard(item) {
+function workImageUrl(value) {
+  if (typeof value !== "string" || !value.startsWith("/assets/")) return "";
+  const url = new URL(value, location.origin);
+  return url.origin === location.origin && url.pathname.startsWith("/assets/") ? url.href : "";
+}
+
+function workPostEmbed(postUrl) {
+  const embed = document.createElement("div");
+  embed.className = "tweet-shell";
+  embed.dataset.postId = postUrl.split("/").pop();
+  const target = document.createElement("div");
+  target.className = "tweet-embed";
+  const fallback = document.createElement("a");
+  fallback.className = "tweet-fallback";
+  fallback.href = postUrl;
+  fallback.target = "_blank";
+  fallback.rel = "noopener noreferrer";
+  fallback.textContent = "Xで投稿を見る";
+  embed.append(target, fallback);
+  return embed;
+}
+
+function openWorkPost(item, postUrl) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "work-post-dialog";
+  const title = document.createElement("h2");
+  title.textContent = item.title || "作品の投稿";
+  dialog.setAttribute("aria-label", title.textContent);
+  const close = document.createElement("button");
+  close.className = "work-post-close";
+  close.type = "button";
+  close.textContent = "閉じる";
+  close.addEventListener("click", () => dialog.close());
+  const header = document.createElement("header");
+  header.append(title, close);
+  const embed = workPostEmbed(postUrl);
+  dialog.append(header, embed);
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+  renderXEmbed(embed);
+}
+
+function addWorkImage(card, item, postUrl, imageUrl) {
+  card.classList.add("work-card--image");
+  const button = document.createElement("button");
+  button.className = "work-image-button";
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-label", `${item.title || "作品"}の投稿を開く`);
+  const image = document.createElement("img");
+  image.src = imageUrl;
+  image.alt = item.preview_alt || item.title || "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  button.append(image);
+  button.addEventListener("click", () => openWorkPost(item, postUrl));
+
+  const preview = document.createElement("div");
+  preview.className = "work-image-preview";
+  const author = document.createElement("button");
+  author.className = "work-preview-author";
+  author.type = "button";
+  author.textContent = item.creator_name || "作品の投稿";
+  author.setAttribute("aria-label", `${item.creator_name || "作者"}の投稿を開く`);
+  author.setAttribute("aria-haspopup", "dialog");
+  author.addEventListener("click", () => openWorkPost(item, postUrl));
+  const embed = workPostEmbed(postUrl);
+  preview.append(author, embed);
+  card.append(button, preview);
+
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && canHover.matches) renderXEmbed(embed);
+  });
+  card.addEventListener("focusin", () => {
+    if (canHover.matches) renderXEmbed(embed);
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") preview.hidden = true;
+  });
+  card.addEventListener("pointerleave", () => { preview.hidden = false; });
+  card.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget)) preview.hidden = false;
+  });
+  image.addEventListener("error", () => {
+    const fallback = addWorkCard(item, false);
+    card.replaceWith(fallback);
+    renderXEmbed(fallback.querySelector(".tweet-shell"));
+  }, { once: true });
+}
+
+function addWorkCard(item, allowImage = true) {
   const postUrl = safeXPostUrl(item.post_url);
   if (!postUrl) return null;
 
@@ -1077,6 +1169,12 @@ function addWorkCard(item) {
   }
   card.dataset.category = typeof item.category === "string" ? item.category : "その他";
   card.dataset.search = [item.title, item.creator_name, item.comment, item.category].filter(Boolean).join(" ").toLocaleLowerCase("ja");
+
+  const imageUrl = allowImage && workImageUrl(item.preview_image);
+  if (imageUrl) {
+    addWorkImage(card, item, postUrl, imageUrl);
+    return card;
+  }
 
   const meta = document.createElement("div");
   meta.className = "work-card-meta";
@@ -1114,20 +1212,7 @@ function addWorkCard(item) {
   note.textContent = item.comment || "";
   if (!note.textContent) note.hidden = true;
 
-  const embed = document.createElement("div");
-  embed.className = "tweet-shell";
-  embed.dataset.postId = postUrl.split("/").pop();
-  const target = document.createElement("div");
-  target.className = "tweet-embed";
-  const fallback = document.createElement("a");
-  fallback.className = "tweet-fallback";
-  fallback.href = postUrl;
-  fallback.target = "_blank";
-  fallback.rel = "noopener noreferrer";
-  fallback.textContent = "Xで投稿を見る";
-  embed.append(target, fallback);
-
-  card.append(meta, author, note, embed);
+  card.append(meta, author, note, workPostEmbed(postUrl));
   return card;
 }
 
@@ -1198,7 +1283,7 @@ function renderWorks() {
   const matchingItems = visibleItems();
   const items = isGalleryPreview ? previewItems(matchingItems) : matchingItems;
   grid.replaceChildren();
-  const cards = items.map(addWorkCard).filter(Boolean);
+  const cards = items.map((item) => addWorkCard(item)).filter(Boolean);
   cards.forEach((card) => grid.append(card));
   grid.setAttribute("aria-busy", "false");
 
@@ -1273,7 +1358,7 @@ async function renderXEmbed(shell) {
 let embedObserver;
 function loadXEmbeds() {
   embedObserver?.disconnect();
-  const shells = grid.querySelectorAll(".tweet-shell[data-post-id]");
+  const shells = grid.querySelectorAll(".work-card:not(.work-card--image) .tweet-shell[data-post-id]");
   if (!("IntersectionObserver" in window)) {
     shells.forEach(renderXEmbed);
     return;
