@@ -25,7 +25,7 @@
 }
 
 .wallpaper-teaser img,
-.wallpaper-card img {
+.wallpaper-card > img {
   display: block;
   width: 100%;
   height: auto;
@@ -114,7 +114,47 @@
   line-height: 1.4;
 }
 
-.wallpaper-card .wallpaper-download,
+.wallpaper-card .wallpaper-download {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.wallpaper-download-art {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.wallpaper-download-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.55) translateY(4%);
+}
+
+.wallpaper-download-arrow {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--ink);
+  font-size: 13px;
+  line-height: 1;
+}
+
 .wallpaper-teaser .button {
   min-height: 44px;
   gap: 8px;
