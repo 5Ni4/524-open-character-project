@@ -345,8 +345,21 @@ button { color: inherit; }
 .gallery-hero p:not(.section-kicker) { margin: 8px 0 0; font-size: 18px; font-weight: 700; line-height: 1.8; }
 .gallery-hero p.gallery-intro { max-width: 630px; font-size: 16px; font-weight: 400; }
 .gallery-hero img { width: 104px; height: 104px; border: 4px solid var(--white); border-radius: 25px; transform: rotate(8deg); }
-.gallery-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-.gallery-list-heading h2 { margin: 0; font-size: 24px; }
+.gallery-tabs { display: flex; gap: clamp(8px, 3vw, 22px); margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.gallery-tabs button {
+  min-height: 46px;
+  padding: 8px clamp(10px, 2vw, 18px);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gallery-tabs button:hover { color: var(--cyan-dark); }
+.gallery-tabs button[aria-selected="true"] { border-bottom-color: var(--cyan-dark); color: var(--ink); }
+.gallery-tabs button:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: -3px; }
 .gallery-page .filter-chip, .gallery-page .search-box input, .gallery-page .gallery-status { font-size: 14px; }
 .gallery-page .filter-chip { min-height: 42px; }
 .gallery-page .search-box { width: 270px; min-height: 44px; }

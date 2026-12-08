@@ -3,6 +3,9 @@ const grid = document.querySelector("#works-grid");
 const statusNode = document.querySelector("#gallery-status");
 const searchInput = document.querySelector("#work-search");
 const filters = document.querySelector("#category-filters");
+const galleryTabs = document.querySelector("#gallery-tabs");
+const galleryResults = document.querySelector("#gallery-results");
+const creatorAccounts = new Set(["524_party", "r5ni4"]);
 const loadMoreButton = document.querySelector("#load-more");
 const form = document.querySelector("#submission-form");
 const formStatus = document.querySelector("#form-status");
@@ -998,6 +1001,7 @@ const CODE_ADDED_WORKS = [
 
 const state = {
   items: [...CODE_ADDED_WORKS],
+  collection: initialParams.get("collection") === "author" ? "author" : "community",
   category: !isGalleryPreview && galleryCategories.includes(initialParams.get("category"))
     ? initialParams.get("category") : CATEGORY_ALL,
   query: isGalleryPreview ? "" : initialParams.get("q") || "",
@@ -1095,9 +1099,17 @@ function addWorkCard(item) {
   return card;
 }
 
+function isCreatorWork(item) {
+  const poster = safeXPostUrl(item.post_url).split("/")[3]?.toLowerCase();
+  if (poster !== "i") return creatorAccounts.has(poster);
+  const profile = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([\w]+)\/?(?:[?#].*)?$/i.exec(item.creator_url || "");
+  return creatorAccounts.has(profile?.[1].toLowerCase());
+}
+
 function visibleItems() {
   const query = state.query.trim().toLocaleLowerCase("ja");
   return state.items.filter((item) => {
+    if (!isGalleryPreview && isCreatorWork(item) !== (state.collection === "author")) return false;
     const categoryMatches = state.category === CATEGORY_ALL || item.category === state.category;
     const text = [item.title, item.creator_name, item.comment, item.category].filter(Boolean).join(" ").toLocaleLowerCase("ja");
     return categoryMatches && (!query || text.includes(query));
@@ -1120,6 +1132,7 @@ function previewItems(items) {
 function updateGalleryQuery() {
   if (isGalleryPreview || !window.history?.replaceState) return;
   const params = new URLSearchParams();
+  if (state.collection === "author") params.set("collection", "author");
   if (state.category !== CATEGORY_ALL) params.set("category", state.category);
   if (state.query.trim()) params.set("q", state.query.trim());
   const query = params.toString();
@@ -1358,6 +1371,45 @@ async function readConfig() {
   }
 }
 
+const collectionTabs = Array.from(galleryTabs?.querySelectorAll('[role="tab"]') || []);
+
+function syncCollectionTabs() {
+  for (const tab of collectionTabs) {
+    const active = tab.dataset.collection === state.collection;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active) galleryResults.setAttribute("aria-labelledby", tab.id);
+  }
+}
+
+function selectCollection(tab) {
+  tab.focus();
+  if (tab.dataset.collection === state.collection) return;
+  state.collection = tab.dataset.collection;
+  syncCollectionTabs();
+  updateGalleryQuery();
+  renderWorks();
+}
+
+galleryTabs?.addEventListener("click", (event) => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) selectCollection(tab);
+});
+
+galleryTabs?.addEventListener("keydown", (event) => {
+  const index = collectionTabs.indexOf(event.target);
+  if (index < 0) return;
+  const adjacent = {
+    ArrowLeft: (index + collectionTabs.length - 1) % collectionTabs.length,
+    ArrowRight: (index + 1) % collectionTabs.length,
+    Home: 0,
+    End: collectionTabs.length - 1,
+  };
+  if (!Object.hasOwn(adjacent, event.key)) return;
+  event.preventDefault();
+  selectCollection(collectionTabs[adjacent[event.key]]);
+});
+
 filters?.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-category]");
   if (!button) return;
@@ -1425,6 +1477,7 @@ form?.addEventListener("submit", async (event) => {
   }
 });
 
+syncCollectionTabs();
 if (searchInput) searchInput.value = state.query;
 filters?.querySelectorAll("button[data-category]").forEach((filter) => {
   const active = filter.dataset.category === state.category;
