@@ -54,7 +54,8 @@
   function addEmbed(fallback, kind, id) {
     const wrapper = make("div", "", "news-x-embed");
     const mount = make("div");
-    wrapper.append(fallback, mount);
+    if (fallback) wrapper.append(fallback);
+    wrapper.append(mount);
     embedJobs.push({ wrapper, fallback, mount, kind, id });
     return wrapper;
   }
@@ -85,8 +86,12 @@
         const profile = embed?.origin === "https://iframely.net" && xUrl(embed.searchParams.get("url"));
         if (profile && /^\/\w+\/?$/.test(profile.pathname)) {
           const handle = profile.pathname.split("/")[1];
-          const fallback = make("a", `@${handle} をXで見る`);
-          fallback.href = profile.href;
+          const previous = parent.lastElementChild;
+          const nearbyLink = previous?.matches("p") ? previous.querySelector("a[href]") : null;
+          const nearbyProfile = xUrl(nearbyLink?.getAttribute("href"));
+          const hasProfileLink = nearbyProfile?.pathname.replace(/\/$/, "").toLowerCase() === `/${handle.toLowerCase()}`;
+          const fallback = hasProfileLink ? null : make("a", `@${handle} をXで見る`);
+          if (fallback) fallback.href = profile.href;
           parent.append(addEmbed(fallback, "profile", handle));
         }
         continue;
@@ -143,7 +148,7 @@
         const rendered = kind === "post"
           ? await widgets.createTweet(id, mount, { ...options, conversation: "none" })
           : await widgets.createTimeline({ sourceType: "profile", screenName: id }, mount, { ...options, height: 410 });
-        if (rendered) fallback.hidden = true;
+        if (rendered && fallback) fallback.hidden = true;
       } catch {
         // Keep the original X link visible if its embed is unavailable.
       }
