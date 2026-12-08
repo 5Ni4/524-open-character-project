@@ -53,6 +53,31 @@
   font-weight: 700;
 }
 
+.wallpaper-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wallpaper-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-underline-offset: .18em;
+}
+
+.wallpaper-group-title {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: clamp(18px, 2.5vw, 24px);
+}
+
 .wallpaper-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -82,7 +107,7 @@
   padding: 16px 18px;
 }
 
-.wallpaper-card h3 {
+.wallpaper-card :is(h3, h4) {
   margin: 0;
   font-size: clamp(16px, 2vw, 21px);
   font-weight: 800;
