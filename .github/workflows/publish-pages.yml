@@ -42,6 +42,8 @@ jobs:
           set -euo pipefail
           node --check site/app.js
           node --check site/analytics.js
+          node --check site/news.js
+          node --check functions/api/news.js
           python3 - <<'PY'
           import json, pathlib, re
           from html.parser import HTMLParser
@@ -80,6 +82,9 @@ jobs:
           for page in ('site/index.html', 'site/works/index.html'):
               assert 'href="/wallpapers/"' in pathlib.Path(page).read_text()
           print(f'Validated {len(wallpapers.downloads)} wallpapers, previews and navigation.')
+          for page, hook in (('site/index.html', 'data-news-latest'), ('site/news/index.html', 'data-news-archive')):
+              page_content = pathlib.Path(page).read_text()
+              assert 'src="/news.js"' in page_content and hook in page_content, page
           for page in ('site/index.html', 'site/works/index.html', 'site/wallpapers/index.html', 'site/projects/index.html', 'site/privacy/index.html'):
               html = pathlib.Path(page).read_text()
               assert html.count('src="/analytics.js?v=settings-20261208"') == 1, page
@@ -94,6 +99,7 @@ jobs:
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MICROCMS_524_NEWS_READ_KEY: ${{ secrets.MICROCMS_524_NEWS_READ_KEY }}
         run: |
           set -euo pipefail
           if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
@@ -101,6 +107,12 @@ jobs:
             echo 'Publication is pending: register CLOUDFLARE_API_TOKEN as a repository Actions secret, then rerun this job.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          if [[ -z "$MICROCMS_524_NEWS_READ_KEY" ]]; then
+            echo '::error::MICROCMS_524_NEWS_READ_KEY is not configured.'
+            exit 1
+          fi
+          printf '%s' "$MICROCMS_524_NEWS_READ_KEY" |
+            npx --yes wrangler@4.165.0 pages secret put MICROCMS_524_NEWS_READ_KEY --project-name 524-open-character-project
           npx --yes wrangler@4.165.0 pages deploy site \
             --project-name 524-open-character-project \
             --branch main \
@@ -117,6 +129,8 @@ jobs:
           const files = [
             ['/', 'site/index.html'],
             ['/works/', 'site/works/index.html'],
+            ['/news/', 'site/news/index.html'],
+            ['/news.js', 'site/news.js'],
             ['/projects/', 'site/projects/index.html'],
             ['/app.js', 'site/app.js'],
             ['/analytics.js', 'site/analytics.js'],
@@ -136,7 +150,11 @@ jobs:
                 const response = await fetch(`${origin}${url}?verify=${process.env.GITHUB_SHA}-${attempt}`, { signal: AbortSignal.timeout(15000) });
                 if (!response.ok || !Buffer.from(await response.arrayBuffer()).equals(fs.readFileSync(path))) throw new Error(`${url} has not updated to this revision.`);
               }
-              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published and verified the top page, work gallery, wallpaper downloads, JavaScript and CSS at ${origin}/works/\n`);
+              for (const path of ['/api/news', '/api/news?view=latest']) {
+                const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
+                if (!response.ok || !Array.isArray((await response.json()).contents)) throw new Error(`${path} is unavailable.`);
+              }
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published and verified the site, including the live microCMS news at ${origin}/news/\n`);
               process.exit(0);
             } catch (error) {
               lastFailure = error;

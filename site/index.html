@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="/styles.css?v=gallery-filters-20261208" />
     <link rel="stylesheet" href="/wallpapers.css?v=header-20261208" />
     <link rel="stylesheet" href="/analytics.css" />
+    <script src="/news.js" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
     <script src="/app.js?v=gallery-filters-20261208" defer></script>
   </head>
@@ -59,16 +60,21 @@
 
       <section class="news-section section-wrap" id="news" aria-labelledby="news-title">
         <h2 id="news-title">ニュース</h2>
-        <ul class="news-list">
-          <li>
-            <time datetime="2026-12-08">2026.12.08</time>
-            <a href="/wallpapers/#whisky">壁紙「ウイスキーと524」6点を追加しました</a>
-          </li>
-          <li id="x-account-change">
-            <time datetime="2026-12-08">2026.12.08</time>
-            <a href="/news/#x-account-change">524のXアカウントが @524_party になりました</a>
-          </li>
-        </ul>
+        <div>
+          <div data-news-latest>
+            <ul class="news-list">
+              <li>
+                <time datetime="2026-12-08">2026.12.08</time>
+                <a href="/wallpapers/#whisky">壁紙「ウイスキーと524」6点を追加しました</a>
+              </li>
+              <li id="x-account-change">
+                <time datetime="2026-12-08">2026.12.08</time>
+                <a href="/news/#x-account-change">524のXアカウントが @524_party になりました</a>
+              </li>
+            </ul>
+          </div>
+          <a class="news-archive-link" href="/news/">ニュース一覧を見る</a>
+        </div>
       </section>
 
       <section class="works-section works-preview section-wrap" id="works" aria-labelledby="works-title">

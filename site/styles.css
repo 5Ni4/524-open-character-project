@@ -62,6 +62,7 @@ button { color: inherit; }
 .news-list time { color: #51696b; font-size: 12px; font-variant-numeric: tabular-nums; }
 .news-list a { font-weight: 700; overflow-wrap: anywhere; text-underline-offset: 3px; }
 .news-list a:hover { color: var(--cyan-dark); }
+.news-archive-link { display: inline-block; margin-top: 8px; font-size: 13px; text-underline-offset: 3px; }
 .project-section { padding-bottom: 76px; }
 .project-grid { display: grid; max-width: 1080px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 auto; padding: 0; list-style: none; }
 .project-grid li { min-width: 0; }
