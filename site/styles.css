@@ -76,13 +76,6 @@ button { color: inherit; }
 .project-card-copy { min-width: 0; grid-column: 2; grid-row: 2; }
 .project-author { display: inline-flex; min-height: 24px; align-items: center; gap: 5px; align-self: flex-start; margin-left: 102px; color: var(--cyan-dark); font-size: 14px; font-weight: 700; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
 .project-author:hover, .project-author:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.more-projects { margin-top: 18px; }
-.more-projects summary { display: flex; width: fit-content; min-height: 44px; align-items: center; justify-content: center; margin: 0 auto; padding: 10px 24px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 14px; font-weight: 700; list-style: none; cursor: pointer; }
-.more-projects summary::-webkit-details-marker { display: none; }
-.more-projects .projects-collapse-label { display: none; }
-.more-projects[open] summary { margin-bottom: 18px; }
-.more-projects[open] .projects-expand-label { display: none; }
-.more-projects[open] .projects-collapse-label { display: inline; }
 .works-section { padding: 8px 0 95px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 29px; }
 .section-kicker { margin-bottom: 8px; }
