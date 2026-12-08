@@ -157,7 +157,6 @@ button { color: inherit; }
 .work-card-link:hover { border-color: var(--cyan-dark); }
 .work-card-link:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
 .work-card-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface-tint); }
-.gallery-page .work-card-link:has(.work-card-image) .work-card-caption { display: none; }
 .work-card-caption { display: flex; min-height: 62px; flex: 1; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
 .work-card-caption h3 { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
 .work-card-destination { flex-shrink: 0; color: var(--cyan-dark); font-size: 12px; font-weight: 700; }

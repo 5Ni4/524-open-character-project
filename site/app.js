@@ -175,8 +175,6 @@ const CODE_ADDED_WORKS = [
   {
     "title": "7人7色の524スニーカー",
     "post_url": "https://x.com/524_party/status/2103651609783988437",
-    "preview_image": "/assets/work-previews/seven-sneakers.webp",
-    "preview_alt": "7人のキャラクターをイメージした524スニーカーのデザイン一覧",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
@@ -194,7 +192,6 @@ const CODE_ADDED_WORKS = [
     "title": "食パンのベッドで眠る524",
     "post_url": "https://x.com/524_party/status/2103869843632197793",
     "preview_image": "/assets/work-previews/toast-bed.webp",
-    "featured": true,
     "preview_alt": "食パンのベッドで目玉焼きの布団をかけて眠る524",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
@@ -205,7 +202,6 @@ const CODE_ADDED_WORKS = [
     "title": "クロワッサンのベッドで眠る524",
     "post_url": "https://x.com/524_party/status/2104208743588413811",
     "preview_image": "/assets/work-previews/croissant-bed.webp",
-    "featured": true,
     "preview_alt": "月と星の下、クロワッサンのベッドで眠る524",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
@@ -239,8 +235,6 @@ const CODE_ADDED_WORKS = [
   {
     "title": "Suicaのシール",
     "post_url": "https://x.com/524_party/status/2123007197722599714",
-    "preview_image": "/assets/work-previews/ic-card-sticker.webp",
-    "preview_alt": "黄色い524をあしらった白地のICカード用シール",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "グッズ",
@@ -258,7 +252,6 @@ const CODE_ADDED_WORKS = [
     "title": "映画館を埋めつくす524たち",
     "post_url": "https://x.com/524_party/status/2104905358175285328",
     "preview_image": "/assets/work-previews/cinema-seats.webp",
-    "featured": true,
     "preview_alt": "赤い映画館の座席に並ぶ色とりどりの524たち",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
@@ -1088,9 +1081,6 @@ function addWorkCard(item) {
   caption.className = "work-card-caption";
   const title = document.createElement("h3");
   title.textContent = (typeof item.title === "string" && item.title.trim()) || "作品を見る";
-  if (!isGalleryPreview && imageUrl) {
-    link.setAttribute("aria-label", `${title.textContent}をXで見る`);
-  }
   const destination = document.createElement("span");
   destination.className = "work-card-destination";
   destination.textContent = "Xで見る";
@@ -1114,8 +1104,8 @@ function visibleItems() {
 }
 
 function previewItems(items) {
-  const featured = items.filter((item) => item.featured && workImageUrl(item.preview_image));
-  const candidates = featured.length >= 3 ? featured : items;
+  const withImages = items.filter((item) => workImageUrl(item.preview_image));
+  const candidates = withImages.length >= 3 ? withImages : items;
   const selected = [];
   for (const category of ["イラスト・画像", "グッズ", "設定・アイデア"]) {
     const item = candidates.find((work) => work.category === category
