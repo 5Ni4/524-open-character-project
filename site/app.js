@@ -176,129 +176,129 @@ const CODE_ADDED_WORKS = [
   },
   {
     "title": "7人7色の524スニーカー",
-    "post_url": "https://x.com/R5ni4/status/2103651609783988437",
+    "post_url": "https://x.com/524_party/status/2103651609783988437",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "お布団で眠る524",
-    "post_url": "https://x.com/R5ni4/status/2103867317998526904",
+    "post_url": "https://x.com/524_party/status/2103867317998526904",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "食パンのベッドで眠る524（#おやすみ524）",
-    "post_url": "https://x.com/R5ni4/status/2103869843632197793",
+    "post_url": "https://x.com/524_party/status/2103869843632197793",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "クロワッサンのベッドで眠る524（#おやすみ524）",
-    "post_url": "https://x.com/R5ni4/status/2104208743588413811",
+    "post_url": "https://x.com/524_party/status/2104208743588413811",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "524タピ",
-    "post_url": "https://x.com/R5ni4/status/2110689925251371285",
+    "post_url": "https://x.com/524_party/status/2110689925251371285",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "チョコミントの524",
-    "post_url": "https://x.com/R5ni4/status/2113266775765004749",
+    "post_url": "https://x.com/524_party/status/2113266775765004749",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "入退社芸人の謝罪会見",
-    "post_url": "https://x.com/R5ni4/status/2122679856995750133",
+    "post_url": "https://x.com/524_party/status/2122679856995750133",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "Suicaのシール",
-    "post_url": "https://x.com/R5ni4/status/2123007197722599714",
+    "post_url": "https://x.com/524_party/status/2123007197722599714",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "グッズ",
     "comment": ""
   },
   {
     "title": "展示会でもらった524と自分の524の3Dフィギュア",
-    "post_url": "https://x.com/R5ni4/status/2102690943472431114",
+    "post_url": "https://x.com/524_party/status/2102690943472431114",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "写真・実物",
     "comment": ""
   },
   {
     "title": "映画館を埋めつくす524たち",
-    "post_url": "https://x.com/R5ni4/status/2104905358175285328",
+    "post_url": "https://x.com/524_party/status/2104905358175285328",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "フェルトの524ぬい",
-    "post_url": "https://x.com/R5ni4/status/2113551442602865098",
+    "post_url": "https://x.com/524_party/status/2113551442602865098",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "門下生が持ってきた524グッズ",
-    "post_url": "https://x.com/R5ni4/status/2114687032647987683",
+    "post_url": "https://x.com/524_party/status/2114687032647987683",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "写真・実物",
     "comment": ""
   },
   {
     "title": "ほーきーさんのプレートと缶バッジ",
-    "post_url": "https://x.com/R5ni4/status/2114688116015726858",
+    "post_url": "https://x.com/524_party/status/2114688116015726858",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "写真・実物",
     "comment": ""
   },
   {
     "title": "せいばーさん宅の524（実写合成）",
-    "post_url": "https://x.com/R5ni4/status/2121159530944024939",
+    "post_url": "https://x.com/524_party/status/2121159530944024939",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "オフィスに524（実写合成）",
-    "post_url": "https://x.com/R5ni4/status/2121165210866368735",
+    "post_url": "https://x.com/524_party/status/2121165210866368735",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
   {
     "title": "ぱんだめし",
-    "post_url": "https://x.com/R5ni4/status/2123404280149459120",
+    "post_url": "https://x.com/524_party/status/2123404280149459120",
     "creator_name": "R-524",
-    "creator_url": "https://x.com/R5ni4",
+    "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
     "comment": ""
   },
