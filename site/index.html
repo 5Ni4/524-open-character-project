@@ -23,11 +23,11 @@
     <title>524のひみつ基地</title>
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
     <link rel="preconnect" href="https://platform.twitter.com" />
-    <link rel="stylesheet" href="/styles.css?v=weather-colors-20261208" />
+    <link rel="stylesheet" href="/styles.css?v=weather-button-20261208" />
     <link rel="stylesheet" href="/wallpapers.css?v=navy-weather-20261208" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
     <script src="/news.js" defer></script>
-    <script src="/weather.js" defer></script>
+    <script src="/weather.js?v=weather-button-20261208" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
     <script src="/app.js?v=gallery-filters-20261208" defer></script>
   </head>
@@ -38,6 +38,11 @@
         <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
         <span class="brand-name">524のひみつ基地</span>
       </a>
+      <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" hidden>
+        <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
+        <span id="weather-action" class="visually-hidden">天気を切り替える</span>
+        <span id="weather-current" aria-live="polite">はれ</span>
+      </button>
       <nav class="main-nav" aria-label="メインナビゲーション">
         <a href="/works/">作品を見る</a>
         <a href="/#hashtags">ハッシュタグ</a>
@@ -66,11 +71,11 @@
               </label>
               <label>
                 <input class="visually-hidden" type="radio" name="weather" value="snowy" />
-                <span class="weather-option"><img src="/assets/mizuiro-icons/63-cloud-A.webp" alt="" width="28" height="28" />ゆき</span>
+                <span class="weather-option" data-weather-icon="snowy"><img src="/assets/mizuiro-icons/63-cloud-A.webp" alt="" width="28" height="28" />ゆき</span>
               </label>
               <label>
                 <input class="visually-hidden" type="radio" name="weather" value="rainy" />
-                <span class="weather-option"><img src="/assets/mizuiro-icons/63-cloud-A.webp" alt="" width="28" height="28" />あめ</span>
+                <span class="weather-option" data-weather-icon="rainy"><img src="/assets/mizuiro-icons/63-cloud-A.webp" alt="" width="28" height="28" />あめ</span>
               </label>
             </div>
           </fieldset>

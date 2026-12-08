@@ -75,11 +75,12 @@ button { color: inherit; }
   line-height: 1.25;
 }
 .weather-option img { display: block; }
+.weather-cycle { display: none; }
 .weather-options label:hover .weather-option { border-color: var(--cyan-dark); }
 .weather-options input:checked + .weather-option { border-color: var(--ink); background: var(--ink); color: var(--white); }
 .weather-options input:focus-visible + .weather-option { outline: 2px solid var(--cyan-dark); outline-offset: 3px; }
-.weather-options :is([value="snowy"], [value="rainy"]) + .weather-option img { transform: translateY(-3px); }
-.weather-options :is([value="snowy"], [value="rainy"]) + .weather-option::before {
+.weather-option:is([data-weather-icon="snowy"], [data-weather-icon="rainy"]) img { transform: translateY(-3px); }
+.weather-option:is([data-weather-icon="snowy"], [data-weather-icon="rainy"])::before {
   position: absolute;
   top: 23px;
   left: calc(50% - 6px);
@@ -90,7 +91,7 @@ button { color: inherit; }
   box-shadow: 5px 2px #4093c4, 10px 0 #4093c4;
   content: "";
 }
-.weather-options [value="rainy"] + .weather-option::before { width: 2px; height: 5px; transform: skewX(-20deg); }
+.weather-option[data-weather-icon="rainy"]::before { width: 2px; height: 5px; transform: skewX(-20deg); }
 .weather-options input:checked + .weather-option::before { background: #9cdbfa; box-shadow: 5px 2px #9cdbfa, 10px 0 #9cdbfa; }
 [data-weather="cloudy"] { --weather-paper: #f0f3f7; }
 [data-weather="cloudy"] .hero { background-color: #e4e9f2; }
@@ -254,6 +255,22 @@ button { color: inherit; }
   .news-list li { grid-template-columns: 5.4em minmax(0, 1fr); }
   .site-header { align-items: flex-start; flex-direction: column; gap: 6px; width: calc(100% - 32px); padding: 12px 0; }
   .brand-icon { width: 37px; height: 37px; border-radius: 10px; }
+  .weather-switch { display: none; }
+  .weather-cycle:not([hidden]) {
+    position: absolute;
+    inset: 8px 0 auto auto;
+    display: flex;
+    min-height: 44px;
+    padding: 0 5px;
+    border-color: transparent;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .weather-cycle:hover { background: var(--white); }
+  .weather-cycle:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
+  .weather-cycle::before { margin-top: -4px; }
   .main-nav { justify-content: flex-start; gap: 4px 10px; width: 100%; font-size: 12px; }
   .main-nav a { min-height: 44px; }
   .main-nav .nav-submit { gap: 4px; padding: 8px; }

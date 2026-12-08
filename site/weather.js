@@ -1,9 +1,31 @@
 (() => {
   const group = document.querySelector("[data-weather-switch]");
-  if (!group) return;
+  const cycle = document.querySelector("[data-weather-cycle]");
+  if (!group || !cycle) return;
 
   const choices = Array.from(group.querySelectorAll('input[name="weather"]'));
+  const cycleIcon = cycle.querySelector("img");
+  const cycleLabel = cycle.querySelector("#weather-current");
   const key = "524-home-weather";
+
+  function setWeather(choice) {
+    const option = choice.nextElementSibling;
+    choice.checked = true;
+    document.body.dataset.weather = choice.value;
+    cycle.dataset.weatherIcon = choice.value;
+    cycleIcon.src = option.querySelector("img").src;
+    cycleLabel.textContent = option.textContent.trim();
+  }
+
+  function changeWeather(choice) {
+    setWeather(choice);
+    try {
+      localStorage.setItem(key, choice.value);
+    } catch {
+      // The current selection remains active for this visit.
+    }
+  }
+
   let savedWeather;
   try {
     savedWeather = localStorage.getItem(key);
@@ -11,19 +33,16 @@
     // The controls still work when browser storage is unavailable.
   }
 
-  const initial = choices.find(choice => choice.value === savedWeather) || choices[0];
-  initial.checked = true;
-  document.body.dataset.weather = initial.value;
+  setWeather(choices.find(choice => choice.value === savedWeather) || choices[0]);
   group.hidden = false;
+  cycle.hidden = false;
 
   group.addEventListener("change", event => {
-    if (!choices.includes(event.target) || !event.target.checked) return;
-    const weather = event.target.value;
-    document.body.dataset.weather = weather;
-    try {
-      localStorage.setItem(key, weather);
-    } catch {
-      // The current selection remains active for this visit.
-    }
+    if (choices.includes(event.target) && event.target.checked) changeWeather(event.target);
+  });
+
+  cycle.addEventListener("click", () => {
+    const index = choices.findIndex(choice => choice.checked);
+    changeWeather(choices[(index + 1) % choices.length]);
   });
 })();
