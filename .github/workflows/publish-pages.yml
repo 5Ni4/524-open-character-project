@@ -44,6 +44,7 @@ jobs:
           node --check site/analytics.js
           node --check site/news.js
           node --check site/weather.js
+          node --check site/wallpapers.js
           node --check functions/api/news.js
           python3 - <<'PY'
           import json, pathlib, re
@@ -64,6 +65,7 @@ jobs:
                   super().__init__()
                   self.downloads = []
                   self.previews = []
+                  self.series = []
 
               def handle_starttag(self, tag, attributes):
                   attrs = dict(attributes)
@@ -71,18 +73,37 @@ jobs:
                       self.downloads.append(attrs['href'])
                   if tag == 'img' and attrs.get('src', '').startswith('/assets/wallpapers/'):
                       self.previews.append(attrs['src'])
+                  if tag == 'a' and attrs.get('href', '').startswith('/wallpapers/') and attrs['href'] != '/wallpapers/':
+                      self.series.append(attrs['href'])
 
-          wallpapers = WallpaperAssets()
-          wallpapers.feed(pathlib.Path('site/wallpapers/index.html').read_text())
-          assert wallpapers.downloads and len(wallpapers.downloads) == len(set(wallpapers.downloads))
-          assert len(wallpapers.previews) == len(set(wallpapers.previews))
-          assert set(wallpapers.previews) == {url.removesuffix('.png') + '.webp' for url in wallpapers.downloads}
-          for url in wallpapers.downloads + wallpapers.previews:
+          wallpaper_root = pathlib.Path('site/wallpapers')
+          series_pages = sorted(wallpaper_root.glob('*/index.html'))
+          catalog = WallpaperAssets()
+          catalog.feed((wallpaper_root / 'index.html').read_text())
+          assert not catalog.downloads
+          assert len(catalog.previews) == len(series_pages)
+          assert sorted(catalog.series) == [f'/wallpapers/{page.parent.name}/' for page in series_pages]
+          all_downloads = set()
+          all_previews = set()
+          for page in series_pages:
+              html = page.read_text()
+              series = WallpaperAssets()
+              series.feed(html)
+              assert series.downloads and len(series.downloads) == len(set(series.downloads)), page
+              assert len(series.previews) == len(set(series.previews)), page
+              assert set(series.previews) == {url.removesuffix('.png') + '.webp' for url in series.downloads}, page
+              assert all_downloads.isdisjoint(series.downloads), page
+              assert 'href="/wallpapers/"' in html and 'href="/privacy/"' in html, page
+              assert html.count('src="/analytics.js?v=settings-20261208"') == 1, page
+              all_downloads.update(series.downloads)
+              all_previews.update(series.previews)
+          assert set(catalog.previews) <= all_previews
+          for url in all_downloads | all_previews:
               assert re.fullmatch(r'/assets/wallpapers/[a-z0-9-]+\.(?:png|webp)', url), url
               assert pathlib.Path('site' + url).is_file(), url
           for page in ('site/index.html', 'site/works/index.html'):
               assert 'href="/wallpapers/"' in pathlib.Path(page).read_text()
-          print(f'Validated {len(wallpapers.downloads)} wallpapers, previews and navigation.')
+          print(f'Validated {len(all_downloads)} wallpapers in {len(series_pages)} series, previews and navigation.')
           for page, hook in (('site/index.html', 'data-news-latest'), ('site/news/index.html', 'data-news-archive')):
               page_content = pathlib.Path(page).read_text()
               assert 'src="/news.js"' in page_content and hook in page_content, page
@@ -141,6 +162,10 @@ jobs:
             ['/styles.css', 'site/styles.css'],
             ['/wallpapers/', 'site/wallpapers/index.html'],
             ['/wallpapers.css', 'site/wallpapers.css'],
+            ['/wallpapers.js', 'site/wallpapers.js'],
+            ...fs.readdirSync('site/wallpapers', { withFileTypes: true })
+              .filter(entry => entry.isDirectory())
+              .map(({ name }) => [`/wallpapers/${name}/`, `site/wallpapers/${name}/index.html`]),
             ...fs.readdirSync('site/assets/wallpapers').map(name => [
               `/assets/wallpapers/${name}`, `site/assets/wallpapers/${name}`,
             ]),

@@ -10,3 +10,15 @@ if (backToTop) {
   window.addEventListener('scroll', syncVisibility, { passive: true });
   window.addEventListener('resize', syncVisibility, { passive: true });
 }
+
+const openPreviousSection = () => {
+  const previousSection = document.getElementById(window.location.hash.slice(1));
+  const seriesLink = previousSection?.querySelector('[data-wallpaper-series]');
+
+  if (seriesLink) {
+    window.location.replace(seriesLink.href);
+  }
+};
+
+openPreviousSection();
+window.addEventListener('hashchange', openPreviousSection);

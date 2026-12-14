@@ -37,63 +37,6 @@
   font-size: 16px;
   line-height: 1.7;
 }
-.wallpaper-series { margin-bottom: 16px; }
-
-.wallpaper-series h2 {
-  margin: 0;
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 900;
-  line-height: 1.3;
-}
-
-.wallpaper-series .wallpaper-format {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.wallpaper-jump-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wallpaper-jump-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--cyan-dark);
-  font-size: 14px;
-  font-weight: 700;
-  text-underline-offset: .18em;
-}
-
-.wallpaper-heading .wallpaper-jump-links {
-  gap: 8px;
-}
-
-.wallpaper-heading .wallpaper-jump-links a {
-  padding: 0 16px;
-  border-radius: 999px;
-  color: var(--ink);
-  background: #ddf5fa;
-  text-decoration: none;
-}
-
-.wallpaper-heading .wallpaper-jump-links a:hover {
-  background: var(--cyan);
-}
-
-.wallpaper-group-title {
-  margin-top: 0;
-  margin-bottom: 14px;
-  font-size: clamp(18px, 2.5vw, 24px);
-}
-
 .wallpaper-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -123,7 +66,7 @@
   padding: 16px 18px;
 }
 
-.wallpaper-card :is(h3, h4) {
+.wallpaper-card h2 {
   margin: 0;
   font-size: clamp(16px, 2vw, 21px);
   font-weight: 800;
@@ -155,7 +98,9 @@
   font-size: 13px;
 }
 
-.wallpaper-heading .wallpaper-jump-links a:focus-visible,
+.wallpaper-feature:focus-visible,
+.wallpaper-collection-link:focus-visible,
+.wallpaper-series-back:focus-visible,
 .wallpaper-card .wallpaper-download:focus-visible,
 .wallpaper-teaser .button:focus-visible {
   outline: 3px solid var(--cyan-dark);
@@ -206,4 +151,129 @@
 
 .wallpaper-page:has(.wallpaper-top-link.is-floating) .wallpaper-top-link-wrap {
   margin-bottom: 0;
+}
+
+
+.wallpaper-feature {
+  align-items: stretch;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wallpaper-feature > img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.wallpaper-feature:hover .button {
+  background: var(--cyan-dark);
+}
+
+.wallpaper-feature .wallpaper-feature-label {
+  margin: 0 0 12px;
+  color: var(--cyan-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wallpaper-feature h2 {
+  font-size: clamp(27px, 4vw, 42px);
+}
+
+.wallpaper-other-series {
+  margin-bottom: clamp(40px, 7vw, 72px);
+}
+
+.wallpaper-other-series h2 {
+  margin: 0 0 18px;
+  font-size: clamp(23px, 3vw, 32px);
+}
+
+.wallpaper-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.wallpaper-collection-grid li {
+  scroll-margin-top: 16px;
+}
+
+.wallpaper-collection-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+}
+
+.wallpaper-collection-link:hover,
+.wallpaper-collection-grid li:target .wallpaper-collection-link {
+  border-color: var(--cyan-dark);
+}
+
+.wallpaper-collection-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.wallpaper-collection-caption {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding: 14px 16px;
+}
+
+.wallpaper-collection-caption h3 {
+  margin: 0;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+.wallpaper-collection-caption span,
+.wallpaper-card-meta,
+.wallpaper-heading :is(.wallpaper-format, .wallpaper-date-note) {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.wallpaper-series-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--cyan-dark);
+  font-weight: 700;
+  text-underline-offset: .18em;
+}
+
+.wallpaper-card-meta {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .wallpaper-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .wallpaper-feature > img { height: auto; }
+}
+
+@media (max-width: 480px) {
+  .wallpaper-collection-grid { grid-template-columns: 1fr; }
+  .wallpaper-feature { margin-bottom: 40px; }
 }
