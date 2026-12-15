@@ -1,5 +1,42 @@
 const newsEndpoint = "https://524-himitsukichi.microcms.io/api/v1/news";
 
+// Keep the original CMS entries intact. Apply the same selection to both feeds.
+const worksOnly = new Set(["db00-rnf5"]);
+const latestCount = 3;
+
+// Feature announcements are published with the site, alongside the linked pages.
+const siteNews = [
+  { id: "3d-models", date: "2026-12-15", title: "3Dモデルを閲覧・DLできます！", link: "/works/3d-models/" },
+  { id: "hamuzu", date: "2026-12-15", title: "「524はむず」のページを公開！", link: "/works/524-hamuzu/" },
+  { id: "wallpaper-series", date: "2026-12-14", title: "壁紙をシリーズ別に探せます！", link: "/wallpapers/#watercolor" },
+  { id: "wallpaper-launch", date: "2026-12-07", title: "壁紙コーナーを新設しました！", link: "/wallpapers/" },
+];
+
+function mergeNews(contents, latest) {
+  const additions = siteNews.filter(entry => !contents.some(item =>
+    item.id === entry.id || (item.link === entry.link && item.title === entry.title)
+  ));
+  const news = [...contents, ...additions].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return latest ? news.slice(0, latestCount) : news;
+}
+
+function forPublication(item) {
+  if (item.id === "27l2irkq30e2") {
+    // Let later CMS edits replace the old headline and embedded timeline independently.
+    if (item.title === "524のXアカウントが @524_party になりました") {
+      item.title = "XのIDを @524_party に変更";
+    }
+    if (item.body?.includes("twitter-tweet")) {
+      item.body = '<p><a href="https://x.com/nukonuko/status/2121873802732970414">ぬこぬこさん</a>のひと言をきっかけに、<a href="https://x.com/Sagasa8045/status/2121899423861231928">さがさん</a>が新しいIDを募ってくれました。<br>提案や<a href="https://x.com/524_party/status/2123798717539164249">投票</a>で参加してくださったみなさん、ありがとうございました！</p><p><a href="https://x.com/524_party">@524_party をXで見る</a></p>';
+    }
+  }
+  if (item.id === "j9gm292d0") {
+    if (item.title === "壁紙「ウイスキーと524」6点を追加しました") item.title = "壁紙「ウイスキーと524」6枚を追加";
+    if (item.link === "/wallpapers/#whisky") item.link = "/wallpapers/whisky/";
+  }
+  return item;
+}
+
 function response(data, status = 200) {
   return Response.json(data, {
     status,
@@ -16,7 +53,7 @@ export async function onRequestGet({ request, env }) {
 
   const latest = new URL(request.url).searchParams.get("view") === "latest";
   const url = new URL(newsEndpoint);
-  const limit = latest ? 3 : 100;
+  const limit = latest ? latestCount + worksOnly.size : 100;
   url.searchParams.set("limit", String(limit));
   url.searchParams.set("orders", "-date,createdAt");
   url.searchParams.set("fields", latest ? "id,title,date,link" : "id,title,date,link,body");
@@ -34,9 +71,12 @@ export async function onRequestGet({ request, env }) {
       const page = await upstream.json();
       if (!Array.isArray(page.contents) || !Number.isSafeInteger(page.totalCount)) break;
       if (!latest && !page.contents.length && offset < page.totalCount) break;
-      contents.push(...page.contents);
+      for (const item of page.contents) {
+        if (!worksOnly.has(item.id)) contents.push(forPublication(item));
+        if (latest && contents.length === latestCount) break;
+      }
       if (latest || offset + page.contents.length >= page.totalCount) {
-        return response({ contents });
+        return response({ contents: mergeNews(contents, latest) });
       }
     }
   } catch {

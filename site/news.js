@@ -185,28 +185,33 @@
   function renderArchive(contents) {
     const fragment = document.createDocumentFragment();
     for (const item of contents) {
-      const article = make("article", "", "news-article section-wrap");
+      const article = make("article", "", "news-article");
       article.id = newsAnchor(item.id);
       const title = make("h2", item.title);
       title.id = `${article.id}-title`;
       article.setAttribute("aria-labelledby", title.id);
       article.append(newsTime(item.date), title);
-      if (typeof item.body === "string" && item.body.trim()) {
+      const hasBody = typeof item.body === "string" && item.body.trim();
+      if (hasBody) {
         const template = document.createElement("template");
         template.innerHTML = item.body;
         copyContent(template.content, article);
       }
       const href = safeUrl(item.link);
       if (href) {
-        const row = make("p");
-        const link = make("a", "リンク先を見る");
+        const link = make("a", hasBody ? "リンク先を見る" : item.title);
         link.href = href.href;
-        row.append(link);
-        article.append(row);
+        if (hasBody) {
+          const row = make("p");
+          row.append(link);
+          article.append(row);
+        } else {
+          title.replaceChildren(link);
+        }
       }
       fragment.append(article);
     }
-    if (!contents.length) fragment.append(make("p", "公開中のお知らせはありません。", "section-wrap"));
+    if (!contents.length) fragment.append(make("p", "公開中のお知らせはありません。"));
     target.replaceChildren(fragment);
     const hash = location.hash.slice(1);
     if (hash) document.getElementById(hash)?.scrollIntoView();
