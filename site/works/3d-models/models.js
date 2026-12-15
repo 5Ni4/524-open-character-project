@@ -4,7 +4,7 @@ const title = document.querySelector('#dialog-model-title');
 const status = document.querySelector('#model-status');
 const assetRoot = '/assets/models/';
 const frontOrbit = '0deg 78deg auto';
-const models = new Set(['carrot', 'small', 'large', 'sushi', 'banana', 'gummy']);
+const models = new Set(['carrot', 'small', 'large', 'sushi', 'banana', 'gummy', 'large-color']);
 let viewer, initialButton, loadViewer, currentRequest = 0;
 
 for (const button of document.querySelectorAll('.model-preview')) {
