@@ -13,7 +13,8 @@
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
     <link rel="stylesheet" href="/styles.css?v=work-collections-20261208" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
-    <link rel="stylesheet" href="/works/3d-models/models.css" />
+    <link rel="stylesheet" href="/works/3d-models/models.css?v=viewer1" />
+    <script type="module" src="/works/3d-models/models.js"></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
   </head>
   <body class="gallery-page">
@@ -37,32 +38,67 @@
           <a class="text-link" href="/works/?collection=author">← 作者の作品</a>
           <h1 id="models-title">524の3Dモデル</h1>
           <p>にんじん、たい焼き、サーモン寿司。R-524が作った小さな立体たち。</p>
-          <p class="gallery-intro">画像は3Dモデルのプレビューです。サイズはモデルの最長辺です。</p>
+          <p class="gallery-intro">画像を押すと、立体をドラッグして回せます。サイズはモデルの最長辺です。</p>
         </div>
         <img src="/assets/favicon-524.png" width="104" height="104" alt="" />
       </section>
       <section id="model-list" class="section-wrap model-list" aria-labelledby="food-models">
         <h2 id="food-models">食べ物524</h2>
+        <p class="print-guide">印刷する方へ：3MFはBambu Studio用（A1 mini・0.4 mmノズルの設定入り）です。開いたら、ご自身の機種・材料・色・サポートを確認してからスライスしてください。G-codeは含みません。</p>
         <div class="model-grid">
-        <article class="model-card">
-          <img src="/assets/models/carrot.webp" width="640" height="480" alt="オレンジ色のにんじんに青緑の葉と524の数字" />
-          <div class="model-caption"><h3>にんじん524</h3><p>43.9 mm</p></div>
+        <article class="model-card" id="carrot-524">
+          <button class="model-preview" type="button" data-model="carrot" data-title="にんじん524" aria-label="にんじん524を3Dで見る" aria-haspopup="dialog">
+            <img src="/assets/models/carrot-v2.webp" width="640" height="480" alt="オレンジ色のにんじんに青緑の葉と524の数字" />
+            <span class="model-view-label">3Dで見る</span>
+          </button>
+          <div class="model-caption"><h3>にんじん524</h3><p>43.9 mm</p>
+            <a class="model-download" href="/assets/models/carrot-524.3mf" download>3MFをダウンロード<span>3色 / 2.0 MB</span></a>
+          </div>
         </article>
-        <article class="model-card">
-          <img src="/assets/models/large.webp" width="640" height="480" alt="黄色い生地に524の数字が浮き出たたい焼き" />
-          <div class="model-caption"><h3>たい焼き524（大）</h3><p>約66 mm・黄色一色</p></div>
+        <article class="model-card" id="taiyaki-524-large">
+          <button class="model-preview" type="button" data-model="large" data-title="たい焼き524（大）" aria-label="たい焼き524（大）を3Dで見る" aria-haspopup="dialog">
+            <img src="/assets/models/large.webp" width="640" height="480" alt="黄色い生地に524の数字が浮き出たたい焼き" />
+            <span class="model-view-label">3Dで見る</span>
+          </button>
+          <div class="model-caption"><h3>たい焼き524（大）</h3><p>約66 mm・黄色一色</p>
+            <a class="model-download" href="/assets/models/taiyaki-524-large.3mf" download>3MFをダウンロード<span>1色 / 16.3 MB</span></a>
+          </div>
         </article>
-        <article class="model-card">
-          <img src="/assets/models/small.webp" width="640" height="480" alt="黄色い生地にオレンジの数字と青緑の口があるたい焼き" />
-          <div class="model-caption"><h3>たい焼き524（小）</h3><p>43.9 mm・黄色い生地の多色版</p></div>
+        <article class="model-card" id="taiyaki-524-small">
+          <button class="model-preview" type="button" data-model="small" data-title="たい焼き524（小）" aria-label="たい焼き524（小）を3Dで見る" aria-haspopup="dialog">
+            <img src="/assets/models/small.webp" width="640" height="480" alt="黄色い生地にオレンジの数字と青緑の口があるたい焼き" />
+            <span class="model-view-label">3Dで見る</span>
+          </button>
+          <div class="model-caption"><h3>たい焼き524（小）</h3><p>43.9 mm・黄色い生地の多色版</p>
+            <a class="model-download" href="/assets/models/taiyaki-524-small.3mf" download>3MFをダウンロード<span>4色 / 2.3 MB</span></a>
+          </div>
         </article>
-        <article class="model-card">
-          <img src="/assets/models/sushi.webp" width="640" height="480" alt="サーモンをのせた白いシャリに524の数字" />
-          <div class="model-caption"><h3>サーモン寿司524</h3><p>43.9 mm</p></div>
+        <article class="model-card" id="salmon-sushi-524">
+          <button class="model-preview" type="button" data-model="sushi" data-title="サーモン寿司524" aria-label="サーモン寿司524を3Dで見る" aria-haspopup="dialog">
+            <img src="/assets/models/sushi.webp" width="640" height="480" alt="サーモンをのせた白いシャリに524の数字" />
+            <span class="model-view-label">3Dで見る</span>
+          </button>
+          <div class="model-caption"><h3>サーモン寿司524</h3><p>43.9 mm</p>
+            <a class="model-download" href="/assets/models/salmon-sushi-524.3mf" download>3MFをダウンロード<span>3色 / 2.9 MB</span></a>
+          </div>
         </article>
         </div>
       </section>
     </main>
+    <dialog id="model-dialog" aria-labelledby="dialog-model-title">
+      <div class="model-dialog-head">
+        <h2 id="dialog-model-title"></h2>
+        <form method="dialog"><button class="model-control" type="submit" aria-label="3D表示を閉じる">閉じる</button></form>
+      </div>
+      <p id="model-help">ドラッグで回転。ピンチまたはスクロールで拡大・縮小。</p>
+      <div id="model-stage"></div>
+      <p id="model-status" role="status"></p>
+      <div class="model-controls" aria-label="3Dプレビューの操作">
+        <button class="model-control" type="button" data-rotate="-1" aria-label="左へ回す">← 回す</button>
+        <button class="model-control" type="button" data-rotate="1" aria-label="右へ回す">回す →</button>
+        <button class="model-control" type="button" id="model-reset">初期位置</button>
+      </div>
+    </dialog>
     <footer class="site-footer">
       <a class="footer-brand" href="/"><img class="brand-icon" src="/assets/favicon-524.png" alt="" /><span>524のひみつ基地</span></a>
       <p>作品の権利は作者に帰属します。掲載や取り下げについては、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524へご連絡ください</a>。<br /><a href="/privacy/">プライバシー</a></p>
