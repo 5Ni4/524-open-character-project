@@ -8,7 +8,7 @@ const latestCount = 3;
 const siteNews = [
   { id: "3d-models", date: "2026-12-15", title: "3Dモデルを閲覧・DLできます！", link: "/works/3d-models/" },
   { id: "hamuzu", date: "2026-12-15", title: "「524はむず」のページを公開！", link: "/works/524-hamuzu/" },
-  { id: "wallpaper-series", date: "2026-12-14", title: "壁紙をシリーズ別に探せます！", link: "/wallpapers/#watercolor" },
+  { id: "wallpaper-series", date: "2026-12-14", title: "壁紙をシリーズ別に探せます！", link: "/wallpapers/#wallpaper-collections-title" },
   { id: "wallpaper-launch", date: "2026-12-07", title: "壁紙コーナーを新設しました！", link: "/wallpapers/" },
 ];
 
