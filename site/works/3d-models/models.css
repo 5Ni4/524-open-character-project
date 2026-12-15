@@ -9,6 +9,7 @@
 .model-caption { padding: 13px 15px 16px; }
 .model-caption h3 { margin: 0 0 3px; font-size: 16px; line-height: 1.5; }
 .model-caption p { margin: 0; font-size: 13px; line-height: 1.55; }
+@media (min-width: 1120px) { .model-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 390px) { .model-grid { gap: 9px; } .model-caption { padding: 10px 9px 12px; } .model-caption h3 { font-size: 14px; } }
 .print-guide { margin: 0 0 18px; max-width: 76ch; font-size: .9rem; line-height: 1.7; }
@@ -26,3 +27,7 @@
 #model-stage model-viewer { display: block; width: 100%; height: min(51dvh, 465px); min-height: 190px; }
 .model-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 .model-control { padding: 7px 10px; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); cursor: pointer; font-size: .84rem; }
+
+.model-controls .model-control { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; color: inherit; }
+.model-controls .model-control:hover { border-color: currentColor; }
+.model-controls .model-control svg { width: 20px; height: 20px; }
