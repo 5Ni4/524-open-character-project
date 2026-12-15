@@ -151,6 +151,9 @@ jobs:
           const files = [
             ['/', 'site/index.html'],
             ['/works/', 'site/works/index.html'],
+            ['/works/524-hamuzu/', 'site/works/524-hamuzu/index.html'],
+            ['/works/524-hamuzu/hamuzu.css', 'site/works/524-hamuzu/hamuzu.css'],
+            ...fs.readdirSync('site/assets/hamuzu').map(name => [`/assets/hamuzu/${name}`, `site/assets/hamuzu/${name}`]),
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
             ['/weather.js', 'site/weather.js'],
