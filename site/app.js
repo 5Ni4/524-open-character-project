@@ -16,6 +16,14 @@ const initialParams = new URLSearchParams(window.location?.search || "");
 
 const CODE_ADDED_WORKS = [
   {
+    "title": "524、宇宙の果てへ（音楽付き90秒）",
+    "post_url": "https://x.com/hawkymisc/status/2133182302826139971",
+    "creator_name": "ほーきー(Hawkie)",
+    "creator_url": "https://x.com/hawkymisc",
+    "category": "その他",
+    "comment": "#AICatchup"
+  },
+  {
     "title": "524ぱーりぃたいむ",
     "post_url": "https://x.com/66nerumu/status/2124529043643281717",
     "creator_name": "あさ",
