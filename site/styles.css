@@ -197,7 +197,7 @@ button { color: inherit; }
 }
 .hashtag-card {
   display: grid;
-  grid-template-columns: auto 72px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
@@ -219,7 +219,6 @@ button { color: inherit; }
   box-shadow: 0 1px 1px #172b4d29;
   content: "";
 }
-.hashtag-preview { display: block; width: 72px; height: 52px; border-radius: 4px; object-fit: cover; }
 .hashtag-card:hover { border-color: var(--cyan-dark); }
 .hashtag-card:hover > span { text-decoration: underline; text-underline-offset: 3px; }
 .hashtag-card:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
@@ -227,6 +226,10 @@ button { color: inherit; }
 .note-icon { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: var(--cyan-dark); font-family: Georgia, serif; font-weight: 800; }
 .inside-joke-note strong { font-size: 11px; }
 .inside-joke-note p { margin: 4px 0 0; color: var(--ink); font-size: 10px; line-height: 1.6; }
+.inside-joke-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.inside-joke-tags a { display: block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 11px; font-weight: 800; text-decoration: none; }
+.inside-joke-tags a:hover, .inside-joke-tags a:focus-visible { border-color: var(--cyan-dark); text-decoration: underline; text-underline-offset: 2px; }
+
 .inside-joke-note > a { margin-left: auto; flex: 0 0 auto; font-size: 10px; font-weight: 800; text-underline-offset: 3px; }
 
 .about-section {
