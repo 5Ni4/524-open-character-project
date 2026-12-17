@@ -473,3 +473,16 @@
   .wallpaper-preview-caption { flex-direction: column; text-align: center; }
   .wallpaper-preview-actions .button { padding-inline: 9px; font-size: 13px; }
 }
+
+/* Color feedback only: wallpaper actions should never jump or lift. */
+.wallpaper-page :is(.wallpaper-actions, .wallpaper-preview-actions) .button {
+  transition: background-color .16s ease, color .16s ease, filter .16s ease;
+}
+.wallpaper-page :is(.wallpaper-actions, .wallpaper-preview-actions) .button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+.wallpaper-page .wallpaper-preview-download:hover { background-color: #25a6c2; }
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-page :is(.wallpaper-actions, .wallpaper-preview-actions) .button { transition: none; }
+}
