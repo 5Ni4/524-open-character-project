@@ -48,6 +48,7 @@ button { color: inherit; }
 .button-primary { color: var(--white); background: var(--ink); }
 .button-primary:hover:not(:disabled) { background: #0e203d; }
 .button:disabled { opacity: .45; cursor: not-allowed; }
+.line-sticker-link { padding-block: 12px 24px; }
 .text-link { font-size: 13px; font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .hero-art { display: grid; place-items: center; }
 .art-frame { position: relative; width: min(100%, 410px); overflow: hidden; border-radius: 22px; }
@@ -178,9 +179,6 @@ button { color: inherit; }
 .empty-state p { max-width: 450px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .empty-state a { color: var(--cyan-dark); font-weight: 800; }
 .more-button { display: flex; margin: 28px auto 0; }
-.line-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 32px; margin-bottom: 32px; padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
-.line-invite h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); line-height: 1.4; }
-.line-invite p { margin: 6px 0 0; font-size: 14px; line-height: 1.7; }
 
 .button-secondary { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
 .button-secondary:hover:not(:disabled) { color: var(--white); background: var(--ink); }
