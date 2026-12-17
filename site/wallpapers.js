@@ -88,6 +88,8 @@ if (previewCards.length && typeof window.HTMLDialogElement?.prototype.showModal 
     card.prepend(open);
     open.addEventListener('click', () => {
       openedFrom = open;
+      const ratio = Number(thumb.getAttribute('width')) / Number(thumb.getAttribute('height'));
+      image.style.setProperty('--preview-ratio', Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9);
       image.src = thumb.currentSrc || thumb.src;
       image.alt = thumb.alt;
       heading.textContent = title;
