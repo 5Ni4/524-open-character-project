@@ -157,6 +157,8 @@ jobs:
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
             ['/weather.js', 'site/weather.js'],
+            ['/assets/weather/weather-snowflake.svg', 'site/assets/weather/weather-snowflake.svg'],
+            ['/assets/weather/weather-teruteru.svg', 'site/assets/weather/weather-teruteru.svg'],
             ['/projects/', 'site/projects/index.html'],
             ['/app.js', 'site/app.js'],
             ['/analytics.js', 'site/analytics.js'],

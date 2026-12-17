@@ -7,8 +7,8 @@
   const choices = [
     ["sunny", "はれ", sun],
     ["cloudy", "くもり", cloud],
-    ["snowy", "ゆき", cloud],
-    ["rainy", "あめ", cloud],
+    ["snowy", "ゆき", "/assets/weather/weather-snowflake.svg"],
+    ["rainy", "あめ", "/assets/weather/weather-teruteru.svg"],
   ];
   const cycleIcon = cycle.querySelector("img");
   const cycleLabel = cycle.querySelector("#weather-current");
@@ -19,7 +19,6 @@
     index = nextIndex;
     const [value, label, src] = choices[index];
     document.body.dataset.weather = value;
-    cycle.dataset.weatherIcon = value;
     cycleIcon.src = src;
     cycleLabel.textContent = label;
   }
