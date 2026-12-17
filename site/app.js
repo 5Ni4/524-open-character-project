@@ -26,6 +26,8 @@ const CODE_ADDED_WORKS = [
   {
     "title": "524ぱーりぃたいむ",
     "post_url": "https://x.com/66nerumu/status/2124529043643281717",
+    "preview_image": "/assets/work-previews/party-time-by-asa.webp",
+    "preview_alt": "あささんの「524ぱーりぃたいむ」。色とりどりのキャラクターが食卓を囲む",
     "creator_name": "あさ",
     "creator_url": "https://x.com/66nerumu",
     "category": "イラスト・画像",
@@ -58,6 +60,8 @@ const CODE_ADDED_WORKS = [
   {
     "title": "524擬人化のキャラクターシート（黄パーカー・呪耐性付き）",
     "post_url": "https://x.com/Saber5656/status/2103367386036617645",
+    "preview_image": "/assets/work-previews/character-sheet-by-saber.webp",
+    "preview_alt": "せいばーさんのキャラクターシート。黄色いパーカーを着た擬人化524",
     "creator_name": "せいばー",
     "creator_url": "https://x.com/Saber5656",
     "category": "設定・アイデア",
@@ -170,6 +174,8 @@ const CODE_ADDED_WORKS = [
   {
     "title": "3Dプリントした「入退社芸人」プレート",
     "post_url": "https://x.com/hawkymisc/status/2114575567161008437",
+    "preview_image": "/assets/work-previews/3d-plate-by-hawkie.webp",
+    "preview_alt": "ほーきーさんの「入退社芸人」。木の机に並べた黄色の3Dプリントプレート",
     "creator_name": "ほーきー(Hawkie)",
     "creator_url": "https://x.com/hawkymisc",
     "category": "グッズ",
@@ -1123,17 +1129,15 @@ function visibleItems() {
   });
 }
 
+const HOME_FEATURED_COMMUNITY = [
+  "https://x.com/66nerumu/status/2124529043643281717",
+  "https://x.com/hawkymisc/status/2114575567161008437",
+  "https://x.com/Saber5656/status/2103367386036617645"
+];
+
 function previewItems(items) {
-  const withImages = items.filter((item) => workImageUrl(item.preview_image));
-  const candidates = withImages.length >= 3 ? withImages : items;
-  const selected = [];
-  for (const category of ["イラスト・画像", "グッズ", "設定・アイデア"]) {
-    const item = candidates.find((work) => work.category === category
-      && !selected.some((chosen) => chosen.creator_url === work.creator_url))
-      || candidates.find((work) => work.category === category);
-    if (item) selected.push(item);
-  }
-  return [...selected, ...candidates.filter((item) => !selected.includes(item))].slice(0, 3);
+  const available = new Map(items.map((item) => [safeXPostUrl(item.post_url), item]));
+  return HOME_FEATURED_COMMUNITY.map((url) => available.get(url)).filter(Boolean);
 }
 
 function updateGalleryQuery() {
