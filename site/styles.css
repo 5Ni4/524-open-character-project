@@ -156,7 +156,7 @@ button { color: inherit; }
 }
 .gallery-page .works-grid { align-items: start; }
 .works-grid--embeds .work-card { position: relative; flex-direction: column; }
-.works-grid--embeds .work-card:not([data-post-state]) > .work-card-link {
+.works-grid--embeds .work-card:not([data-post-state]):not(.work-card-series) > .work-card-link {
   min-height: clamp(270px, 32vw, 330px);
   justify-content: center;
 }
