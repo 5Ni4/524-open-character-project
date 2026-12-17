@@ -1,48 +1,44 @@
 (() => {
-  const group = document.querySelector("[data-weather-switch]");
   const cycle = document.querySelector("[data-weather-cycle]");
-  if (!group || !cycle) return;
+  if (!cycle) return;
 
-  const choices = Array.from(group.querySelectorAll('input[name="weather"]'));
+  const sun = "/assets/mizuiro-icons/79-sun-A.webp";
+  const cloud = "/assets/mizuiro-icons/63-cloud-A.webp";
+  const choices = [
+    ["sunny", "はれ", sun],
+    ["cloudy", "くもり", cloud],
+    ["snowy", "ゆき", cloud],
+    ["rainy", "あめ", cloud],
+  ];
   const cycleIcon = cycle.querySelector("img");
   const cycleLabel = cycle.querySelector("#weather-current");
   const key = "524-home-weather";
+  let index = 0;
 
-  function setWeather(choice) {
-    const option = choice.nextElementSibling;
-    choice.checked = true;
-    document.body.dataset.weather = choice.value;
-    cycle.dataset.weatherIcon = choice.value;
-    cycleIcon.src = option.querySelector("img").src;
-    cycleLabel.textContent = option.textContent.trim();
+  function setWeather(nextIndex) {
+    index = nextIndex;
+    const [value, label, src] = choices[index];
+    document.body.dataset.weather = value;
+    cycle.dataset.weatherIcon = value;
+    cycleIcon.src = src;
+    cycleLabel.textContent = label;
   }
 
-  function changeWeather(choice) {
-    setWeather(choice);
-    try {
-      localStorage.setItem(key, choice.value);
-    } catch {
-      // The current selection remains active for this visit.
-    }
-  }
-
-  let savedWeather;
   try {
-    savedWeather = localStorage.getItem(key);
+    const saved = localStorage.getItem(key);
+    index = Math.max(0, choices.findIndex(([choice]) => choice === saved));
   } catch {
-    // The controls still work when browser storage is unavailable.
+    // Storage can be unavailable without disabling the control.
   }
-
-  setWeather(choices.find(choice => choice.value === savedWeather) || choices[0]);
-  group.hidden = false;
+  setWeather(index);
   cycle.hidden = false;
 
-  group.addEventListener("change", event => {
-    if (choices.includes(event.target) && event.target.checked) changeWeather(event.target);
-  });
-
   cycle.addEventListener("click", () => {
-    const index = choices.findIndex(choice => choice.checked);
-    changeWeather(choices[(index + 1) % choices.length]);
+    setWeather((index + 1) % choices.length);
+    try {
+      localStorage.setItem(key, choices[index][0]);
+    } catch {
+      // This visit still uses the selected weather.
+    }
   });
 })();

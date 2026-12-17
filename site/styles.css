@@ -375,3 +375,31 @@ button { color: inherit; }
 @media (max-width: 520px) {
   .gallery-bottom { align-items: flex-start; flex-direction: column; }
 }
+
+/* The homepage has one weather control, in the header. */
+.main-nav .weather-cycle:not([hidden]) {
+  display: inline-flex;
+  min-width: 119px;
+  min-height: 44px;
+  flex-direction: row;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.main-nav .weather-cycle:hover { background-color: #ddf5fa; border-color: var(--cyan-dark); }
+.main-nav .weather-cycle:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
+.main-nav .weather-cycle::before { top: 26px; left: 18px; margin-top: 0; }
+.weather-prefix { color: var(--muted); }
+@media (max-width: 700px) {
+  .main-nav .weather-cycle:not([hidden]) { min-width: 102px; gap: 5px; padding-inline: 8px; }
+  .main-nav .weather-cycle::before { left: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav .weather-cycle { transition: none; }
+}
