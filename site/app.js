@@ -200,24 +200,18 @@ const CODE_ADDED_WORKS = [
     "comment": ""
   },
   {
-    "title": "食パンのベッドで眠る524",
+    "title": "パンのベッドで眠る524",
     "post_url": "https://x.com/524_party/status/2103869843632197793",
     "preview_image": "/assets/work-previews/toast-bed.webp",
     "preview_alt": "食パンのベッドで目玉焼きの布団をかけて眠る524",
     "creator_name": "R-524",
     "creator_url": "https://x.com/524_party",
     "category": "イラスト・画像",
-    "comment": "#おやすみ524"
-  },
-  {
-    "title": "クロワッサンのベッドで眠る524",
-    "post_url": "https://x.com/524_party/status/2104208743588413811",
-    "preview_image": "/assets/work-previews/croissant-bed.webp",
-    "preview_alt": "月と星の下、クロワッサンのベッドで眠る524",
-    "creator_name": "R-524",
-    "creator_url": "https://x.com/524_party",
-    "category": "イラスト・画像",
-    "comment": "#おやすみ524"
+    "comment": "#おやすみ524 食パン クロワッサン",
+    "gallery_path": "/works/bread-beds/",
+    "related_post_urls": [
+      "https://x.com/524_party/status/2104208743588413811"
+    ]
   },
   {
     "title": "524タピ",
@@ -1035,7 +1029,7 @@ function safeXPostUrl(value) {
   }
 }
 
-const CODE_ADDED_NORMALIZED_POST_URLS = new Set(CODE_ADDED_WORKS.map((item) => safeXPostUrl(item.post_url)));
+const CODE_ADDED_NORMALIZED_POST_URLS = new Set(CODE_ADDED_WORKS.flatMap((item) => [item.post_url, ...(item.related_post_urls || [])].map(safeXPostUrl)));
 
 function emptyState(title, message, withLink = false) {
   const wrapper = document.createElement("div");
@@ -1073,11 +1067,16 @@ function addWorkCard(item) {
   card.className = "work-card";
   const link = document.createElement("a");
   link.className = "work-card-link";
-  link.href = postUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  const galleryPath = item.gallery_path === "/works/bread-beds/" ? item.gallery_path : "";
+  link.href = galleryPath || postUrl;
+  if (!galleryPath) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else {
+    card.classList.add("work-card-series");
+  }
 
-  const imageUrl = isGalleryPreview ? workImageUrl(item.preview_image) : "";
+  const imageUrl = isGalleryPreview || galleryPath ? workImageUrl(item.preview_image) : "";
   if (imageUrl) {
     const image = document.createElement("img");
     image.className = "work-card-image";
@@ -1095,15 +1094,15 @@ function addWorkCard(item) {
   title.textContent = (typeof item.title === "string" && item.title.trim()) || "作品を見る";
   const destination = document.createElement("span");
   destination.className = "work-card-destination";
-  destination.textContent = "Xで見る";
+  destination.textContent = galleryPath ? "ギャラリーを見る" : "Xで見る";
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = " ↗";
+  arrow.textContent = galleryPath ? " →" : " ↗";
   destination.append(arrow);
   caption.append(title, destination);
   link.append(caption);
   card.append(link);
-  if (!isGalleryPreview) card.dataset.postId = postUrl.split("/").pop();
+  if (!isGalleryPreview && !galleryPath) card.dataset.postId = postUrl.split("/").pop();
   return card;
 }
 
