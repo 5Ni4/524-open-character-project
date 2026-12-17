@@ -222,15 +222,12 @@ button { color: inherit; }
 .hashtag-card:hover { border-color: var(--cyan-dark); }
 .hashtag-card:hover > span { text-decoration: underline; text-underline-offset: 3px; }
 .hashtag-card:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
-.inside-joke-note { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-tint); }
-.note-icon { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #fff; background: var(--cyan-dark); font-family: Georgia, serif; font-weight: 800; }
-.inside-joke-note strong { font-size: 11px; }
-.inside-joke-note p { margin: 4px 0 0; color: var(--ink); font-size: 10px; line-height: 1.6; }
+.inside-joke-note { margin: 18px 0 0; padding: 0 clamp(4px, 1vw, 12px); }
+.inside-joke-note h3 { margin: 0; color: #4a6278; font-size: 12px; font-weight: 700; }
 .inside-joke-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .inside-joke-tags a { display: block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 11px; font-weight: 800; text-decoration: none; }
 .inside-joke-tags a:hover, .inside-joke-tags a:focus-visible { border-color: var(--cyan-dark); text-decoration: underline; text-underline-offset: 2px; }
 
-.inside-joke-note > a { margin-left: auto; flex: 0 0 auto; font-size: 10px; font-weight: 800; text-underline-offset: 3px; }
 
 .about-section {
   --grid-line: #dce9f3;
@@ -324,9 +321,6 @@ button { color: inherit; }
   .hashtag-section { padding: 48px 0 60px; }
   .hashtag-grid { grid-template-columns: 1fr; gap: 8px; }
   .hashtag-card { font-size: 13px; }
-  .inside-joke-note { align-items: flex-start; flex-wrap: wrap; padding: 13px; }
-  .inside-joke-note > div { flex: 1; }
-  .inside-joke-note > a { margin-left: 39px; }
   .about-section { border-radius: 18px; }
   .submit-section { padding-top: 55px; padding-bottom: 58px; }
   .submit-card { padding: 19px; border-radius: 21px; }
