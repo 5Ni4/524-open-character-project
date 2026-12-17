@@ -1,3 +1,17 @@
+const wallpaperWeatherKey = '524-home-weather';
+const wallpaperWeatherByPage = {'/wallpapers/autumn-rain/': 'rainy', '/wallpapers/winter/': 'snowy'};
+const wallpaperWeathers = new Set(['sunny', 'cloudy', 'rainy', 'snowy']);
+function applyWallpaperWeather() {
+  let saved;
+  try { saved = localStorage.getItem(wallpaperWeatherKey); } catch {}
+  document.body.dataset.wallpaperWeather = wallpaperWeatherByPage[location.pathname] ||
+    (wallpaperWeathers.has(saved) ? saved : 'sunny');
+}
+applyWallpaperWeather();
+window.addEventListener('storage', event => {
+  if (event.key === wallpaperWeatherKey || event.key === null) applyWallpaperWeather();
+});
+
 const backToTop = document.querySelector('.wallpaper-top-link');
 
 if (backToTop) {
@@ -65,17 +79,24 @@ if (previewCards.length && typeof window.HTMLDialogElement?.prototype.showModal 
   preview.setAttribute('aria-labelledby', 'wallpaper-preview-title');
   preview.innerHTML = `
     <div class="wallpaper-preview-panel">
-      <button type="button" class="wallpaper-preview-close" aria-label="拡大表示を閉じる" autofocus>×</button>
+      <div class="wallpaper-preview-stage">
+      <button type="button" class="wallpaper-preview-close" aria-label="拡大表示を閉じる" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <img class="wallpaper-preview-image" alt="">
+      </div>
       <div class="wallpaper-preview-caption">
         <h2 id="wallpaper-preview-title"></h2>
-        <a class="button wallpaper-preview-download" download>原寸PNGを保存</a>
+        <div class="wallpaper-preview-actions">
+          <a class="button wallpaper-preview-download" download>原寸PNGを保存</a>
+          <a class="button wallpaper-preview-x" target="_blank" rel="noopener noreferrer">Xでつぶやく</a>
+        </div>
       </div>
     </div>`;
   document.body.append(preview);
+  const stage = preview.querySelector('.wallpaper-preview-stage');
   const image = preview.querySelector('img');
   const heading = preview.querySelector('h2');
   const save = preview.querySelector('[download]');
+  const postOnX = preview.querySelector('.wallpaper-preview-x');
   let openedFrom;
   for (const card of previewCards) {
     const thumb = card.querySelector('img');
@@ -89,12 +110,18 @@ if (previewCards.length && typeof window.HTMLDialogElement?.prototype.showModal 
     open.addEventListener('click', () => {
       openedFrom = open;
       const ratio = Number(thumb.getAttribute('width')) / Number(thumb.getAttribute('height'));
-      image.style.setProperty('--preview-ratio', Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9);
+      stage.style.setProperty('--preview-ratio', Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9);
       image.src = thumb.currentSrc || thumb.src;
       image.alt = thumb.alt;
       heading.textContent = title;
       save.href = original.href;
       save.download = original.download;
+      const shareLink = new URL(document.querySelector('link[rel="canonical"]').href);
+      shareLink.hash = card.id;
+      const intent = new URL('https://x.com/intent/tweet');
+      intent.searchParams.set('text', title + '｜524の壁紙');
+      intent.searchParams.set('url', shareLink.href);
+      postOnX.href = intent.href;
       preview.showModal();
       const full = new Image();
       full.onload = () => {
