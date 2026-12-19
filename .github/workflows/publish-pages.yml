@@ -200,6 +200,11 @@ jobs:
             ['/works/proverbs/proverbs.css', 'site/works/proverbs/proverbs.css'],
             ...fs.readdirSync('site/assets/proverbs').map(name => [`/assets/proverbs/${name}`, `site/assets/proverbs/${name}`]),
             ...fs.readdirSync('site/assets/hamuzu').map(name => [`/assets/hamuzu/${name}`, `site/assets/hamuzu/${name}`]),
+            ['/x-headers/', 'site/x-headers/index.html'],
+            ['/x-headers/headers.css', 'site/x-headers/headers.css'],
+            ...fs.readdirSync('site/assets/x-headers').map(name => [
+              `/assets/x-headers/${name}`, `site/assets/x-headers/${name}`,
+            ]),
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
             ['/weather.js', 'site/weather.js'],
@@ -230,7 +235,11 @@ jobs:
               }
               for (const path of ['/api/news', '/api/news?view=latest']) {
                 const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
-                if (!response.ok || !Array.isArray((await response.json()).contents)) throw new Error(`${path} is unavailable.`);
+                const data = await response.json();
+                if (!response.ok || !Array.isArray(data.contents)) throw new Error(`${path} is unavailable.`);
+                if (path === '/api/news' && !data.contents.some(entry => entry.link === '/x-headers/')) {
+                  throw new Error('The X header announcement is missing from the news archive.');
+                }
               }
               fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Published and verified the site, including the live microCMS news at ${origin}/news/\n`);
               process.exit(0);

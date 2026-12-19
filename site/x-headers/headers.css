@@ -1,0 +1,21 @@
+.x-headers { padding-block: clamp(24px, 6vw, 56px) 64px; }
+.x-headers h1 { margin: 8px 0 12px; font-size: clamp(32px, 6vw, 56px); line-height: 1.18; letter-spacing: -.04em; }
+.x-headers .section-kicker { color: var(--cyan-dark); }
+.x-headers-intro { max-width: 44rem; margin: 0 0 26px; line-height: 1.8; }
+.x-header-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--white); }
+.x-header-featured { border: 2px solid var(--yellow); box-shadow: var(--shadow); }
+.x-header-image { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; }
+.x-header-details { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.x-header-details h2, .x-header-details h3 { margin: 0; font-size: 18px; }
+.x-header-details p { margin: 0 0 4px; color: var(--cyan-dark); font-size: 13px; font-weight: 750; }
+.x-header-download { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 8px; background: var(--surface-tint); color: var(--ink); font-size: 14px; font-weight: 750; text-decoration: none; }
+.x-header-featured .x-header-download { background: var(--yellow); }
+.x-header-download:hover { text-decoration: underline; text-underline-offset: .2em; }
+.x-header-download:focus-visible { outline: 3px solid var(--cyan-dark); outline-offset: 3px; }
+.x-header-gallery { margin-top: 38px; }
+.x-header-gallery h2 { margin-bottom: 16px; font-size: clamp(22px, 4vw, 30px); }
+.x-header-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 680px) {
+  .x-header-grid { grid-template-columns: minmax(0, 1fr); }
+  .x-header-details { padding: 12px; }
+}
