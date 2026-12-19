@@ -69,9 +69,11 @@ jobs:
           tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
           assert tags.count('class="hashtag-card"') == 8
           assert not any(symbol in tags for symbol in ('↗', '→', 'hashtag-card-arrow'))
-          home_links = re.search(r'<nav class="section-wrap home-content-nav"[^>]*>.*?</nav>', homepage, re.S).group()
-          assert home_links.count('class="home-content-link"') == 4
-          assert not any(symbol in home_links for symbol in ('↗', '→'))
+          for section_id in ('wallpapers', 'projects', 'stickers', 'author'):
+              section = re.search(rf'<section [^>]*id="{section_id}"[^>]*>.*?</section>', homepage, re.S)
+              assert section and f'<h2 id="{section_id}-title">' in section.group(), section_id
+              assert section.group().count('href=') == 1
+              assert not any(symbol in section.group() for symbol in ('↗', '→'))
 
 
 
