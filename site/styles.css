@@ -184,40 +184,31 @@ button { color: inherit; }
 
 .hashtag-section { padding: 66px 0 88px; border-top: 1px solid var(--line); }
 .hashtag-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
-  padding: clamp(12px, 3vw, 24px);
-  border: 1px solid #ccdce9;
-  border-radius: 18px;
-  background: #eef5fb;
 }
 .hashtag-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--white);
-  box-shadow: 0 2px 0 #172b4d0d;
-  font-size: 14px;
-  font-weight: 800;
+  gap: 9px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #b9dbe7;
+  border-radius: 999px;
+  background: #e0f4f9;
+  color: var(--ink);
+  font-size: clamp(13px, 1.7vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
   overflow-wrap: anywhere;
   text-decoration: none;
 }
-.hashtag-card::before {
-  width: 8px;
-  height: 8px;
-  border: 1px solid #c8a900;
-  border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 1px 1px #172b4d29;
-  content: "";
-}
-.hashtag-card:hover { border-color: var(--cyan-dark); }
-.hashtag-card:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+.hashtag-card:hover { background: #cfeef5; border-color: var(--cyan-dark); }
+.hashtag-card:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.hashtag-card-arrow { flex: none; color: var(--cyan-dark); font-size: .85em; }
 .hashtag-card:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
 .inside-joke-note { margin: 18px 0 0; padding: 0 clamp(4px, 1vw, 12px); }
 .inside-joke-note h3 { margin: 0; color: #4a6278; font-size: 12px; font-weight: 700; }
@@ -316,8 +307,7 @@ button { color: inherit; }
   .filter-chip { min-height: 32px; padding: 0 10px; font-size: 9px; }
   .works-grid { grid-template-columns: 1fr; gap: 13px; }
   .hashtag-section { padding: 48px 0 60px; }
-  .hashtag-grid { grid-template-columns: 1fr; gap: 8px; }
-  .hashtag-card { font-size: 13px; }
+  .hashtag-grid { gap: 8px; }
   .about-section { border-radius: 18px; }
   .submit-section { padding-top: 55px; padding-bottom: 58px; }
   .submit-card { padding: 19px; border-radius: 21px; }
