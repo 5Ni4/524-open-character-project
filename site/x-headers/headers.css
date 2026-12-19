@@ -19,3 +19,8 @@
   .x-header-grid { grid-template-columns: minmax(0, 1fr); }
   .x-header-details { padding: 12px; }
 }
+
+.x-header-owner { display: flex; align-items: center; gap: clamp(12px, 3vw, 22px); margin-top: 20px; padding: clamp(14px, 3vw, 24px); }
+.x-header-owner img { width: clamp(64px, 15vw, 108px); height: auto; border-radius: 50%; }
+.x-header-owner h2 { margin: 0 0 5px; font-size: clamp(16px, 3vw, 20px); }
+.x-header-owner a { color: var(--cyan-dark); font-size: 14px; text-underline-offset: .18em; }
