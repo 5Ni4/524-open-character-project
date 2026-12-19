@@ -281,6 +281,7 @@ button { color: inherit; }
   .weather-cycle:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
   .weather-cycle::before { margin-top: -4px; }
   .main-nav { justify-content: flex-start; gap: 4px 10px; width: 100%; font-size: 12px; }
+  .home-site-header .main-nav { column-gap: 16px; }
   .main-nav a { min-height: 44px; }
   .hero { grid-template-columns: 1fr; gap: 22px; width: calc(100% - 32px); margin: 8px auto 40px; padding: 26px 22px 22px; border-radius: 24px; }
   .hero h1 { margin-bottom: 12px; font-size: clamp(34px, 9vw, 48px); }
@@ -394,7 +395,7 @@ button { color: inherit; }
   .main-nav .weather-cycle::before { left: 15px; }
 }
 @media (min-width: 621px) and (max-width: 720px) {
-  .home-site-header .main-nav { flex-wrap: nowrap; column-gap: clamp(8px, 1.4vw, 10px); font-size: 12px; }
+  .home-site-header .main-nav { flex-wrap: nowrap; column-gap: clamp(16px, 2.6vw, 18px); font-size: 12px; }
   .home-site-header .main-nav a { min-height: 44px; }
   .home-site-header .weather-cycle:not([hidden]) { min-width: 94px; }
 }
