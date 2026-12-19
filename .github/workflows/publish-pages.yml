@@ -60,6 +60,17 @@ jobs:
           assert pathlib.Path('functions/api/works.js').is_file()
           print(f'Validated {len(works)} unique works and the gallery page.')
 
+          for page in pathlib.Path('site').rglob('*.html'):
+              source = page.read_text()
+              for nav in re.findall(r'<nav class="main-nav"[^>]*>.*?</nav>', source, re.S):
+                  assert '作品を送る' not in nav and 'nav-submit' not in nav, page
+          homepage = pathlib.Path('site/index.html').read_text()
+          assert 'id="submit"' in homepage
+          tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
+          assert tags.count('class="hashtag-card"') == 8
+          assert not any(symbol in tags for symbol in ('↗', '→', 'hashtag-card-arrow'))
+
+
           class ProverbsGallery(HTMLParser):
               def __init__(self):
                   super().__init__()
