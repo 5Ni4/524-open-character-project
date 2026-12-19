@@ -6,6 +6,7 @@ const latestCount = 3;
 
 // Feature announcements are published with the site, alongside the linked pages.
 const siteNews = [
+  { id: "proverbs", date: "2026-12-19", title: "「524のことわざ」を公開！", link: "/works/proverbs/" },
   { id: "wallpaper-share", date: "2026-12-17", title: "壁紙を拡大・Xでシェアできます！", link: "/wallpapers/autumn-rain/#autumn-ginkgo-street" },
   { id: "3d-models", date: "2026-12-15", title: "3Dモデルを閲覧・DLできます！", link: "/works/3d-models/" },
   { id: "hamuzu", date: "2026-12-15", title: "「524はむず」のページを公開！", link: "/works/524-hamuzu/" },

@@ -60,6 +60,33 @@ jobs:
           assert pathlib.Path('functions/api/works.js').is_file()
           print(f'Validated {len(works)} unique works and the gallery page.')
 
+          class ProverbsGallery(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.images = []
+                  self.links = []
+
+              def handle_starttag(self, tag, attributes):
+                  attrs = dict(attributes)
+                  if tag == 'img' and attrs.get('src', '').startswith('/assets/proverbs/'):
+                      assert attrs.get('alt'), attrs
+                      self.images.append(attrs['src'])
+                  if tag == 'a' and attrs.get('href', '').startswith('/assets/proverbs/'):
+                      self.links.append(attrs['href'])
+
+          proverb_page = pathlib.Path('site/works/proverbs/index.html').read_text()
+          proverbs = ProverbsGallery()
+          proverbs.feed(proverb_page)
+          assert proverbs.images and len(proverbs.images) == len(set(proverbs.images))
+          assert sorted(proverbs.images) == sorted(proverbs.links)
+          for url in proverbs.images:
+              assert re.fullmatch(r'/assets/proverbs/[a-z0-9-]+\.webp', url), url
+              assert pathlib.Path('site' + url).is_file(), url
+          assert 'href="/works/proverbs/"' in pathlib.Path('site/works/index.html').read_text()
+          assert 'href="/privacy/"' in proverb_page
+          assert proverb_page.count('src="/analytics.js?v=settings-20261208"') == 1
+          print(f'Validated {len(proverbs.images)} proverb illustrations, image links and navigation.')
+
           class WallpaperAssets(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -153,6 +180,9 @@ jobs:
             ['/works/', 'site/works/index.html'],
             ['/works/524-hamuzu/', 'site/works/524-hamuzu/index.html'],
             ['/works/524-hamuzu/hamuzu.css', 'site/works/524-hamuzu/hamuzu.css'],
+            ['/works/proverbs/', 'site/works/proverbs/index.html'],
+            ['/works/proverbs/proverbs.css', 'site/works/proverbs/proverbs.css'],
+            ...fs.readdirSync('site/assets/proverbs').map(name => [`/assets/proverbs/${name}`, `site/assets/proverbs/${name}`]),
             ...fs.readdirSync('site/assets/hamuzu').map(name => [`/assets/hamuzu/${name}`, `site/assets/hamuzu/${name}`]),
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
