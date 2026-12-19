@@ -119,8 +119,7 @@ if (previewCards.length && typeof window.HTMLDialogElement?.prototype.showModal 
       const shareLink = new URL(document.querySelector('link[rel="canonical"]').href);
       shareLink.hash = card.id;
       const intent = new URL('https://x.com/intent/tweet');
-      intent.searchParams.set('text', title + '｜524の壁紙\n#524の壁紙');
-      intent.searchParams.set('url', shareLink.href);
+      intent.searchParams.set('text', title + '｜524の壁紙\n\n' + shareLink.href + ' #524の壁紙');
       postOnX.href = intent.href;
       preview.showModal();
       const full = new Image();
