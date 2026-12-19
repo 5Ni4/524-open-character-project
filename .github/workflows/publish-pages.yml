@@ -69,13 +69,16 @@ jobs:
           tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
           assert tags.count('class="hashtag-card"') == 8
           assert not any(symbol in tags for symbol in ('↗', '→', 'hashtag-card-arrow'))
-          for section_id in ('wallpapers', 'projects', 'stickers', 'author'):
+          for section_id in ('wallpapers', 'projects', 'stickers'):
               section = re.search(rf'<section [^>]*id="{section_id}"[^>]*>.*?</section>', homepage, re.S)
               assert section and f'<h2 id="{section_id}-title">' in section.group(), section_id
               assert section.group().count('href=') == 1
               assert not any(symbol in section.group() for symbol in ('↗', '→'))
 
-
+          footer = re.search(r'<footer class="site-footer home-footer">.*?</footer>', homepage, re.S)
+          assert footer and homepage.count('id="author"') == 1 and 'id="author"' in footer.group()
+          assert 'href="#author"' in homepage and 'https://portfolio.r524.workers.dev/' in footer.group()
+          assert not any(symbol in footer.group() for symbol in ('↗', '→'))
 
           class ProverbsGallery(HTMLParser):
               def __init__(self):

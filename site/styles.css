@@ -245,10 +245,25 @@ button { color: inherit; }
 .submit-contact-link { min-height: 48px; justify-self: start; gap: 8px; }
 
 .site-footer { display: flex; min-height: 95px; align-items: center; justify-content: space-between; gap: 18px; padding: 20px max(24px, calc((100% - 1080px) / 2)); border-top: 1px solid var(--line); background: var(--white); }
+.home-footer { flex-wrap: wrap; }
+.footer-author {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 3vw, 28px);
+  padding-block: 12px 26px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.footer-author-icon { display: block; width: 72px; height: auto; border-radius: 50%; }
+.footer-author-copy h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; }
+.footer-author-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.footer-author .button { justify-self: start; min-height: 44px; }
 .footer-brand { flex: 0 0 auto; font-size: 11px; }
 .footer-brand .brand-icon { width: 33px; height: 33px; border-radius: 9px; }
-.site-footer p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; text-align: center; }
-.site-footer p a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.site-footer > p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; text-align: center; }
+.site-footer > p a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .footer-source { flex: 0 0 auto; font-size: 10px; font-weight: 800; text-decoration: none; }
 
 @media (max-width: 900px) {
@@ -309,7 +324,9 @@ button { color: inherit; }
   .submit-card { padding: 19px; border-radius: 21px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .site-footer { align-items: flex-start; flex-wrap: wrap; padding: 20px 16px; }
-  .site-footer p { flex: 1 1 100%; order: 3; text-align: left; }
+  .footer-author { grid-template-columns: minmax(0, 1fr); padding-block: 4px 20px; }
+  .footer-author-icon { width: 56px; }
+  .site-footer > p { flex: 1 1 100%; order: 3; text-align: left; }
   .footer-source { margin-left: auto; padding-top: 8px; }
 }
 
@@ -347,13 +364,6 @@ button { color: inherit; }
   background: var(--white);
 }
 .home-sticker-preview img { display: block; width: 100%; height: auto; }
-.home-author-image {
-  display: block;
-  width: clamp(112px, 21vw, 176px);
-  height: auto;
-  margin-bottom: 18px;
-  border-radius: 50%;
-}
 .home-extra-header {
   display: block;
   width: 100%;
