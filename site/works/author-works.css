@@ -1,0 +1,87 @@
+.author-series {
+  margin: 6px 0 40px;
+}
+.author-series h2,
+.author-posts-title {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.4;
+}
+.author-series-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.author-series-grid li {
+  min-width: 0;
+}
+.author-series-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.author-series-card:hover {
+  border-color: var(--cyan-dark);
+  box-shadow: var(--shadow);
+}
+.author-series-card:focus-visible {
+  outline: 2px solid var(--cyan-dark);
+  outline-offset: 3px;
+}
+.author-series-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--surface-tint);
+}
+.author-series-card--model img {
+  object-fit: contain;
+  background: #e5e2dd;
+}
+.author-series-card--pet img {
+  object-fit: contain;
+  padding: 16%;
+}
+.author-series-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 16px;
+}
+.author-series-caption h3 {
+  margin: 0;
+  font-size: clamp(.95rem, 1.6vw, 1.12rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.author-series-caption > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.author-series-caption > span > span { color: var(--cyan-dark); }
+@media (max-width: 900px) {
+  .author-series-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .author-series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-series-caption { padding: 11px 10px 13px; }
+  .author-series { margin-bottom: 30px; }
+}

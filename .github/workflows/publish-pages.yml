@@ -87,6 +87,18 @@ jobs:
           assert proverb_page.count('src="/analytics.js?v=settings-20261208"') == 1
           print(f'Validated {len(proverbs.images)} proverb illustrations, image links and navigation.')
 
+          works_html = pathlib.Path('site/works/index.html').read_text()
+          author_series = re.search(r'<section class="author-series".*?</section>', works_html, re.S).group()
+          series_paths = re.findall(r'href="(/works/[a-z0-9-]+/)"', author_series)
+          series_images = re.findall(r'src="(/assets/[^"]+)"', author_series)
+          assert len(series_paths) == len(series_images) == len(set(series_paths))
+          required_series = {'/works/proverbs/', '/works/524-hamuzu/', '/works/bread-beds/', '/works/3d-models/', '/works/codex-pets/'}
+          assert required_series <= set(series_paths)
+          assert all(pathlib.Path('site' + url + 'index.html').is_file() for url in series_paths)
+          for url in series_images:
+              assert pathlib.Path('site' + url).is_file(), url
+          print(f'Validated {len(series_paths)} author series links and covers.')
+
           class WallpaperAssets(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -178,6 +190,10 @@ jobs:
           const files = [
             ['/', 'site/index.html'],
             ['/works/', 'site/works/index.html'],
+            ['/works/author-works.css', 'site/works/author-works.css'],
+            ['/assets/models/large-color.webp', 'site/assets/models/large-color.webp'],
+            ['/assets/codex-pets/rabbit-524-preview.webp', 'site/assets/codex-pets/rabbit-524-preview.webp'],
+            ['/assets/work-previews/toast-bed.webp', 'site/assets/work-previews/toast-bed.webp'],
             ['/works/524-hamuzu/', 'site/works/524-hamuzu/index.html'],
             ['/works/524-hamuzu/hamuzu.css', 'site/works/524-hamuzu/hamuzu.css'],
             ['/works/proverbs/', 'site/works/proverbs/index.html'],

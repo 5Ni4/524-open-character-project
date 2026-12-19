@@ -5,6 +5,9 @@ const searchInput = document.querySelector("#work-search");
 const filters = document.querySelector("#category-filters");
 const galleryTabs = document.querySelector("#gallery-tabs");
 const galleryResults = document.querySelector("#gallery-results");
+const authorSeries = document.querySelector("#author-series");
+const authorSeriesCards = Array.from(authorSeries?.querySelectorAll("li[data-category]") || []);
+const authorPostsTitle = document.querySelector("#author-posts-title");
 const creatorAccounts = new Set(["524_party", "r5ni4"]);
 const loadMoreButton = document.querySelector("#load-more");
 const form = document.querySelector("#submission-form");
@@ -1123,10 +1126,28 @@ function visibleItems() {
   const query = state.query.trim().toLocaleLowerCase("ja");
   return state.items.filter((item) => {
     if (!isGalleryPreview && isCreatorWork(item) !== (state.collection === "author")) return false;
+    // The bread-bed gallery is now represented alongside the other series.
+    if (authorSeries && state.collection === "author" && item.gallery_path === "/works/bread-beds/") return false;
     const categoryMatches = state.category === CATEGORY_ALL || item.category === state.category;
     const text = [item.title, item.creator_name, item.comment, item.category].filter(Boolean).join(" ").toLocaleLowerCase("ja");
     return categoryMatches && (!query || text.includes(query));
   });
+}
+
+function renderAuthorSeries() {
+  if (!authorSeries) return 0;
+  const query = state.query.trim().toLocaleLowerCase("ja");
+  let count = 0;
+  for (const card of authorSeriesCards) {
+    const categories = card.dataset.category.split(" ");
+    const categoryMatches = state.category === CATEGORY_ALL || categories.includes(state.category);
+    const text = [card.textContent, card.dataset.search, "R-524", ...categories].join(" ").toLocaleLowerCase("ja");
+    const matches = state.collection === "author" && categoryMatches && (!query || text.includes(query));
+    card.hidden = !matches;
+    if (matches) count++;
+  }
+  authorSeries.hidden = count === 0;
+  return count;
 }
 
 const HOME_FEATURED_COMMUNITY = [
@@ -1268,14 +1289,16 @@ function observeWorkEmbeds(cards) {
 function renderWorks() {
   const matchingItems = visibleItems();
   const items = isGalleryPreview ? previewItems(matchingItems) : matchingItems;
+  const seriesCount = renderAuthorSeries();
   grid.replaceChildren();
   const cards = items.map((item) => addWorkCard(item)).filter(Boolean);
   grid.append(...cards);
+  if (authorPostsTitle) authorPostsTitle.hidden = state.collection !== "author" || cards.length === 0;
   observeWorkEmbeds(cards);
   grid.setAttribute("aria-busy", "false");
 
   const hasWorkSource = state.configured || CODE_ADDED_WORKS.length > 0;
-  if (cards.length === 0) {
+  if (cards.length === 0 && seriesCount === 0) {
     const noPublishedWorks = state.configured && state.items.length === 0 && state.offset === 0;
     statusNode.replaceChildren(emptyState(
       !hasWorkSource ? "作品一覧を準備しています" : noPublishedWorks ? "掲載作品を募集中です" : "作品が見つかりませんでした",
