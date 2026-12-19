@@ -393,6 +393,11 @@ button { color: inherit; }
   .main-nav .weather-cycle:not([hidden]) { min-width: 102px; gap: 5px; padding-inline: 8px; }
   .main-nav .weather-cycle::before { left: 15px; }
 }
+@media (min-width: 621px) and (max-width: 720px) {
+  .home-site-header .main-nav { flex-wrap: nowrap; column-gap: clamp(8px, 1.4vw, 10px); font-size: 12px; }
+  .home-site-header .main-nav a { min-height: 44px; }
+  .home-site-header .weather-cycle:not([hidden]) { min-width: 94px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .main-nav .weather-cycle { transition: none; }
 }
