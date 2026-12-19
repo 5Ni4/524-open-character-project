@@ -328,6 +328,32 @@ button { color: inherit; }
 }
 .home-feature-section .section-heading { margin-bottom: 20px; }
 .home-feature-section .button { max-width: 100%; }
+.home-feature-image {
+  display: block;
+  width: min(100%, 800px);
+  height: auto;
+  margin-bottom: 18px;
+  border-radius: clamp(10px, 2vw, 18px);
+}
+.home-sticker-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 2vw, 18px);
+  width: min(100%, 580px);
+  margin-bottom: 18px;
+  padding: clamp(8px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+.home-sticker-preview img { display: block; width: 100%; height: auto; }
+.home-author-image {
+  display: block;
+  width: clamp(112px, 21vw, 176px);
+  height: auto;
+  margin-bottom: 18px;
+  border-radius: 50%;
+}
 .home-extra-header {
   display: block;
   width: 100%;

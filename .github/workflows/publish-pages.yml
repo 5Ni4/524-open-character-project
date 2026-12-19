@@ -217,6 +217,9 @@ jobs:
             ['/works/proverbs/proverbs.css', 'site/works/proverbs/proverbs.css'],
             ...fs.readdirSync('site/assets/proverbs').map(name => [`/assets/proverbs/${name}`, `site/assets/proverbs/${name}`]),
             ...fs.readdirSync('site/assets/hamuzu').map(name => [`/assets/hamuzu/${name}`, `site/assets/hamuzu/${name}`]),
+            ...fs.readdirSync('site/assets/home-features').map(name => [
+              `/assets/home-features/${name}`, `site/assets/home-features/${name}`,
+            ]),
             ['/x-headers/', 'site/x-headers/index.html'],
             ['/x-headers/headers.css', 'site/x-headers/headers.css'],
             ...fs.readdirSync('site/assets/x-headers').map(name => [
