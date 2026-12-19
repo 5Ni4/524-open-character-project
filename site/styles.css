@@ -192,7 +192,6 @@ button { color: inherit; }
 .hashtag-card {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   min-height: 44px;
   max-width: 100%;
   padding: 8px 14px;
@@ -207,8 +206,7 @@ button { color: inherit; }
   text-decoration: none;
 }
 .hashtag-card:hover { background: #cfeef5; border-color: var(--cyan-dark); }
-.hashtag-card:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
-.hashtag-card-arrow { flex: none; color: var(--cyan-dark); font-size: .85em; }
+.hashtag-card:hover > span { text-decoration: underline; text-underline-offset: 3px; }
 .hashtag-card:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
 .inside-joke-note { margin: 18px 0 0; padding: 0 clamp(4px, 1vw, 12px); }
 .inside-joke-note h3 { margin: 0; color: #4a6278; font-size: 12px; font-weight: 700; }
