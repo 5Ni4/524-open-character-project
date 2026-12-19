@@ -69,6 +69,10 @@ jobs:
           tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
           assert tags.count('class="hashtag-card"') == 8
           assert not any(symbol in tags for symbol in ('↗', '→', 'hashtag-card-arrow'))
+          home_links = re.search(r'<nav class="section-wrap home-content-nav"[^>]*>.*?</nav>', homepage, re.S).group()
+          assert home_links.count('class="home-content-link"') == 4
+          assert not any(symbol in home_links for symbol in ('↗', '→'))
+
 
 
           class ProverbsGallery(HTMLParser):
