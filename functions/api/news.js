@@ -6,6 +6,7 @@ const latestCount = 3;
 
 // Feature announcements are published with the site, alongside the linked pages.
 const siteNews = [
+  { id: "home-extras", date: "2026-12-19", title: "トップに「おまけ」ができました！", link: "/#extras" },
   { id: "x-headers", date: "2026-12-19", title: "524のXヘッダーと本人アイコンをダウンロードできます！", link: "/x-headers/" },
   { id: "proverbs", date: "2026-12-19", title: "「524のことわざ」を公開！", link: "/works/proverbs/" },
   { id: "wallpaper-share", date: "2026-12-17", title: "壁紙を拡大・Xでシェアできます！", link: "/wallpapers/autumn-rain/#autumn-ginkgo-street" },

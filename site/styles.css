@@ -328,6 +328,13 @@ button { color: inherit; }
 }
 .home-feature-section .section-heading { margin-bottom: 20px; }
 .home-feature-section .button { max-width: 100%; }
+.home-extra-header {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  border-radius: clamp(10px, 2vw, 18px);
+}
 .gallery-hero { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 30px; margin-top: 20px; margin-bottom: 40px; padding: 40px 44px; border-radius: 28px; background: var(--cyan); }
 .gallery-hero .section-kicker { font-size: 14px; }
 .gallery-hero h1 { margin: 0 0 18px; font-size: clamp(34px, 5vw, 52px); line-height: 1.35; letter-spacing: -.04em; }
