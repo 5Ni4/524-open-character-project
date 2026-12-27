@@ -19,11 +19,15 @@
     };
     image.src = link.dataset.large;
     stage.replaceChildren(image);
-    original.href = link.href;
+    // Standalone illustrations link directly to the large image, with no X post.
+    const hasPost = link.getAttribute("href") !== link.dataset.large;
+    original.hidden = !hasPost;
+    if (hasPost) original.href = link.href;
+    else original.removeAttribute("href");
     position.textContent = (index + 1) + " / " + paintings.length;
   }
 
-  // Without a dialog, each illustration still links to its original X post.
+  // Without a dialog, each link still opens its post or full-size illustration.
   paintings.forEach((link, i) => {
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("aria-label", link.querySelector("img").alt + "を拡大");

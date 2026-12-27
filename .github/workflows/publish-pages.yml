@@ -143,16 +143,22 @@ jobs:
           print(f'Validated {len(series_paths)} author series links and covers.')
 
           oyasumi = pathlib.Path('site/works/oyasumi-524/index.html').read_text()
-          originals = re.findall(r'class="painting" href="([^"]+)" data-large="([^"]+)"', oyasumi)
+          originals = re.findall(r'class="painting" href="([^"]+)" data-large="([^"]+)"[^>]*>\s*<img src="([^"]+)"', oyasumi)
           series = {w['post_url']: w for w in works if 'おやすみ524' in w.get('series', [])}
-          assert originals and len(originals) == len(set(src for _, src in originals))
-          assert len(originals) == len(set(url for url, _ in originals))
-          for url, src in originals:
-              assert url in series and series[url]['gallery_path'] == '/works/oyasumi-524/', url
-              assert src.startswith('/assets/oyasumi-524/') and pathlib.Path('site' + src).is_file(), src
+          assert originals and len(originals) == oyasumi.count('class="painting"')
+          assert f'イラスト{len(originals)}枚' in oyasumi
+          assert all(len(set(column)) == len(originals) for column in zip(*originals))
+          for url, src, preview in originals:
+              assert re.fullmatch(r'/assets/oyasumi-524/[a-z0-9-]+\.webp', src), src
+              assert pathlib.Path('site' + src).is_file() and pathlib.Path('site' + preview).is_file(), src
+              if url == src:
+                  assert preview == src.replace('/assets/', '/assets/work-previews/'), preview
+              else:
+                  assert url in series and series[url]['gallery_path'] == '/works/oyasumi-524/', url
+                  assert preview in (src, series[url]['preview_image']), preview
           assert all('パンのベッド' not in w.get('series', []) for w in works)
           assert re.search(r'^/works/bread-beds/\s+/works/oyasumi-524/\s+301$', pathlib.Path('site/_redirects').read_text(), re.M)
-          print(f'Validated {len(originals)} illustrations and their original posts.')
+          print(f'Validated {len(originals)} illustrations, previews and source links.')
 
           class WallpaperAssets(HTMLParser):
               def __init__(self):

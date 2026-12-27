@@ -123,7 +123,7 @@
 .home .tag-search { color: var(--accent); display: inline-block; font-weight: 700; margin-block: 4px; }
 .home .hashtag-card { background: #e8f5f7; min-height: 44px; }
 .home .inside-joke-note { padding: 0; }
-.home .about-section { padding: clamp(18px, 3.8vw, 52px); background: #fff; border: 1px dashed #adccce; border-radius: 26px; }
+.home .about-section { padding: clamp(18px, 3.8vw, 52px); }
 .home .about-inner { margin-inline: auto; max-width: 880px; }
 .home .about-inner > h2 { font-size: clamp(23px, 3vw, 33px); line-height: 1.45; }
 .home .submit-section { padding-block: var(--space); }

@@ -6,7 +6,7 @@ const latestCount = 3;
 
 // Feature announcements are published with the site, alongside the linked pages.
 const siteNews = [
-  { id: "oyasumi-524", date: "2026-12-27", title: "「おやすみ524」に、いろんな寝床が仲間入り！", link: "/works/oyasumi-524/" },
+  { id: "oyasumi-524", date: "2026-12-27", title: "「おやすみ524」に12枚追加！ 全26枚になりました", link: "/works/oyasumi-524/" },
   { id: "gallery-524", date: "2026-12-27", title: "ギャラリーで524のイラストや3Dプリントを探せます！", link: "/works/" },
   { id: "home-extras", date: "2026-12-19", title: "トップに「おまけ」ができました！", link: "/#extras" },
   { id: "x-headers", date: "2026-12-19", title: "524のXヘッダーと本人アイコンをダウンロードできます！", link: "/x-headers/" },

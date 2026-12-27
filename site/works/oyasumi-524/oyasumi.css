@@ -61,7 +61,7 @@
 .credit p { font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; margin: 0; color: #d4e5ff; }
 .paintings {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-between);
   margin-top: var(--space-between);
   scroll-margin-top: var(--space-between);
@@ -79,8 +79,7 @@
 .night .painting { background: transparent; border-radius: 0; box-shadow: none; }
 .night .painting img { mask-image: linear-gradient(to right, transparent, black 7%); }
 .night .painting:focus-visible { outline-color: #ffe37c; outline-offset: -5px; }
-.tucked-in { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.tucked-in .painting:first-child { grid-column: span 2; grid-row: span 2; }
+.tucked-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .painting[aria-haspopup] { cursor: zoom-in; }
 .painting[aria-haspopup]::after {
   content: "";
@@ -97,7 +96,7 @@
 .oyasumi .more { text-align: center; margin: clamp(28px, 4vw, 54px) 0 var(--space); }
 @media (max-width: 760px) {
   .paintings { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .tucked-in .painting:first-child { grid-row: auto; }
+  .tucked-in .painting:first-child { grid-column: span 2; }
   .credit h1 { font-size: 5.6vw; }
 }
 @media (max-width: 600px) {
