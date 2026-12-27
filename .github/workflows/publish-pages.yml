@@ -45,6 +45,7 @@ jobs:
           node --check site/analytics.js
           node --check site/news.js
           node --check site/weather.js
+          node --check site/snow.js
           node --check site/wallpapers.js
           node --check functions/api/news.js
           python3 - <<'PY'
@@ -78,6 +79,9 @@ jobs:
 
           for page in pathlib.Path('site').rglob('*.html'):
               source = page.read_text()
+              if 'class="sky-weather"' in source:
+                  assert source.count('src="/snow.js?') == 1, page
+                  assert source.index('src="/weather.js?') < source.index('src="/snow.js?'), page
               for nav in re.findall(r'<nav class="main-nav"[^>]*>.*?</nav>', source, re.S):
                   assert '作品を送る' not in nav and 'nav-submit' not in nav, page
                   assert all(nav.count(f'href="{path}"') == 1 for path in ('/works/', '/projects/', '/wallpapers/', '/x-headers/')), page
@@ -257,6 +261,8 @@ jobs:
             ['/news/', 'site/news/index.html'],
             ['/news.js', 'site/news.js'],
             ['/weather.js', 'site/weather.js'],
+            ['/snow.js', 'site/snow.js'],
+            ['/assets/weather/drifts.svg', 'site/assets/weather/drifts.svg'],
             ['/assets/weather/weather-snowflake.svg', 'site/assets/weather/weather-snowflake.svg'],
             ['/assets/weather/weather-teruteru.svg', 'site/assets/weather/weather-teruteru.svg'],
             ['/projects/', 'site/projects/index.html'],

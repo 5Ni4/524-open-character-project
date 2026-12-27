@@ -30,15 +30,27 @@
   } catch {
     // Storage can be unavailable without disabling the control.
   }
-  setWeather(index);
+  // A link to the snowy scene should not change the visitor's saved weather.
+  const snowLink = document.querySelector(".sky-weather") && new URLSearchParams(location.search).get("weather") === "snowy";
+  setWeather(snowLink ? choices.findIndex(([value]) => value === "snowy") : index);
   cycle.hidden = false;
+
+  function clearPreview() {
+    if (!snowLink) return;
+    const url = new URL(location.href);
+    if (url.searchParams.get("weather") !== "snowy") return;
+    url.searchParams.delete("weather");
+    history.replaceState(history.state, "", url);
+  }
 
   window.addEventListener("storage", (event) => {
     if (event.key !== key && event.key !== null) return;
+    clearPreview();
     setWeather(Math.max(0, choices.findIndex(([value]) => value === event.newValue)));
   });
 
   cycle.addEventListener("click", () => {
+    clearPreview();
     setWeather((index + 1) % choices.length);
     try {
       localStorage.setItem(key, choices[index][0]);
