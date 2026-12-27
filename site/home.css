@@ -109,7 +109,7 @@
   display: block; width: 100%; height: auto; aspect-ratio: 1;
   border-radius: clamp(14px,1.7vw,25px); object-fit: cover; background: #e7e3de; transition: transform .2s;
 }
-.shelf-grid a:is(:hover, :focus-visible) img, .daily-grid a:is(:hover, :focus-visible) .daily-art { transform: translateY(-4px); }
+.shelf-grid a:is(:hover, :focus-visible) img { transform: translateY(-4px); }
 .shelf-grid h3 { margin: 13px 0 0; font: 900 clamp(16px, 1.85vw, 24px)/1.5 var(--display); text-align: center; }
 
 .play {
@@ -146,97 +146,62 @@
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px);
   padding: 0; margin: 0; list-style: none;
 }
-.daily-grid li { scroll-margin-top: 20px; }
+.daily-grid li { scroll-margin-top: 20px; text-align: center; }
 .daily-art {
-  display: grid;
-  place-items: center;
-  container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 1.6;
-  border-radius: clamp(13px, 1.5vw, 21px);
-  transition: transform .2s;
-}
-.daily-sample {
-  --lift: 0 1.2cqw 2.4cqw rgb(16 62 81 / 13%);
   display: block;
   position: relative;
-  width: 78%;
-  aspect-ratio: 1.64;
-  border-radius: 4cqw;
-  background: white;
-  box-shadow: var(--lift);
+  width: min(85%, 240px);
+  margin: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 2px 1px rgb(16 62 81 / 15%));
+  transition: transform .24s ease;
 }
-.daily-sample img { display: block; position: absolute; width: 100%; height: auto; }
-
-/* A desktop and phone showing the same wallpaper. */
-#wallpapers .daily-art { background: #e0f3e7; }
-#wallpapers .daily-sample { background: none; box-shadow: none; }
-#wallpapers .daily-sample::before {
-  content: "";
+/* The same scalloped cut for the picture and the narrow white paper edge. */
+.daily-picture, .daily-art::before {
+  display: block;
   position: absolute;
-  inset: 83% 32% 1% 41%;
-  background: white;
-  clip-path: polygon(24% 0, 76% 0, 81% 69%, 100% 84%, 100% 100%, 0 100%, 0 84%, 19% 69%);
+  inset: 0;
+  border-radius: 50%;
+  --cut: url("/assets/home-features/scallop.svg") center / contain no-repeat;
+  -webkit-mask: var(--cut);
+  mask: var(--cut);
 }
-#wallpapers img { border-radius: 3.5cqw; border: 1.4cqw solid white; object-fit: cover; box-shadow: var(--lift); }
-#wallpapers img:first-child { width: 91%; height: 85%; top: 0; right: 0; }
-#wallpapers img:last-child { width: 29%; height: 86%; bottom: 0; left: 0; object-position: 85% center; }
-#wallpapers .daily-sample::after {
-  content: ""; position: absolute; top: 16%; left: 10.5%; width: 8%; height: 3.5%;
-  background: white; border-radius: 0 0 1cqw 1cqw;
-}
+.daily-art::before { content: ""; inset: -2.25%; background: white; }
+.daily-picture { overflow: hidden; }
+.daily-picture img, .daily-art svg { display: block; position: absolute; width: 100%; height: auto; }
+.daily-art svg { inset: 0; pointer-events: none; }
 
-/* The speech bubble and its tail fit inside the same preview area. */
-#stickers .daily-art { background: #fff1ce; }
-#stickers .daily-sample { aspect-ratio: 1.8; transform: translateY(-4%); border-radius: 6cqw; }
-#stickers .daily-sample::after {
-  content: "";
-  position: absolute;
-  inset: 98% auto auto 9%;
-  width: 13%;
-  height: 13%;
-  background: white;
-  clip-path: polygon(0 100%, 29% 0, 100% 0);
+#wallpapers img {
+  width: 114%; height: 114%; left: 0; top: -8%;
+  object-fit: cover; object-position: left;
 }
-#stickers img { width: 33%; top: 54%; transform: translateY(-50%); }
-#stickers img:first-child { left: 3.5%; }
-#stickers img:nth-child(2) { width: 34%; left: 33%; top: 32%; }
-#stickers img:last-child { right: 2%; top: 59%; }
-
-#extras .daily-art { background: #e0f3f7; }
-#extras .daily-sample { overflow: hidden; }
-#extras img:last-child { width: 33%; top: 37%; left: 6%; border: 1.4cqw solid white; border-radius: 50%; }
-#extras .daily-sample::before, #extras .daily-sample::after {
-  content: ""; position: absolute; left: 45%; border-radius: 2cqw;
-}
-#extras .daily-sample::before { top: 65%; width: 32%; height: 7.5%; background: #78c6d7; }
-#extras .daily-sample::after { top: 78%; width: 46%; height: 6%; background: #d5edf3; }
-
-#pets .daily-art { background: #f3edfa; }
-#pets .daily-sample { overflow: hidden; }
-#pets .daily-sample::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 80%;
+#stickers .daily-picture {
   background:
-    radial-gradient(circle at 9% 50%, #ff926b 1.35cqw, transparent 1.55cqw),
-    radial-gradient(circle at 15% 50%, #ffdd46 1.35cqw, transparent 1.55cqw),
-    radial-gradient(circle at 21% 50%, #63cfbb 1.35cqw, transparent 1.55cqw),
-    #dfd2f3;
+    repeating-linear-gradient(90deg, #ffffff42 0 5%, transparent 5% 10%),
+    repeating-linear-gradient(0deg, #ffffff42 0 5%, transparent 5% 10%), #ffb69f;
 }
-#pets .daily-sample::after {
-  content: "";
-  position: absolute;
-  left: 9%; top: 36%;
-  width: 26%; height: 6.5%; border-radius: 2cqw;
-  background: #c4b3e6;
-  box-shadow: 5cqw 6.6cqw #81d2d3, 5cqw 13.2cqw #ffd17d, 0 19.8cqw #c4b3e6;
+#stickers img { width: 80%; left: 10%; top: 10%; transform: rotate(-3deg); }
+#extras .daily-picture { background: #39bad7; }
+#extras img { width: 78%; left: 11%; top: 13%; transform: rotate(4deg); }
+#pets .daily-picture {
+  background: radial-gradient(#fff9 19%, transparent 24%) center / 10% 10%, #e2cefa;
 }
-/* The visible pet is centered at y=140 in the 208px transparent sprite. */
-#pets img { width: 64%; left: 39%; top: 60%; transform: translateY(-67.3%); }
-
-.daily-grid h3 { position: relative; margin: 15px 0 5px; padding-right: 1em; font: 900 clamp(15px, 1.45vw, 20px)/1.5 var(--display); }
-.daily-grid .chevron { position: absolute; top: 50%; right: .18em; transform: translateY(-50%) rotate(45deg); color: var(--accent); font-size: .9em; }
+#pets .daily-picture::before {
+  content: ""; position: absolute; top: 81%; left: 35%; width: 30%; height: 5%;
+  background: #bda5de; border-radius: 50%;
+}
+/* The rabbit's visible center lies 140px down a 208px transparent sprite. */
+#pets img {
+  width: 85%; left: 7.5%; top: 49%;
+  transform-origin: 50% 67.3%;
+  transform: translateY(-67.3%) rotate(5deg);
+}
+.daily-grid h3 { margin: 16px 0 3px; font: 900 clamp(15px, 1.5vw, 21px)/1.55 var(--display); }
+.daily-grid .chevron { vertical-align: .06em; margin-left: .48em; color: var(--accent); font-size: .83em; }
+@media (prefers-reduced-motion: no-preference) {
+  .daily-grid a:is(:hover, :focus-visible) .daily-art { transform: translateY(-4px) rotate(-4deg); }
+  .daily-grid li:nth-child(even) a:is(:hover, :focus-visible) .daily-art { transform: translateY(-4px) rotate(4deg); }
+}
 .daily-grid p, .model-link p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 .daily-grid a:hover h3, .model-link:hover .model-action { text-decoration: underline; color: var(--accent); }
 
@@ -368,7 +333,7 @@
   .play-copy h2 { font-size: clamp(24px, 6.8vw, 30px); }
   .play-copy p { margin: 8px auto 16px; max-width: 23em; line-height: 1.75; }
   .daily-grid { gap: 22px 14px; }
-  .daily-grid h3 { font-size: clamp(14px, 3.6vw, 17px); margin: 10px 0 4px; }
+  .daily-grid h3 { font-size: clamp(14px, 3.6vw, 17px); margin: 12px 0 3px; }
   .daily-grid p { font-size: 13px; line-height: 1.55; text-wrap: balance; }
   .daily-grid .chevron { font-size: .8em; }
   .creation-copy nav { justify-content: flex-start; gap: 0 4vw; }
@@ -389,7 +354,7 @@
   .sky-links { gap: 15px; }
   .home .submit-card { padding: 20px 15px; }
   .home .submit-card h3 { font-size: 21px; }
-  .daily-grid h3 { padding-right: 0; font-size: 13px; }
+  .daily-grid h3 { font-size: 13px; }
   .daily-grid .chevron { display: none; }
   .intro-story { padding-inline: 0; }
   .model-link > div { padding-left: 10px; }
