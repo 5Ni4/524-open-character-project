@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f9fa" />
+    <meta name="theme-color" content="#fffdf6" />
     <meta name="description" content="524にまつわるゲームやブラウザで遊べる作品を紹介します。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="524のひみつ基地" />
@@ -27,19 +27,28 @@
     <script src="/analytics.js?v=settings-20261208" defer></script>
   
     <link rel="canonical" href="https://524-open-character-project.pages.dev/projects/" />
+    <link rel="stylesheet" href="/base-camp.css?v=20261227" />
+    <link rel="stylesheet" href="/projects/projects.css?v=20261227" />
+    <script src="/weather.js?v=20261227" defer></script>
   </head>
-  <body class="gallery-page">
+  <body data-weather="sunny" class="camp interior gallery-page">
     <a class="skip-link" href="#projects-list">Web作品一覧へ</a>
-    <header class="site-header">
+    <header class="site-header camp-header">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
-        <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
-        <span class="brand-name">524のひみつ基地</span>
+        <img class="brand-icon" src="/assets/favicon-524.png" width="46" height="46" alt="" />
+        <span class="brand-name">524<span>の</span></span>
+        <img class="brand-lettering" src="/assets/album/himitsu-kichi.png" width="1199" height="301" alt="ひみつ基地" />
       </a>
       <nav class="main-nav" aria-label="メインナビゲーション">
-        <a href="/works/">作品を見る</a>
-        <a href="/#hashtags">ハッシュタグ</a>
-        <a href="/projects/" aria-current="page">Web作品</a>
+        <a href="/projects/" aria-current="page" title="Webで遊べる作品">作品</a>
+        <a href="/works/">ギャラリー</a>
         <a href="/wallpapers/">壁紙</a>
+        <a href="/x-headers/">おまけ</a>
+        <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" title="クリックで天気を切り替える" hidden>
+          <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
+          <span id="weather-action" class="visually-hidden">天気を切り替える</span>
+          <span id="weather-current" aria-live="polite">はれ</span>
+        </button>
       </nav>
     </header>
     <main>
@@ -56,8 +65,8 @@
               <a class="project-card-main" href="https://aiau-craft-day.vercel.app/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-01-concept-camera.png" width="1734" height="907" alt="写真フレームの中にいる524のイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>概念と撮ろう</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-01-concept-camera.webp" width="840" height="439" alt="写真フレームの中にいる524のイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>概念と撮ろう</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">AIAU Craft Dayのおつかれを、概念といっしょに撮影して残せます。撮影はこの端末の中で完結します。</span>
@@ -72,8 +81,8 @@
               <a class="project-card-main" href="https://nyutai-rush-524.aka-keishin.chatgpt.site/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-02-career-rush.png" width="1733" height="907" alt="青い道を進み、会社の扉をくぐる524のイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>入退社ラッシュ！524</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-02-career-rush.webp" width="840" height="440" alt="青い道を進み、会社の扉をくぐる524のイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>入退社ラッシュ！524</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">524と60秒で架空の会社を駆け巡るタイミングゲーム。</span>
@@ -88,8 +97,8 @@
               <a class="project-card-main" href="https://hawkymisc.github.io/ai-comm-fighters/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-03-ai-comm-fighters.png" width="1734" height="907" alt="魔法陣の中で光り、城と桜の夜景に浮かぶドット絵の524" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>AI-comm Fighters 〜 beyond Singularity 〜</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-03-ai-comm-fighters.webp" width="840" height="439" alt="魔法陣の中で光り、城と桜の夜景に浮かぶドット絵の524" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>AI-comm Fighters 〜 beyond Singularity 〜</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">キャラクターとして524が参戦する、スーパーファミコン風のブラウザゲーム。</span>
@@ -104,8 +113,8 @@
               <a class="project-card-main" href="https://spacey-524-sneaker-shop.torikizi.chatgpt.site/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-04-sneaker-shop.png" width="1734" height="907" alt="青緑のショールームで展示台に浮かぶスニーカーを見つめる524" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524 — SNEAKER SHOP</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-04-sneaker-shop.webp" width="840" height="439" alt="青緑のショールームで展示台に浮かぶスニーカーを見つめる524" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524 — SNEAKER SHOP</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">524と、今日の一足。ふわりと浮かぶスニーカーを選んで楽しむショップ。</span>
@@ -120,8 +129,8 @@
               <a class="project-card-main" href="https://room-524.torikizi.chatgpt.site/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-05-room-524.png" width="1734" height="907" alt="窓のある小さな部屋で、空いた椅子の近くに浮かぶ524。床に三つの光が広がるイラスト。" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524のいる部屋</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-05-room-524.webp" width="840" height="439" alt="窓のある小さな部屋で、空いた椅子の近くに浮かぶ524。床に三つの光が広がるイラスト。" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524のいる部屋</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">昨日と少し違う部屋で524と過ごす、全10日間・3つの結末の短編ノベル。</span>
@@ -136,8 +145,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-06-pop-play-ponpon.png" width="1734" height="907" alt="縦長のグリッド盤面に色違いの524が積み重なり、黄色い524が落ちてくるイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524 POP! — 4匹つなげて、ぽん！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-06-pop-play-ponpon.webp" width="840" height="439" alt="縦長のグリッド盤面に色違いの524が積み重なり、黄色い524が落ちてくるイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524 POP! — 4匹つなげて、ぽん！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">524たちを4匹つなげて遊ぶ、置き方を選べる小さなパズルゲーム。</span>
@@ -152,8 +161,8 @@
               <a class="project-card-main" href="https://mae616.github.io/524-web-mv/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-07-beat.png" width="1733" height="907" alt="音の波とイコライザーに囲まれ、ステージに浮かぶ524のイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524 BEAT</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-07-beat.webp" width="840" height="440" alt="音の波とイコライザーに囲まれ、ステージに浮かぶ524のイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524 BEAT</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">524のミュージックビデオと一緒にビートを楽しむ、インタラクティブWeb MV＆チル音ゲー。</span>
@@ -168,8 +177,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/sling.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-08-sling-selected.png" width="1733" height="907" alt="水色のレールを進む黄色い524と、目を開けた緑・青・ピンクの524たち" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524スリング！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-08-sling-selected.webp" width="840" height="440" alt="水色のレールを進む黄色い524と、目を開けた緑・青・ピンクの524たち" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524スリング！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">引っぱって飛ばす524で、ワルぐるみを脱がせて仲間に戻す全10ステージのスリングゲーム。</span>
@@ -184,8 +193,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/cheese.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-09-cheese.png" width="1733" height="907" alt="点線の撮影枠のなかで、5匹で記念写真を撮る色違いの524たち" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>５２４でパシャリ！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-09-cheese.webp" width="840" height="440" alt="点線の撮影枠のなかで、5匹で記念写真を撮る色違いの524たち" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>５２４でパシャリ！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">5匹の524を点線の枠に集めて、5.24秒で撮影するミニゲーム。</span>
@@ -200,8 +209,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/bunbetsu.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-10-bunbetsu-gameplay.png" width="1733" height="908" alt="524・529・534がベルトに並び、左右の判定ボタンが描かれたイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>分別５２４</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-10-bunbetsu-gameplay.webp" width="840" height="440" alt="524・529・534がベルトに並び、左右の判定ボタンが描かれたイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>分別５２４</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">色ではなく数字を見て、524と数字ちがいを左右に分ける60秒のリズムゲーム。</span>
@@ -216,8 +225,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/homerun.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-11-homerun.png" width="1733" height="907" alt="バットを振る524と、スタジアムの空へ飛ぶボール" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>５２４ホームラン！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-11-homerun.webp" width="840" height="440" alt="バットを振る524と、スタジアムの空へ飛ぶボール" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>５２４ホームラン！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">ボールが来るタイミングを見きわめて、524がバットを振る野球ゲーム。飛距離95m以上でホームラン！</span>
@@ -232,8 +241,8 @@
               <a class="project-card-main" href="https://five-two-four-beat-jam.mae616.chatgpt.site/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-12-beat-jam.png" width="1733" height="907" alt="リズムに合わせて跳ねる524と、5・2・4のボタン" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524 BEAT JAM!</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-12-beat-jam.webp" width="840" height="440" alt="リズムに合わせて跳ねる524と、5・2・4のボタン" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524 BEAT JAM!</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">5・2・4の数字に合わせてタップ！ぴったり押すと524がノリノリに跳ねる15秒のリズムゲーム。</span>
@@ -248,8 +257,8 @@
               <a class="project-card-main" href="https://roll-rush-60.torikizi.chatgpt.site/" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-13-roll-rush.png?v=canonical-20261005-3" width="1672" height="941" alt="ネオンの道を進む524と、星形アイテムやトゲのある障害物" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>524 ROLL RUSH</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-13-roll-rush.webp" width="840" height="473" alt="ネオンの道を進む524と、星形アイテムやトゲのある障害物" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>524 ROLL RUSH</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">小さいものを吸収して巨大化！トゲを避けながらスコアを狙う、60秒チャレンジ。</span>
@@ -264,8 +273,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/magirekomi.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-14-magirekomi.png" width="1672" height="941" alt="カラフルな形のなかで、黄色い524と青緑の524がかくれんぼをしているイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>５２４まぎれこみ！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-14-magirekomi.webp" width="840" height="473" alt="カラフルな形のなかで、黄色い524と青緑の524がかくれんぼをしているイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>５２４まぎれこみ！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">色と姿勢でまぎれ込む「かくれる」と、白い目を手がかりに探す「みつける」。2つの遊び方があるかくれんぼゲーム。</span>
@@ -280,8 +289,8 @@
               <a class="project-card-main" href="https://mayonaka-ratori.github.io/524pop-play/crane.html" target="_blank" rel="noopener noreferrer">
 
                 <div class="project-card-photo">
-                  <img class="project-card-image" src="/assets/project-card-15-crane.png" width="1733" height="908" alt="クレーンでぬいぐるみの524をつり上げるイラスト" loading="lazy" decoding="async" />
-                  <div class="project-card-label"><h3>５２４クレーン！</h3></div>
+                  <img class="project-card-image" src="/assets/album/project-card-15-crane.webp" width="840" height="440" alt="クレーンでぬいぐるみの524をつり上げるイラスト" loading="lazy" decoding="async" />
+                  <div class="project-card-label"><h2>５２４クレーン！</h2></div>
                 </div>
                 <div class="project-card-copy">
                   <span class="project-description">矢印でクレーンを動かし、5回のチャンスで524のぬいぐるみ獲得を目指すクレーンゲーム。</span>
@@ -296,7 +305,7 @@
     </main>
     <footer class="site-footer">
       <a class="footer-brand" href="/"><img class="brand-icon" src="/assets/favicon-524.png" alt="" /><span>524のひみつ基地</span></a>
-      <p>作品の権利は作者に帰属します。掲載や取り下げについては、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524へご連絡ください</a>。<br /><a href="/privacy/">プライバシー</a></p>
+      <p>作品の権利は作者に帰属します。掲載や取り下げについては、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524へご連絡ください</a>。<br /><a href="/#hashtags">ハッシュタグ</a>　<a href="/privacy/">プライバシー</a></p>
       <a class="footer-source" href="https://github.com/5Ni4/524-open-character-project" target="_blank" rel="noopener noreferrer">企画について</a>
     </footer>
   </body>

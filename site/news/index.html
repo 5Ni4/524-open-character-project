@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f9fa" />
+    <meta name="theme-color" content="#fffdf6" />
     <meta name="description" content="524のひみつ基地からのお知らせです。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="524のひみつ基地" />
@@ -52,19 +52,27 @@
       .news-x-embed { margin: 20px 0; }
       .news-x-embed iframe { max-width: 100%; }
     </style>
+    <link rel="stylesheet" href="/base-camp.css?v=20261227" />
+    <script src="/weather.js?v=20261227" defer></script>
   </head>
-  <body class="gallery-page">
+  <body data-weather="sunny" class="camp interior gallery-page">
     <a class="skip-link" href="#news-items">お知らせへ</a>
-    <header class="site-header">
+    <header class="site-header camp-header">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
-        <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
-        <span class="brand-name">524のひみつ基地</span>
+        <img class="brand-icon" src="/assets/favicon-524.png" width="46" height="46" alt="" />
+        <span class="brand-name">524<span>の</span></span>
+        <img class="brand-lettering" src="/assets/album/himitsu-kichi.png" width="1199" height="301" alt="ひみつ基地" />
       </a>
       <nav class="main-nav" aria-label="メインナビゲーション">
-        <a href="/works/">作品を見る</a>
-        <a href="/#hashtags">ハッシュタグ</a>
-        <a href="/projects/">Web作品</a>
+        <a href="/projects/" title="Webで遊べる作品">作品</a>
+        <a href="/works/">ギャラリー</a>
         <a href="/wallpapers/">壁紙</a>
+        <a href="/x-headers/">おまけ</a>
+        <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" title="クリックで天気を切り替える" hidden>
+          <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
+          <span id="weather-action" class="visually-hidden">天気を切り替える</span>
+          <span id="weather-current" aria-live="polite">はれ</span>
+        </button>
       </nav>
     </header>
     <main>
@@ -72,6 +80,10 @@
         <div><h1 id="news-page-title">ニュース</h1><p><a href="/#news">トップへ戻る</a></p></div>
       </section>
       <div id="news-items" data-news-archive class="section-wrap">
+        <article class="news-article" id="news-gallery-524" aria-labelledby="news-gallery-524-title">
+          <time datetime="2026-12-27">2026.12.27</time>
+          <h2 id="news-gallery-524-title"><a href="/works/">ギャラリーで524のイラストや3Dプリントを探せます！</a></h2>
+        </article>
         <article class="news-article" id="news-home-extras" aria-labelledby="news-home-extras-title">
           <time datetime="2026-12-19">2026.12.19</time>
           <h2 id="news-home-extras-title"><a href="/#extras">トップに「おまけ」ができました！</a></h2>
@@ -118,7 +130,7 @@
     </main>
     <footer class="site-footer">
       <a class="footer-brand" href="/"><img class="brand-icon" src="/assets/favicon-524.png" alt="" /><span>524のひみつ基地</span></a>
-      <p>作品の権利は作者に帰属します。掲載や取り下げについては、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524へご連絡ください</a>。<br /><a href="/privacy/">プライバシー</a></p>
+      <p>作品の権利は作者に帰属します。掲載や取り下げについては、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524へご連絡ください</a>。<br /><a href="/#hashtags">ハッシュタグ</a>　<a href="/privacy/">プライバシー</a></p>
       <a class="footer-source" href="https://github.com/5Ni4/524-open-character-project" target="_blank" rel="noopener noreferrer">企画について</a>
     </footer>
   </body>

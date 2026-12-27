@@ -6,6 +6,7 @@ const latestCount = 3;
 
 // Feature announcements are published with the site, alongside the linked pages.
 const siteNews = [
+  { id: "gallery-524", date: "2026-12-27", title: "ギャラリーで524のイラストや3Dプリントを探せます！", link: "/works/" },
   { id: "home-extras", date: "2026-12-19", title: "トップに「おまけ」ができました！", link: "/#extras" },
   { id: "x-headers", date: "2026-12-19", title: "524のXヘッダーと本人アイコンをダウンロードできます！", link: "/x-headers/" },
   { id: "proverbs", date: "2026-12-19", title: "「524のことわざ」を公開！", link: "/works/proverbs/" },

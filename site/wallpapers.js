@@ -1,16 +1,15 @@
 const wallpaperWeatherKey = '524-home-weather';
 const wallpaperWeatherByPage = {'/wallpapers/autumn-rain/': 'rainy', '/wallpapers/winter/': 'snowy'};
 const wallpaperWeathers = new Set(['sunny', 'cloudy', 'rainy', 'snowy']);
-function applyWallpaperWeather() {
+function applyWallpaperWeather(weather) {
   let saved;
   try { saved = localStorage.getItem(wallpaperWeatherKey); } catch {}
+  saved = weather || saved;
   document.body.dataset.wallpaperWeather = wallpaperWeatherByPage[location.pathname] ||
     (wallpaperWeathers.has(saved) ? saved : 'sunny');
 }
 applyWallpaperWeather();
-window.addEventListener('storage', event => {
-  if (event.key === wallpaperWeatherKey || event.key === null) applyWallpaperWeather();
-});
+window.addEventListener('524-weather-change', event => applyWallpaperWeather(event.detail));
 
 const backToTop = document.querySelector('.wallpaper-top-link');
 

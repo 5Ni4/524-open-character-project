@@ -1,0 +1,158 @@
+/* Zen Maru Gothic Black, heading subset. SIL OFL in /assets/album/OFL.txt. */
+@font-face {
+  font-family: "Zen Maru Gothic";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/album/zen-maru-900.woff2?v=20261227") format("woff2");
+}
+.camp {
+  --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --ink: #103e51;
+  --accent: #00637a;
+  --muted: #4b6771;
+  --cyan-dark: #016179;
+  --paper: #fffdf6;
+  --line: #cbdce0;
+  --yellow: #ffdf36;
+  --sky: #2dbfdd;
+  --max: 1180px;
+  --gutter: clamp(22px, 5vw, 72px);
+  --space: clamp(44px, 6.3vw, 84px);
+  --shadow: 0 7px 24px rgb(17 65 85 / 10%);
+  -webkit-text-size-adjust: 100%;
+  text-underline-offset: .23em;
+}
+.camp [hidden] { display: none !important; }
+.camp a:focus-visible, .camp button:focus-visible, .camp select:focus-visible,
+.camp summary:focus-visible, .camp input:focus-visible {
+  outline: 3px solid #075baf;
+  outline-offset: 4px;
+}
+.camp :where(button, select) { cursor: pointer; }
+.camp :where(h1, h2) { font-weight: 900; font-family: var(--display); }
+.camp :where(section, #explore) { scroll-margin-top: 12px; }
+.camp .section-wrap, .camp .camp-header {
+  width: min(var(--max), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.camp .camp-header { align-items: center; min-height: 88px; gap: 18px; }
+.camp .brand { color: #15576a; gap: 0; }
+.camp .brand-icon { height: 46px; width: 46px; border: none; border-radius: 45% 52% 47% 52%; }
+.camp .brand-name {
+  display: inline-block;
+  margin: -4px 3px 0 10px;
+  font: 900 30px/1 var(--display);
+  letter-spacing: -.07em;
+}
+.camp .brand-name span { margin: 0 1px 0 2px; font-size: .75em; }
+.camp .brand-lettering { display: block; width: 111px; height: auto; }
+.camp .main-nav { gap: clamp(18px,3.3vw,50px); font: 900 16px/1.35 var(--display); }
+.camp .main-nav a { position: relative; min-height: 44px; text-decoration: none; }
+.camp .main-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto -3px 8px;
+  height: .42em;
+  background: var(--yellow);
+  z-index: -1;
+  transform: rotate(-2deg) scaleX(0);
+  border-radius: 50%;
+  transition: transform .22s;
+}
+.camp .main-nav a:is([aria-current], :hover, :focus-visible)::after { transform: rotate(-2deg) scaleX(1); }
+.camp .main-nav .weather-cycle:not([hidden]) {
+  position: static;
+  min-width: 90px;
+  min-height: 44px;
+  gap: 7px;
+  padding: 3px 12px;
+  border: 1px solid #c3d7dd;
+  border-radius: 26px;
+  background: #fff;
+  font: 900 14px/1.3 var(--display);
+  color: var(--ink);
+}
+.camp .main-nav .weather-cycle:hover { border-color: var(--accent); }
+.camp .button { font-size: 14px; border-radius: 2em; padding-inline: 24px; }
+.camp .button-primary { background-color: var(--ink); }
+.camp .button-primary:hover { background-color: var(--accent); }
+.chevron {
+  display: inline-block;
+  width: .53em;
+  height: .53em;
+  border: 2px solid currentColor;
+  border-width: 2.4px 2.4px 0 0;
+  transform: rotate(45deg);
+}
+.sky-weather { position: absolute; pointer-events: none; inset: 0; overflow: hidden; }
+.camp[data-weather="cloudy"] .sky-weather {
+  background: linear-gradient(160deg, #dcecf63b, #68839c33);
+}
+.camp[data-weather="cloudy"] .sky-weather::before,
+.camp[data-weather="cloudy"] .sky-weather::after {
+  content: ""; position: absolute; left: -4%; bottom: -4%; width: 21%; aspect-ratio: 1.8;
+  background: url("/assets/mizuiro-icons/63-cloud-A.webp") center / contain no-repeat;
+  opacity: .86;
+}
+.camp[data-weather="cloudy"] .sky-weather::after { top: -9%; left: auto; right: -5%; }
+.camp[data-weather="rainy"] .sky-weather {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='106' height='95' fill='none' stroke='%23eaf8ff' stroke-opacity='.63' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m7 38-5 14m68-41-7 18m18 33-4 10'/%3E%3C/svg%3E") #41668229;
+  animation: shower 2.8s linear infinite;
+}
+.camp[data-weather="snowy"] .sky-weather {
+  background: radial-gradient(circle at 12% 30%, #fff 2.6px, transparent 3px) 0 0 / 120px 140px,
+    radial-gradient(circle at 79% 65%, #ffffffe8 3px, transparent 3.6px) 0 0 / 95px 105px, #f0ffff0e;
+  animation: snowfall 19s linear infinite;
+}
+@keyframes shower { to { background-position: -106px 285px; } }
+@keyframes snowfall { to { background-position: 0 420px, 0 210px; } }
+@media (prefers-reduced-motion: reduce) {
+  .camp .sky-weather { animation: none !important; }
+}
+.camp .site-footer {
+  padding: 28px max(var(--gutter), (100% - var(--max)) / 2);
+  background: #e4f5f8;
+  border: none;
+}
+.camp .footer-author { padding-block: 12px 28px; }
+.camp .site-footer > p, .camp .footer-source { font-size: 12px; }
+.camp .footer-brand { font-size: 14px; }
+.camp .footer-brand .brand-icon { width: 36px; height: 36px; }
+.camp .site-footer a:not(.button):hover { text-decoration: underline; }
+@media (max-width: 890px) {
+  .camp .camp-header { min-height: 78px; }
+  .camp .main-nav { gap: 18px; font-size: 15px; }
+  .camp .brand-name { font-size: 25px; }
+  .camp .brand-lettering { width: 96px; }
+  .camp .brand-icon { width: 41px; height: 41px; }
+  .camp .main-nav .weather-cycle:not([hidden]) { min-width: 78px; padding-inline: 8px; }
+}
+@media (max-width: 740px) {
+  .camp { --gutter: clamp(16px, 4.5vw, 30px); }
+  .camp .camp-header { padding-block: 13px 5px; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .camp .main-nav { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 6px; font-size: 15px; }
+  .camp .main-nav .weather-cycle:not([hidden]) { position: absolute; top: 12px; right: 0; min-width: 84px; min-height: 40px; }
+  .camp .main-nav .weather-cycle img { width: 25px; height: 25px; }
+  .camp .site-footer { flex-wrap: wrap; }
+  .camp .site-footer > p { flex-basis: 100%; order: 3; text-align: left; }
+  .camp .footer-author { grid-template-columns: auto 1fr; gap: 14px; }
+  .camp .footer-author .button { grid-column: 2; }
+}
+@media (max-width: 360px) {
+  .camp .brand-name { font-size: 23px; margin-left: 6px; }
+  .camp .brand-lettering { width: 86px; }
+  .camp .main-nav { font-size: 14px; }
+  .camp .site-footer { gap: 14px; }
+}
+
+.camp.interior :is(h1, h2) { font-family: inherit; }
+.camp.interior .gallery-hero { background: #ddf5fa; }
+.camp.interior .gallery-hero:has(> div:only-child) { grid-template-columns: auto; }
+.camp.interior .gallery-hero h1 { font-size: clamp(26px, 4vw, 44px); }
+.camp.interior .gallery-hero p { font-size: clamp(14px, 1.7vw, 17px); }
+.camp.privacy-page main { max-width: 720px; line-height: 1.95; padding-block: 24px 72px; }
+.camp.privacy-page h1 { font-size: clamp(28px, 4vw, 36px); }
+.camp.privacy-page h2 { font-size: 21px; margin: 1.6em 0 .4em; }
+.camp.privacy-page p { margin: .5em 0 1em; }
+.camp.privacy-page a:not(.brand, .main-nav a) { color: var(--accent); }

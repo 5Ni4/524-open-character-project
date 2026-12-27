@@ -21,6 +21,7 @@
     document.body.dataset.weather = value;
     cycleIcon.src = src;
     cycleLabel.textContent = label;
+    window.dispatchEvent(new CustomEvent("524-weather-change", { detail: value }));
   }
 
   try {
@@ -31,6 +32,11 @@
   }
   setWeather(index);
   cycle.hidden = false;
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key && event.key !== null) return;
+    setWeather(Math.max(0, choices.findIndex(([value]) => value === event.newValue)));
+  });
 
   cycle.addEventListener("click", () => {
     setWeather((index + 1) % choices.length);

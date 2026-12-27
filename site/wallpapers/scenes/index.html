@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f9fa" />
+    <meta name="theme-color" content="#fffdf6" />
     <meta name="description" content="「524がいる風景」の壁紙8枚を原寸PNGでダウンロードできます。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="524のひみつ基地" />
@@ -26,21 +26,29 @@
     <link rel="stylesheet" href="/styles.css?v=navy-weather-20261208" />
     <link rel="stylesheet" href="/wallpapers.css?v=steady-hover-20261217" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
-    <script src="/wallpapers.js?v=share-order-20261219" defer></script>
+    <script src="/wallpapers.js?v=20261227" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
+    <link rel="stylesheet" href="/base-camp.css?v=20261227" />
+    <script src="/weather.js?v=20261227" defer></script>
   </head>
-  <body class="gallery-page wallpaper-page">
+  <body data-weather="sunny" class="camp interior gallery-page wallpaper-page">
     <a class="skip-link" href="#wallpaper-list">壁紙一覧へ</a>
-    <header class="site-header" id="wallpaper-top" tabindex="-1">
+    <header class="site-header camp-header" id="wallpaper-top" tabindex="-1">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
-        <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
-        <span class="brand-name">524のひみつ基地</span>
+        <img class="brand-icon" src="/assets/favicon-524.png" width="46" height="46" alt="" />
+        <span class="brand-name">524<span>の</span></span>
+        <img class="brand-lettering" src="/assets/album/himitsu-kichi.png" width="1199" height="301" alt="ひみつ基地" />
       </a>
       <nav class="main-nav" aria-label="メインナビゲーション">
-        <a href="/works/">作品を見る</a>
-        <a href="/#hashtags">ハッシュタグ</a>
-        <a href="/projects/">Web作品</a>
+        <a href="/projects/" title="Webで遊べる作品">作品</a>
+        <a href="/works/">ギャラリー</a>
         <a href="/wallpapers/" aria-current="page">壁紙</a>
+        <a href="/x-headers/">おまけ</a>
+        <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" title="クリックで天気を切り替える" hidden>
+          <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
+          <span id="weather-action" class="visually-hidden">天気を切り替える</span>
+          <span id="weather-current" aria-live="polite">はれ</span>
+        </button>
       </nav>
     </header>
     <main id="wallpaper-list">
@@ -115,7 +123,7 @@
     </main>
     <footer class="site-footer">
       <a class="footer-brand" href="/"><img class="brand-icon" src="/assets/favicon-524.png" alt="" /><span>524のひみつ基地</span></a>
-      <p>作品の権利は作者に帰属します。<br /><a href="/privacy/">プライバシー</a></p>
+      <p>作品の権利は作者に帰属します。<br /><a href="/#hashtags">ハッシュタグ</a>　<a href="/privacy/">プライバシー</a></p>
       <a class="footer-source" href="/">トップへ</a>
     </footer>
   </body>

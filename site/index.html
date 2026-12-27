@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f9fa" />
-    <meta name="description" content="524のひみつ基地。みんなの創作やアイデアが集まり、524の世界が広がる場所です。" />
+    <meta name="theme-color" content="#fffdf6" />
+    <meta name="description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="524のひみつ基地" />
     <meta property="og:title" content="524のひみつ基地" />
-    <meta property="og:description" content="524のひみつ基地。みんなの創作やアイデアが集まり、524の世界が広がる場所です。" />
+    <meta property="og:description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
+    <link rel="canonical" href="https://524-open-character-project.pages.dev/" />
     <meta property="og:url" content="https://524-open-character-project.pages.dev/" />
     <meta property="og:image" content="https://524-open-character-project.pages.dev/assets/og-524-dreams-left-space-no-frame.png" />
     <meta property="og:image:type" content="image/png" />
@@ -17,49 +18,93 @@
     <meta property="og:image:alt" content="左側に星の道と524、夢の小物を集め、右側に水色の余白をあけた横長のイラスト。" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="524のひみつ基地" />
-    <meta name="twitter:description" content="524のひみつ基地。みんなの創作やアイデアが集まり、524の世界が広がる場所です。" />
+    <meta name="twitter:description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
     <meta name="twitter:image" content="https://524-open-character-project.pages.dev/assets/og-524-dreams-left-space-no-frame.png" />
     <meta name="twitter:image:alt" content="左側に星の道と524、夢の小物を集め、右側に水色の余白をあけた横長のイラスト。" />
     <title>524のひみつ基地</title>
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
-    <link rel="preconnect" href="https://platform.twitter.com" />
     <link rel="stylesheet" href="/styles.css?v=footer-author-20261220" />
-    <link rel="stylesheet" href="/wallpapers.css?v=navy-weather-20261208" />
+    <link rel="preload" href="/assets/album/zen-maru-900.woff2?v=20261227" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/base-camp.css?v=20261227" />
+    <link rel="stylesheet" href="/home.css?v=20261227" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
     <script src="/news.js" defer></script>
-    <script src="/weather.js?v=weather-icons-20261217" defer></script>
+    <script src="/weather.js?v=20261227" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
-    <script src="/app.js?v=community-image-cards-20261217" defer></script>
   </head>
-  <body data-weather="sunny">
+  <body class="camp home" data-weather="sunny">
     <a class="skip-link" href="#works">作品一覧へ</a>
-    <header class="site-header home-site-header">
+    <header class="site-header camp-header">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
-        <img class="brand-icon" src="/assets/favicon-524.png" alt="" />
-        <span class="brand-name">524のひみつ基地</span>
+        <img class="brand-icon" src="/assets/favicon-524.png" width="46" height="46" alt="" />
+        <span class="brand-name">524<span>の</span></span>
+        <img class="brand-lettering" src="/assets/album/himitsu-kichi.png" width="1199" height="301" alt="ひみつ基地" />
       </a>
       <nav class="main-nav" aria-label="メインナビゲーション">
-        <a href="/projects/">作品</a>
+        <a href="/projects/" title="Webで遊べる作品">作品</a>
+        <a href="/works/">ギャラリー</a>
         <a href="/wallpapers/">壁紙</a>
         <a href="/x-headers/">おまけ</a>
         <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" title="クリックで天気を切り替える" hidden>
-        <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
-        <span id="weather-action" class="visually-hidden">天気を切り替える</span>
-        <span id="weather-current" aria-live="polite">はれ</span>
-      </button>
+          <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
+          <span id="weather-action" class="visually-hidden">天気を切り替える</span>
+          <span id="weather-current" aria-live="polite">はれ</span>
+        </button>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">みんなで夢を<br />広げよう。</h1>
-          <p class="hero-intro">不思議生命体524と、みんなのイラストや物語が集まる場所。</p>
-          <a class="button button-primary hero-link" href="#author">作者について</a>
+      <section class="sky" aria-labelledby="hero-title">
+        <div class="sky-art">
+          <img src="/assets/album/sky.webp" width="1734" height="907" alt="星の道を飛ぶ524と紙飛行機。雲の上には、ひみつ基地。" fetchpriority="high" />
         </div>
-        <div class="hero-art">
-          <div class="art-frame"><img src="/assets/524-dreams.png" alt="星の道に囲まれた524。ロケット、雲の上の家、望遠鏡のある塔、本が描かれています。" /></div>
+        <div class="sky-weather" aria-hidden="true"></div>
+        <div class="sky-copy">
+          <h1 id="hero-title">みんなで<span>夢</span>を<br />広げよう。</h1>
+          <p>不思議生命体524と、<br class="small-break" />みんなの創作が集まる場所。</p>
+          <div class="sky-links">
+            <a class="button button-primary" href="/works/">ギャラリーを見る <span class="chevron" aria-hidden="true"></span></a>
+            <a class="author-link" href="#author">作者について</a>
+          </div>
         </div>
+      </section>
+
+      <section class="picks section-wrap" id="works" aria-labelledby="works-title">
+        <div class="camp-heading">
+          <h2 id="works-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>みんなの作品</h2>
+          <a href="/works/?collection=community">もっと見る<span class="chevron" aria-hidden="true"></span></a>
+        </div>
+        <ul class="picks-grid" role="list">
+          <li>
+            <a class="pick" href="/works/?post=2124529043643281717">
+              <div class="pick-print"><img src="/assets/work-previews/party-time-by-asa.webp" alt="カラフルな仲間たちが、ぎゅっと食卓を囲む" width="640" height="360" /></div>
+              <h3>524ぱーりぃたいむ</h3>
+              <p>あさ <span>@66nerumu</span></p>
+            </a>
+          </li>
+          <li>
+            <a class="pick" href="/works/?post=2114575567161008437">
+              <div class="pick-print"><img src="/assets/work-previews/3d-plate-by-hawkie.webp" alt="木の机に並ぶ、黄色の3Dプリントプレート" width="900" height="508" /></div>
+              <h3>「入退社芸人」のプレート</h3>
+              <p>ほーきー <span>@hawkymisc</span></p>
+            </a>
+          </li>
+          <li>
+            <a class="pick" href="/works/?post=2103367386036617645">
+              <div class="pick-print"><img src="/assets/work-previews/character-sheet-by-saber.webp" alt="黄色いパーカーを着た524のキャラクターシート" width="800" height="1000" /></div>
+              <h3>524を擬人化してみたら</h3>
+              <p>せいばー <span>@Saber5656</span></p>
+            </a>
+          </li>
+        </ul>
+        <nav class="quick-links" aria-label="ギャラリーから探す">
+          <a href="/works/?category=イラスト">イラスト</a>
+          <a href="/works/?category=3Dプリント">3Dプリント</a>
+          <a href="/works/?category=グッズ">グッズ</a>
+          <a href="/works/?category=写真">写真</a>
+          <a href="/works/?media=video">動画・GIF</a>
+          <a href="/works/?collection=author">R-524の投稿</a>
+        </nav>
       </section>
 
       <section class="news-section section-wrap" id="news" aria-labelledby="news-title">
@@ -68,6 +113,10 @@
           <div data-news-latest>
             <ul class="news-list">
               <li>
+                <time datetime="2026-12-27">2026.12.27</time>
+                <a href="/works/">ギャラリーで524のイラストや3Dプリントを探せます！</a>
+              </li>
+              <li>
                 <time datetime="2026-12-19">2026.12.19</time>
                 <a href="/#extras">トップに「おまけ」ができました！</a>
               </li>
@@ -75,84 +124,113 @@
                 <time datetime="2026-12-19">2026.12.19</time>
                 <a href="/x-headers/">524のXヘッダーと本人アイコンをダウンロードできます！</a>
               </li>
-              <li>
-                <time datetime="2026-12-19">2026.12.19</time>
-                <a href="/works/proverbs/">「524のことわざ」を公開！</a>
-              </li>
             </ul>
           </div>
           <a class="news-archive-link" href="/news/">ニュース一覧を見る</a>
         </div>
       </section>
 
-      <section class="works-section works-preview section-wrap" id="works" aria-labelledby="works-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">みんなの創作が集まる場所</p>
-            <div class="works-heading-row">
-              <h2 id="works-title" class="heading-with-icon"><img src="/assets/mizuiro-icons/07-gallery-C.webp" alt="" width="34" height="34" loading="lazy" />みんなの作品</h2>
-              <a class="works-all-link home-content-link" href="/works/">作品一覧を見る <span aria-hidden="true">→</span></a>
+      <section class="book-shelf section-wrap" aria-labelledby="shelf-title">
+        <div class="camp-heading">
+          <h2 id="shelf-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>R-524のシリーズ</h2>
+          <a href="/works/?collection=author">作者の作品<span class="chevron" aria-hidden="true"></span></a>
+        </div>
+        <ul class="shelf-grid">
+              <li>
+                <a class="author-series-card" href="/works/proverbs/">
+                  <img src="/assets/proverbs/lighthouse.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async" />
+                  <div class="author-series-caption">
+                    <h3>524のことわざ</h3>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="author-series-card" href="/works/524-hamuzu/">
+                  <img src="/assets/hamuzu/apple-room.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <div class="author-series-caption">
+                    <h3>524はむず</h3>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="author-series-card" href="/works/bread-beds/">
+                  <img src="/assets/work-previews/toast-bed.webp" width="720" height="720" alt="" loading="lazy" decoding="async" />
+                  <div class="author-series-caption">
+                    <h3>パンのベッド</h3>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="author-series-card author-series-card--model" href="/works/3d-models/">
+                  <img src="/assets/models/large-color.webp" width="640" height="480" alt="" loading="lazy" decoding="async" />
+                  <div class="author-series-caption">
+                    <h3>524の3Dモデル</h3>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="author-series-card author-series-card--pet" href="/works/codex-pets/">
+                  <img src="/assets/codex-pets/rabbit-524-preview.webp" width="192" height="208" alt="" loading="lazy" decoding="async" />
+                  <div class="author-series-caption">
+                    <h3>Codex Pets</h3>
+                  </div>
+                </a>
+              </li>
+            </ul>
+      </section>
+
+      <div class="home-features section-wrap">
+        <section class="home-feature-section" id="wallpapers" aria-labelledby="wallpapers-title">
+          <header class="section-heading">
+            <div>
+              <h2 id="wallpapers-title">壁紙</h2>
+              <p class="section-description">524と季節の風景を、スマホやPCの壁紙に。</p>
             </div>
-            <p class="section-description">イラストも、グッズも、物語も。それぞれの「524」をのぞいてみよう。</p>
+          </header>
+          <img class="home-feature-image" src="/assets/wallpapers/kamogawa-seasons-delta-stepping-stones.webp" width="800" height="450" alt="京都・鴨川の飛び石のそばに浮かぶ524" loading="lazy" decoding="async" />
+          <a class="feature-link" href="/wallpapers/">壁紙一覧を見る</a>
+        </section>
+        <section class="home-feature-section" id="projects" aria-labelledby="projects-title">
+          <header class="section-heading">
+            <div>
+              <h2 id="projects-title">Webで遊べる作品</h2>
+              <p class="section-description">お友達メーカーやミニゲームで、524と遊べます。</p>
+            </div>
+          </header>
+          <img class="home-feature-image" src="/assets/home-features/web-pop-play.webp" width="1080" height="565" alt="Webゲーム「ぽんぽん524」で色違いの524が積み重なるイラスト" loading="lazy" decoding="async" />
+          <a class="feature-link" href="/projects/">Web作品一覧を見る</a>
+        </section>
+        <section class="home-feature-section" id="stickers" aria-labelledby="stickers-title">
+          <header class="section-heading">
+            <div>
+              <h2 id="stickers-title">LINEスタンプ・絵文字</h2>
+              <p class="section-description">トークに使える524のスタンプや絵文字を集めました。</p>
+            </div>
+          </header>
+          <div class="home-sticker-preview">
+            <img src="/assets/home-features/stickers-onigiri.webp" width="180" height="180" alt="おにぎりになった524" loading="lazy" decoding="async" />
+            <img src="/assets/home-features/stickers-sushi.webp" width="180" height="180" alt="お寿司になった524" loading="lazy" decoding="async" />
+            <img src="/assets/home-features/stickers-family-restaurant.webp" width="180" height="180" alt="ドリアになった524" loading="lazy" decoding="async" />
           </div>
-        </div>
-        <div class="gallery-status" id="gallery-status" role="status" aria-live="polite"></div>
-        <div class="works-grid" id="works-grid" data-mode="preview" aria-busy="true"></div>
-      </section>
-
-      <section class="section-wrap home-feature-section" id="wallpapers" aria-labelledby="wallpapers-title">
-        <header class="section-heading">
-          <div>
-            <h2 id="wallpapers-title">壁紙</h2>
-            <p class="section-description">524と季節の風景を、スマホやPCの壁紙に。</p>
-          </div>
-        </header>
-        <img class="home-feature-image" src="/assets/wallpapers/kamogawa-seasons-delta-stepping-stones.webp" width="800" height="450" alt="京都・鴨川の飛び石のそばに浮かぶ524" loading="lazy" decoding="async" />
-        <a class="button button-primary" href="/wallpapers/">壁紙一覧を見る</a>
-      </section>
-
-      <section class="section-wrap home-feature-section" id="projects" aria-labelledby="projects-title">
-        <header class="section-heading">
-          <div>
-            <h2 id="projects-title">Webで遊べる作品</h2>
-            <p class="section-description">お友達メーカーやミニゲームで、524と遊べます。</p>
-          </div>
-        </header>
-        <img class="home-feature-image" src="/assets/home-features/web-pop-play.webp" width="1080" height="565" alt="Webゲーム「ぽんぽん524」で色違いの524が積み重なるイラスト" loading="lazy" decoding="async" />
-        <a class="button button-primary" href="/projects/">Web作品一覧を見る</a>
-      </section>
-
-      <section class="section-wrap home-feature-section" id="stickers" aria-labelledby="stickers-title">
-        <header class="section-heading">
-          <div>
-            <h2 id="stickers-title">LINEスタンプ・絵文字</h2>
-            <p class="section-description">トークに使える524のスタンプや絵文字を集めました。</p>
-          </div>
-        </header>
-        <div class="home-sticker-preview">
-          <img src="/assets/home-features/stickers-onigiri.webp" width="180" height="180" alt="おにぎりになった524" loading="lazy" decoding="async" />
-          <img src="/assets/home-features/stickers-sushi.webp" width="180" height="180" alt="お寿司になった524" loading="lazy" decoding="async" />
-          <img src="/assets/home-features/stickers-family-restaurant.webp" width="180" height="180" alt="ドリアになった524" loading="lazy" decoding="async" />
-        </div>
-        <a class="button button-primary" href="https://5ni4.github.io/524-line-stickers/">スタンプ・絵文字を見る</a>
-      </section>
-
-      <section class="section-wrap home-feature-section" id="extras" aria-labelledby="extras-title">
-        <header class="section-heading">
-          <div>
-            <h2 id="extras-title">おまけ</h2>
-            <p class="section-description">524のポップコーン柄を、Xのヘッダーにどうぞ。</p>
-          </div>
-        </header>
-        <img class="home-extra-header" src="/assets/x-headers/i-wanna-be-big.webp?v=20261220" width="1050" height="350" alt="I wanna be BIG. の文字と、小さなポップコーンの粒から大きな524へ続くイラスト" loading="lazy" decoding="async" />
-        <a class="button button-primary" href="/x-headers/#x-header-gallery-title">ほかの柄を見る</a>
-      </section>
+          <a class="feature-link" href="https://5ni4.github.io/524-line-stickers/">スタンプ・絵文字を見る</a>
+        </section>
+        <section class="home-feature-section" id="extras" aria-labelledby="extras-title">
+          <header class="section-heading">
+            <div>
+              <h2 id="extras-title">おまけ</h2>
+              <p class="section-description">524のポップコーン柄を、Xのヘッダーにどうぞ。</p>
+            </div>
+          </header>
+          <img class="home-extra-header" src="/assets/x-headers/i-wanna-be-big.webp?v=20261220" width="1050" height="350" alt="I wanna be BIG. の文字と、小さなポップコーンの粒から大きな524へ続くイラスト" loading="lazy" decoding="async" />
+          <a class="feature-link" href="/x-headers/#x-header-gallery-title">ほかの柄を見る</a>
+        </section>
+      </div>
 
       <section class="hashtag-section section-wrap" id="hashtags" aria-labelledby="hashtags-title">
         <header class="section-heading hashtag-heading">
           <div>
-            <h2 id="hashtags-title">524のハッシュタグ</h2>
-            <p class="section-description">タグをタップすると、Xの投稿が見られます。</p>
+            <h2 id="hashtags-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>524のハッシュタグ</h2>
+            <p class="section-description">タグをタップすると、Xの投稿が見られます。<a class="tag-search" href="/works/?tag=related">規約タグと関連作品を見る</a></p>
           </div>
         </header>
         <div class="hashtag-grid">

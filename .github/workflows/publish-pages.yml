@@ -41,6 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check site/app.js
+          node --check site/works/gallery.js
           node --check site/analytics.js
           node --check site/news.js
           node --check site/weather.js
@@ -56,6 +57,21 @@ jobs:
           works = json.loads(re.search(r'const CODE_ADDED_WORKS = (\[.*?\n\]);', source, re.S).group(1))
           ids = [re.fullmatch(r'https://x\.com/\w+/status/(\d+)', work['post_url']).group(1) for work in works]
           assert ids and len(ids) == len(set(ids))
+          id_set = set(ids)
+          for post_id, work in zip(ids, works):
+              assert work['title'].strip() and work['category'].strip(), post_id
+              assert not set(work).intersection({'original_thumbnail_url', 'found_via', 'flags', 'review', 'site_match'}), post_id
+              assert set(work.get('media', [])) <= {'photo', 'video', 'gif'}, post_id
+              for target in [work.get('quote'), work.get('reply'), *work.get('related', [])]:
+                  if target is not None:
+                      assert target in id_set and target != post_id, (post_id, target)
+              for src in work.get('tag_sources', []):
+                  assert re.fullmatch(r'https://x\.com/\w{1,15}/status/\d+', src), src
+              if 'preview_image' in work:
+                  assert not work.get('link_only') and work['preview_image'].startswith('/assets/work-previews/')
+                  assert pathlib.Path('site' + work['preview_image']).is_file() and work.get('preview_alt'), post_id
+          for post_id in re.findall(r'href="/works/\?post=(\d+)"', pathlib.Path('site/index.html').read_text()):
+              assert post_id in id_set, post_id
           assert pathlib.Path('site/works/index.html').is_file()
           assert pathlib.Path('functions/api/works.js').is_file()
           print(f'Validated {len(works)} unique works and the gallery page.')
@@ -64,6 +80,8 @@ jobs:
               source = page.read_text()
               for nav in re.findall(r'<nav class="main-nav"[^>]*>.*?</nav>', source, re.S):
                   assert '作品を送る' not in nav and 'nav-submit' not in nav, page
+                  assert all(nav.count(f'href="{path}"') == 1 for path in ('/works/', '/projects/', '/wallpapers/', '/x-headers/')), page
+                  assert 'data-weather-cycle' in nav and source.count('src="/weather.js?') == 1, page
           homepage = pathlib.Path('site/index.html').read_text()
           assert 'id="submit"' in homepage
           tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
@@ -209,7 +227,15 @@ jobs:
           const origin = 'https://524-open-character-project.pages.dev';
           const files = [
             ['/', 'site/index.html'],
+            ['/base-camp.css', 'site/base-camp.css'],
+            ['/home.css', 'site/home.css'],
+            ...fs.readdirSync('site/assets/album').map(name => ['/assets/album/' + name, 'site/assets/album/' + name]),
             ['/works/', 'site/works/index.html'],
+            ['/works/gallery.css', 'site/works/gallery.css'],
+            ['/works/gallery.js', 'site/works/gallery.js'],
+            ['/works/3d-models/', 'site/works/3d-models/index.html'],
+            ['/works/bread-beds/', 'site/works/bread-beds/index.html'],
+            ['/works/codex-pets/', 'site/works/codex-pets/index.html'],
             ['/works/author-works.css', 'site/works/author-works.css'],
             ['/assets/models/large-color.webp', 'site/assets/models/large-color.webp'],
             ['/assets/codex-pets/rabbit-524-preview.webp', 'site/assets/codex-pets/rabbit-524-preview.webp'],
@@ -234,6 +260,7 @@ jobs:
             ['/assets/weather/weather-snowflake.svg', 'site/assets/weather/weather-snowflake.svg'],
             ['/assets/weather/weather-teruteru.svg', 'site/assets/weather/weather-teruteru.svg'],
             ['/projects/', 'site/projects/index.html'],
+            ['/projects/projects.css', 'site/projects/projects.css'],
             ['/app.js', 'site/app.js'],
             ['/analytics.js', 'site/analytics.js'],
             ['/analytics.css', 'site/analytics.css'],
@@ -260,6 +287,9 @@ jobs:
                 const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
                 const data = await response.json();
                 if (!response.ok || !Array.isArray(data.contents)) throw new Error(`${path} is unavailable.`);
+                if (path === '/api/news' && !data.contents.some(entry => entry.id === 'gallery-524' && entry.link === '/works/')) {
+                  throw new Error('The gallery announcement is missing from the news archive.');
+                }
                 if (path === '/api/news' && !data.contents.some(entry => entry.link === '/x-headers/')) {
                   throw new Error('The X header announcement is missing from the news archive.');
                 }
