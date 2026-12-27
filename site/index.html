@@ -26,9 +26,11 @@
     <link rel="stylesheet" href="/styles.css?v=home-20261227" />
     <link rel="preload" href="/assets/album/zen-maru-900.woff2?v=home-20261227" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/base-camp.css?v=home-nav-20261227" />
-    <link rel="stylesheet" href="/home.css?v=daily-art-20261228" />
+    <link rel="stylesheet" href="/home.css?v=picks-20261228" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
-    <script src="/home.js?v=20261227" defer></script>
+    <script src="/app.js?v=oyasumi-20261227" defer></script>
+    <script src="/works/posts.js?v=picks-20261228" defer></script>
+    <script src="/home.js?v=picks-20261228" defer></script>
     <script src="/news.js" defer></script>
     <script src="/weather.js?v=snow-20261227" defer></script>
     <script src="/snow.js?v=20261227" defer></script>
@@ -94,24 +96,29 @@
       <section class="picks section-wrap" id="works" aria-labelledby="works-title">
         <div class="camp-heading">
           <h2 id="works-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>みんなの作品</h2>
+          <div class="pick-controls" hidden>
+            <button type="button" aria-label="前の作品へ" disabled><span class="chevron" aria-hidden="true"></span></button>
+            <button type="button" aria-label="次の作品へ"><span class="chevron" aria-hidden="true"></span></button>
+          </div>
           <a href="/works/?collection=community">もっと見る<span class="chevron" aria-hidden="true"></span></a>
         </div>
-        <ul class="picks-grid" role="list">
+        <!-- Approved homepage previews double as the fallback without JavaScript. -->
+        <ul class="picks-grid picks-pending" role="list">
           <li>
             <a class="pick" href="/works/?post=2124529043643281717">
-              <div class="pick-print"><img src="/assets/work-previews/party-time-by-asa.webp" alt="カラフルな仲間たちが、ぎゅっと食卓を囲む" width="640" height="360" /></div>
+              <div class="pick-print"><img loading="lazy" src="/assets/work-previews/party-time-by-asa.webp" alt="カラフルな仲間たちが、ぎゅっと食卓を囲む" width="640" height="360" /></div>
               <p>あさ <span>@66nerumu</span></p>
             </a>
           </li>
           <li>
             <a class="pick" href="/works/?post=2114575567161008437">
-              <div class="pick-print"><img src="/assets/work-previews/3d-plate-by-hawkie.webp" alt="木の机に並ぶ、黄色の3Dプリントプレート" width="900" height="508" /></div>
+              <div class="pick-print"><img loading="lazy" src="/assets/work-previews/3d-plate-by-hawkie.webp" alt="木の机に並ぶ、黄色の3Dプリントプレート" width="900" height="508" /></div>
               <p>ほーきー <span>@hawkymisc</span></p>
             </a>
           </li>
           <li>
             <a class="pick" href="/works/?post=2103367386036617645">
-              <div class="pick-print"><img src="/assets/work-previews/character-sheet-by-saber.webp" alt="黄色いパーカーを着た524のキャラクターシート" width="800" height="1000" /></div>
+              <div class="pick-print"><img class="pick-portrait" loading="lazy" src="/assets/work-previews/character-sheet-by-saber.webp" alt="黄色いパーカーを着た524のキャラクターシート" width="800" height="1000" /></div>
               <p>せいばー <span>@Saber5656</span></p>
             </a>
           </li>
@@ -337,16 +344,16 @@
           <div data-news-latest>
             <ul class="news-list">
               <li>
+                <time datetime="2026-12-28">2026.12.28</time>
+                <a href="/#works">トップに「みんなの作品」をランダムで3件ずつ表示します！</a>
+              </li>
+              <li>
                 <time datetime="2026-12-27">2026.12.27</time>
                 <a href="/#intro">トップに「524ってなに？」を追加しました！</a>
               </li>
               <li>
                 <time datetime="2026-12-27">2026.12.27</time>
                 <a href="/works/oyasumi-524/">「おやすみ524」に12枚追加！ 全26枚になりました</a>
-              </li>
-              <li>
-                <time datetime="2026-12-27">2026.12.27</time>
-                <a href="/works/">ギャラリーで524のイラストや3Dプリントを探せます！</a>
               </li>
             </ul>
           </div>

@@ -6,6 +6,7 @@ const latestCount = 3;
 
 // Feature announcements are published with the site, alongside the linked pages.
 const siteNews = [
+  { id: "home-picks", date: "2026-12-28", title: "トップに「みんなの作品」をランダムで3件ずつ表示します！", link: "/#works" },
   { id: "home-guide-524", date: "2026-12-27", title: "トップに「524ってなに？」を追加しました！", link: "/#intro" },
   { id: "oyasumi-524", date: "2026-12-27", title: "「おやすみ524」に12枚追加！ 全26枚になりました", link: "/works/oyasumi-524/" },
   { id: "gallery-524", date: "2026-12-27", title: "ギャラリーで524のイラストや3Dプリントを探せます！", link: "/works/" },

@@ -56,6 +56,13 @@
 .picks { margin-bottom: clamp(38px, 4.8vw, 68px); }
 .picks-grid, .shelf-grid { margin: 0; padding: 0; display: grid; list-style: none; }
 .picks-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(17px, 2.4vw, 36px); }
+.picks-grid li { min-width: 0; overflow-wrap: anywhere; }
+.pick-controls { display: none; }
+/* Keep unselected previews out of the download queue. */
+@media (scripting: enabled) {
+  .picks-pending img { display: none; }
+  .picks-pending p { visibility: hidden; }
+}
 .pick { display: block; text-decoration: none; color: var(--ink); position: relative; }
 .pick-print {
   position: relative; display: grid; place-items: center; aspect-ratio: 1.56;
@@ -63,15 +70,15 @@
   transition: transform .2s ease;
 }
 .pick-print img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; object-position: center; }
-.picks-grid li:last-child img { object-position: 50% 24%; }
+.pick-print img.pick-portrait { object-position: 50% 24%; }
 .pick-print::after {
-  content: ""; position: absolute; width: 26%; height: 11%; left: 37%; top: -5%;
+  content: ""; position: absolute; width: 26%; height: 11%; left: 37%; top: -5%; pointer-events: none;
   transform: rotate(-4deg);
   background: repeating-linear-gradient(-50deg, #fff3 0 3px, transparent 3px 7px) var(--tape,#fee14ad9);
   clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 51%, 98% 75%, 100% 100%, 0 100%, 2% 78%, 0 52%, 2% 25%);
 }
 .picks-grid li:nth-child(2) .pick-print::after { --tape: #89e4e4cf; transform: rotate(3deg); }
-.picks-grid li:last-child .pick-print::after { --tape: #ffb48de0; transform: rotate(-6deg); }
+.picks-grid li:nth-child(3) .pick-print::after { --tape: #ffb48de0; transform: rotate(-6deg); }
 .pick:is(:hover,:focus-visible) .pick-print { transform: translateY(-4px) rotate(-1.2deg); }
 .pick:hover p, .shelf-grid a:hover h3 { color: var(--accent); text-decoration: underline; }
 .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
@@ -82,6 +89,32 @@
 .quick-links a:hover, .home .hashtag-card:hover { border-color: var(--ink); background: #e2f8fa; }
 .pick p { margin: 14px 3px 0; font-size: clamp(15px, 1.55vw, 19px); line-height: 1.55; font-weight: 800; }
 .pick p span { margin-left: 5px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.picks-grid.has-posts { align-items: start; }
+.pick-print.pick-post {
+  display: block; aspect-ratio: auto; padding: 10px 8px 5px;
+}
+.pick-post::after { height: 24px; top: -12px; }
+.pick-media { position: relative; width: 100%; min-width: 0; }
+.pick-media .embed-default {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: clamp(340px, 38vw, 470px); padding: 20px 14px; gap: 14px;
+  border-radius: 10px; background: #f0f8f8; text-align: center;
+}
+.pick-media.unavailable .embed-default { min-height: 240px; }
+.pick-kind, .pick-source {
+  padding: 5px 12px; border-radius: 20px; background: #fff; color: var(--accent); font-size: 13px; font-weight: 700;
+}
+.pick-media .post-description { margin: 0; font-size: 17px; line-height: 1.65; font-weight: 700; }
+.pick-media .embed-message, .pick-credit { font-size: 13px; color: var(--muted); }
+.pick-source { display: inline-flex; align-items: center; min-height: 42px; padding-inline: 18px; text-decoration: none; }
+.pick-source:hover { text-decoration: underline; }
+.pick-media:not(.ready) .embed-mount { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.pick-media.ready .embed-mount { display: flow-root; }
+.pick-media iframe { max-width: 100%; }
+.pick-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-top: 6px; }
+.pick-detail p { margin-block: 0; }
+.pick-detail .chevron { flex: none; color: var(--accent); margin-right: 6px; }
+.pick-credit { margin: 0 3px; }
 .quick-links .share-work { margin-inline-start: auto; gap: 9px; border-color: transparent; background: transparent; }
 .quick-links .share-work:hover { border-color: transparent; background: transparent; text-decoration: underline; }
 
@@ -258,6 +291,30 @@
   .model-link img { aspect-ratio: 1.1; }
   .model-link p { font-size: 13px; }
 }
+/* Give each X post enough width for its controls on phones and tablets. */
+@media (max-width: 960px) {
+  .pick-controls { display: flex; gap: 5px; margin-left: auto; }
+  .pick-controls button {
+    display: grid; place-items: center; padding: 0; width: 36px; height: 36px; border-radius: 50%;
+    background: #fff; color: var(--accent); border: 1px solid #b7d9dc; font-size: 16px;
+  }
+  .pick-controls button:first-child .chevron { transform: rotate(-135deg); margin-left: 3px; }
+  .pick-controls button:last-child .chevron { margin-right: 3px; }
+  .pick-controls button:disabled { opacity: .42; cursor: default; }
+  .pick-controls button:hover:enabled { background: #e2f8fa; }
+  .picks-grid.has-posts {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(380px, max(270px, 84%));
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain;
+    margin: -20px calc(-1 * var(--gutter)) -10px; padding: 20px var(--gutter) 10px;
+    scroll-padding-inline: var(--gutter); scrollbar-width: thin;
+  }
+  .picks-grid.has-posts li { scroll-snap-align: start; }
+}
+@media (max-width: 360px) {
+  #works .camp-heading h2 { font-size: 18px; }
+  #works .camp-heading h2 svg { display: none; }
+  .pick-controls button { width: 32px; height: 32px; }
+}
 @media (max-width: 900px) {
   .sky h1 { font-size: 5.7vw; }
   .sky-copy p { font-size: 14px; }
@@ -304,9 +361,9 @@
   .camp-heading h2 { font-size: clamp(21px,5.9vw,29px); gap: .15em; }
   .camp-heading a { gap: 6px; font-size: 13px; }
   .picks-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 14px; }
-  .picks-grid li:first-child { grid-column: 1/-1; }
-  .picks-grid li:first-child .pick-print { aspect-ratio: 16/9; }
-  .picks-grid li:not(:first-child) .pick-print { aspect-ratio: 1.14; }
+  .picks-grid:not(.has-posts) li:first-child { grid-column: 1/-1; }
+  .picks-grid:not(.has-posts) li:first-child .pick-print { aspect-ratio: 16/9; }
+  .picks-grid:not(.has-posts) li:not(:first-child) .pick-print { aspect-ratio: 1.14; }
   .pick p { margin: 8px 0 0; font-size: 14px; }
   .pick p span { font-size: 12px; margin-left: 3px; }
   .intro { grid-template-columns: min(30vw, 125px) auto; gap: 14px; }

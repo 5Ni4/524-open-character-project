@@ -2,12 +2,7 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const node = (name, className, text) => {
-    const el = document.createElement(name);
-    if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
-    return el;
-  };
+  const { node, isAuthor, embed, embedWidth } = GalleryPosts;
   const makeButton = (text, className, run) => {
     const button = node("button", className, text);
     button.type = "button";
@@ -25,7 +20,6 @@
   const monthLabel = (s) => s.slice(0, 4) + "年" + Number(s.slice(-2)) + "月";
   const normalize = (s) => String(s || "").normalize("NFKC").toLowerCase()
     .replace(/[ァ-ヶ]/g, k => String.fromCharCode(k.charCodeAt(0) - 96));
-  const AUTHOR = new Set(["524_party", "r5ni4"]);
   const CATEGORIES = ["イラスト", "3Dプリント", "写真", "グッズ", "擬人化", "ゲーム・アプリ", "モデル・アイデア", "LINE", "カレンダー", "その他"];
   const ALIASES = { "イラスト・画像": "イラスト", "写真・実物": "写真", "設定・アイデア": "モデル・アイデア" };
   const STAGES = ["印刷・組み立て", "完成・試作", "展示・使う様子", "文字のプレート", "型から作った作品"];
@@ -53,21 +47,17 @@
   let previousFocus = null;
   let copyTimer;
 
-  function addItem(input, cms = false) {
-    // Use the immutable post ID as the key even when the account name changes.
-    const match = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/(\w{1,15})\/status\/(\d{1,20})(?:[\/?#].*)?$/i.exec(input?.post_url);
-    if (!match || lookup.has(match[2])) return;
-    const [, handle, id] = match;
-    const record = cms ? { title: input.title, creator_name: input.creator_name, comment: input.comment } : input;
+  function addItem(record) {
+    const { id, handle } = record;
+    if (lookup.has(id)) return;
     const localTime = new Date(Number(BigInt(id) >> 22n) + 1288834974657 + 9 * 3600000).toISOString();
     const day = localTime.slice(0, 10);
     const media = record.media || [];
-    const category = CATEGORIES.includes(input.category) ? input.category : (Object.hasOwn(ALIASES, input.category) ? ALIASES[input.category] : "その他");
+    const category = CATEGORIES.includes(record.category) ? record.category : (Object.hasOwn(ALIASES, record.category) ? ALIASES[record.category] : "その他");
     const item = {
-      ...record, id, handle, category, day, month: day.slice(0, 7), time: localTime.slice(11, 19),
+      ...record, category, day, month: day.slice(0, 7), time: localTime.slice(11, 19),
       media, connections: [], relatedWorks: [],
-      title: String(record.title || "524の作品"), url: "https://x.com/" + handle + "/status/" + id,
-      series: record.series || [], tags: record.tags || [], author: AUTHOR.has(handle.toLowerCase()),
+      series: record.series || [], tags: record.tags || [],
       motion: media.some(kind => kind === "video" || kind === "gif"),
       photo: media.includes("photo"),
     };
@@ -260,69 +250,6 @@
     $("album-count").tabIndex = -1;
     $("album-count").replaceChildren(node("strong", "", results.length.toLocaleString("ja")), document.createTextNode(" 件"));
     $("shuffle").disabled = results.length === 0;
-  }
-
-
-  // The archive description helps with search. Show it as a fallback only
-  // when the original post cannot be shown, never as the creator's title.
-  let widgetApi;
-  function widgets() {
-    if (window.twttr?.widgets?.createTweet) return Promise.resolve(window.twttr.widgets);
-    if (!widgetApi) widgetApi = new Promise(resolve => {
-      const script = node("script");
-      const timer = setTimeout(() => resolve(null), 12000);
-      const finish = api => { clearTimeout(timer); resolve(api?.createTweet ? api : null); };
-      script.src = "https://platform.twitter.com/widgets.js";
-      script.async = true;
-      script.referrerPolicy = "no-referrer";
-      script.onload = () => {
-        if (window.twttr?.widgets?.createTweet) finish(window.twttr.widgets);
-        else if (window.twttr?.ready) window.twttr.ready(api => finish(api.widgets));
-        else finish(null);
-      };
-      script.onerror = () => finish(null);
-      document.head.append(script);
-    });
-    return widgetApi;
-  }
-  const embedWidth = box => Math.max(250, Math.min(550, Math.floor(box.getBoundingClientRect().width)));
-  async function embed(box, item) {
-    if (!box.isConnected || box.dataset.loading) return;
-    box.dataset.loading = "true";
-    const api = await widgets();
-    if (!box.isConnected) return;
-    const mount = node("div", "embed-mount");
-    let timer;
-    if (api) {
-      const width = embedWidth(box);
-      box.dataset.width = String(width);
-      box.append(mount);
-      try {
-        const result = await Promise.race([
-          api.createTweet(item.id, mount, { width, lang: "ja", dnt: true, conversation: "none", align: "center" }),
-          new Promise(resolve => { timer = setTimeout(() => resolve(null), 15000); }),
-        ]);
-        if (result && box.isConnected) {
-          box.classList.add("ready");
-          box.querySelector(".embed-default")?.remove();
-          box.setAttribute("aria-busy", "false");
-          return;
-        }
-      } catch {
-        // Privacy settings, a slow connection or an unavailable post can prevent display.
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-    mount.remove();
-    if (!box.isConnected) return;
-    box.classList.add("unavailable");
-    const message = box.querySelector(".embed-message");
-    if (message) {
-      if (!box.querySelector(".embed-default img")) message.before(node("p", "post-description", item.title));
-      message.textContent = "Xの投稿を表示できませんでした";
-    }
-    box.setAttribute("aria-busy", "false");
   }
 
   const jobs = new Map();
@@ -684,7 +611,7 @@
     if (!tab || state.collection === tab.dataset.collection) return;
     const collection = tab.dataset.collection;
     const changes = { collection };
-    if (state.by && collection !== "all" && AUTHOR.has(state.by.toLowerCase()) !== (collection === "author")) changes.by = "";
+    if (state.by && collection !== "all" && isAuthor(state.by) !== (collection === "author")) changes.by = "";
     tab.focus();
     setFilters(changes);
   }
@@ -704,7 +631,7 @@
     $(id).addEventListener("change", () => {
       const value = $(id).value;
       const changes = { [id]: value };
-      if (id === "by" && value && state.collection !== "all" && AUTHOR.has(value.toLowerCase()) !== (state.collection === "author")) changes.collection = "all";
+      if (id === "by" && value && state.collection !== "all" && isAuthor(value) !== (state.collection === "author")) changes.collection = "all";
       setFilters(changes);
     });
   }
@@ -741,23 +668,10 @@
     }
   });
 
-  // Older submissions can still be published via the existing CMS. The static archive
-  // remains usable with an unconfigured or temporarily unreachable CMS.
   async function supplement() {
-    const originalSize = lookup.size;
-    try {
-      let offset = 0;
-      do {
-        const r = await fetch("/api/works?offset=" + offset, { headers: { Accept: "application/json" } });
-        if (!r.ok) break;
-        const data = await r.json();
-        if (!data.configured || !Array.isArray(data.contents) || !data.contents.length) break;
-        data.contents.forEach(work => addItem(work, true));
-        offset += data.contents.length;
-        if (offset >= Number(data.totalCount || 0)) break;
-      } while (offset < 10000);
-    } catch { /* The static collection is complete by itself. */ }
-    if (lookup.size > originalSize) {
+    await GalleryPosts.supplement();
+    if (GalleryPosts.items.size > lookup.size) {
+      GalleryPosts.items.forEach(addItem);
       indexWorks();
       state = readState();
       render();
@@ -765,7 +679,7 @@
     }
   }
 
-  if (typeof CODE_ADDED_WORKS !== "undefined") CODE_ADDED_WORKS.forEach(work => addItem(work));
+  GalleryPosts.items.forEach(addItem);
   indexWorks();
   state = readState();
   render();

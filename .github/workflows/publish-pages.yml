@@ -42,6 +42,7 @@ jobs:
           set -euo pipefail
           node --check site/app.js
           node --check site/home.js
+          node --check site/works/posts.js
           node --check site/works/gallery.js
           node --check site/works/oyasumi-524/viewer.js
           node --check site/analytics.js
@@ -50,6 +51,7 @@ jobs:
           node --check site/snow.js
           node --check site/wallpapers.js
           node --check functions/api/news.js
+          node tests/home-picks.cjs
           python3 - <<'PY'
           import json, pathlib, re
           from html.parser import HTMLParser
@@ -97,6 +99,8 @@ jobs:
               assert 'data-weather-cycle' in nav and source.count('src="/weather.js?') == 1, page
           homepage = home.read_text()
           assert 'src="/home.js?' in homepage
+          for html, page_script in [(homepage, 'home.js'), (pathlib.Path('site/works/index.html').read_text(), 'works/gallery.js')]:
+              assert html.index('src="/app.js?') < html.index('src="/works/posts.js?') < html.index(f'src="/{page_script}?')
           sections = ['hero-title', 'intro', 'works', 'series', 'projects', 'use', 'create',
                       'about', 'hashtags', 'submit', 'news', 'author']
           starts = [homepage.index(f'id="{name}"') for name in sections]
@@ -276,6 +280,7 @@ jobs:
             ...fs.readdirSync('site/assets/album').map(name => ['/assets/album/' + name, 'site/assets/album/' + name]),
             ['/works/', 'site/works/index.html'],
             ['/works/gallery.css', 'site/works/gallery.css'],
+            ['/works/posts.js', 'site/works/posts.js'],
             ['/works/gallery.js', 'site/works/gallery.js'],
             ['/works/3d-models/', 'site/works/3d-models/index.html'],
             ['/works/oyasumi-524/', 'site/works/oyasumi-524/index.html'],
@@ -343,6 +348,9 @@ jobs:
                 const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
                 const data = await response.json();
                 if (!response.ok || !Array.isArray(data.contents)) throw new Error(`${path} is unavailable.`);
+                if (path === '/api/news' && data.contents.filter(entry => entry.id === 'home-picks' && entry.link === '/#works').length !== 1) {
+                  throw new Error('Expected one community picks announcement in the news archive.');
+                }
                 if (path === '/api/news' && !data.contents.some(entry => entry.id === 'home-guide-524' && entry.link === '/#intro')) {
                   throw new Error('The homepage announcement is missing from the news archive.');
                 }
