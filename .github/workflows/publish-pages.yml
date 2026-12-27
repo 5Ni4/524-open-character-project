@@ -41,6 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check site/app.js
+          node --check site/home.js
           node --check site/works/gallery.js
           node --check site/works/oyasumi-524/viewer.js
           node --check site/analytics.js
@@ -78,25 +79,45 @@ jobs:
           assert pathlib.Path('functions/api/works.js').is_file()
           print(f'Validated {len(works)} unique works and the gallery page.')
 
+          home = pathlib.Path('site/index.html')
+          menu = [('/#intro', '524って？'), ('/works/', 'ギャラリー'), ('/projects/', 'あそぶ'),
+                  ('/#use', 'つかう'), ('/#create', 'つくる')]
           for page in pathlib.Path('site').rglob('*.html'):
               source = page.read_text()
               if 'class="sky-weather"' in source:
                   assert source.count('src="/snow.js?') == 1, page
                   assert source.index('src="/weather.js?') < source.index('src="/snow.js?'), page
-              for nav in re.findall(r'<nav class="main-nav"[^>]*>.*?</nav>', source, re.S):
-                  assert '作品を送る' not in nav and 'nav-submit' not in nav, page
-                  assert all(nav.count(f'href="{path}"') == 1 for path in ('/works/', '/projects/', '/wallpapers/', '/x-headers/')), page
-                  assert 'data-weather-cycle' in nav and source.count('src="/weather.js?') == 1, page
-          homepage = pathlib.Path('site/index.html').read_text()
-          assert 'id="submit"' in homepage
+              navs = re.findall(r'<nav class="main-nav"[^>]*>.*?</nav>', source, re.S)
+              assert len(navs) == 1, page
+              nav = navs[0]
+              items = re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', nav)
+              assert [(('/' + url) if page == home and url.startswith('#') else url, name)
+                      for url, name in items] == menu, page
+              assert nav.count('<a ') == len(menu) and nav.count('aria-current=') <= 1, page
+              assert 'data-weather-cycle' in nav and source.count('src="/weather.js?') == 1, page
+          homepage = home.read_text()
+          assert 'src="/home.js?' in homepage
+          sections = ['hero-title', 'intro', 'works', 'series', 'projects', 'use', 'create',
+                      'about', 'hashtags', 'submit', 'news', 'author']
+          starts = [homepage.index(f'id="{name}"') for name in sections]
+          assert starts == sorted(starts)
+          areas = {name: homepage[start:end] for name, start, end in zip(sections, starts, starts[1:])}
+          assert re.findall(r'href="(/works/[a-z0-9-]+/)"', areas['series']) == [
+              '/works/proverbs/', '/works/524-hamuzu/', '/works/oyasumi-524/']
+          assert re.findall(r'href="([^"]+)"', areas['projects']) == ['/projects/']
+          assert re.findall(r'href="([^"]+)"', areas['use']) == [
+              '/wallpapers/', 'https://5ni4.github.io/524-line-stickers/', '/x-headers/', '/works/codex-pets/']
+          for target in ('/works/3d-models/', '#about', '#hashtags', '#submit'):
+              assert areas['create'].count(f'href="{target}"') == 1, target
+          assert areas['about'].count('<li>') == 5 and 'data-news-latest' in areas['news']
+          assert areas['news'].count('<time ') == 3
+          assert not any(symbol in areas['use'] + areas['projects'] for symbol in ('↗', '→'))
+          print('Validated the five destinations, homepage order, downloads and creator links.')
           tags = re.search(r'<div class="hashtag-grid">.*?</div>', homepage, re.S).group()
           assert tags.count('class="hashtag-card"') == 8
           assert not any(symbol in tags for symbol in ('↗', '→', 'hashtag-card-arrow'))
-          for section_id in ('wallpapers', 'projects', 'stickers'):
-              section = re.search(rf'<section [^>]*id="{section_id}"[^>]*>.*?</section>', homepage, re.S)
-              assert section and f'<h2 id="{section_id}-title">' in section.group(), section_id
-              assert section.group().count('href=') == 1
-              assert not any(symbol in section.group() for symbol in ('↗', '→'))
+          for section_id in ('wallpapers', 'projects', 'stickers', 'extras'):
+              assert homepage.count(f'id="{section_id}"') == homepage.count(f'id="{section_id}-title"') == 1
 
           footer = re.search(r'<footer class="site-footer home-footer">.*?</footer>', homepage, re.S)
           assert footer and homepage.count('id="author"') == 1 and 'id="author"' in footer.group()
@@ -201,8 +222,7 @@ jobs:
           for url in all_downloads | all_previews:
               assert re.fullmatch(r'/assets/wallpapers/[a-z0-9-]+\.(?:png|webp)', url), url
               assert pathlib.Path('site' + url).is_file(), url
-          for page in ('site/index.html', 'site/works/index.html'):
-              assert 'href="/wallpapers/"' in pathlib.Path(page).read_text()
+          assert 'href="/#use"' in works_html and 'href="/wallpapers/"' in areas['use']
           print(f'Validated {len(all_downloads)} wallpapers in {len(series_pages)} series, previews and navigation.')
           for page, hook in (('site/index.html', 'data-news-latest'), ('site/news/index.html', 'data-news-archive')):
               page_content = pathlib.Path(page).read_text()
@@ -252,6 +272,7 @@ jobs:
             ['/', 'site/index.html'],
             ['/base-camp.css', 'site/base-camp.css'],
             ['/home.css', 'site/home.css'],
+            ['/home.js', 'site/home.js'],
             ...fs.readdirSync('site/assets/album').map(name => ['/assets/album/' + name, 'site/assets/album/' + name]),
             ['/works/', 'site/works/index.html'],
             ['/works/gallery.css', 'site/works/gallery.css'],
@@ -322,6 +343,9 @@ jobs:
                 const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
                 const data = await response.json();
                 if (!response.ok || !Array.isArray(data.contents)) throw new Error(`${path} is unavailable.`);
+                if (path === '/api/news' && !data.contents.some(entry => entry.id === 'home-guide-524' && entry.link === '/#intro')) {
+                  throw new Error('The homepage announcement is missing from the news archive.');
+                }
                 if (path === '/api/news' && !data.contents.some(entry => entry.id === 'oyasumi-524' && entry.link === '/works/oyasumi-524/')) {
                   throw new Error('The Oyasumi 524 announcement is missing from the news archive.');
                 }

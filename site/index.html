@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fffdf6" />
-    <meta name="description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
+    <meta name="description" content="不思議生命体524のファンサイト。みんなのイラストや3Dプリント、R-524のシリーズ、ゲーム、壁紙が集まる場所。素材規約や作品の掲載方法もこちら。" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="524のひみつ基地" />
     <meta property="og:title" content="524のひみつ基地" />
-    <meta property="og:description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
+    <meta property="og:description" content="不思議生命体524のファンサイト。みんなのイラストや3Dプリント、R-524のシリーズ、ゲーム、壁紙が集まる場所。素材規約や作品の掲載方法もこちら。" />
     <link rel="canonical" href="https://524-open-character-project.pages.dev/" />
     <meta property="og:url" content="https://524-open-character-project.pages.dev/" />
     <meta property="og:image" content="https://524-open-character-project.pages.dev/assets/og-524-dreams-left-space-no-frame.png" />
@@ -18,23 +18,25 @@
     <meta property="og:image:alt" content="左側に星の道と524、夢の小物を集め、右側に水色の余白をあけた横長のイラスト。" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="524のひみつ基地" />
-    <meta name="twitter:description" content="不思議生命体524のファンサイト。みんなのイラスト、3Dプリント、グッズやゲームが集まるギャラリー。壁紙やおまけもどうぞ。" />
+    <meta name="twitter:description" content="不思議生命体524のファンサイト。みんなのイラストや3Dプリント、R-524のシリーズ、ゲーム、壁紙が集まる場所。素材規約や作品の掲載方法もこちら。" />
     <meta name="twitter:image" content="https://524-open-character-project.pages.dev/assets/og-524-dreams-left-space-no-frame.png" />
     <meta name="twitter:image:alt" content="左側に星の道と524、夢の小物を集め、右側に水色の余白をあけた横長のイラスト。" />
     <title>524のひみつ基地</title>
     <link rel="icon" type="image/png" href="/assets/favicon-524.png" />
-    <link rel="stylesheet" href="/styles.css?v=footer-author-20261220" />
-    <link rel="preload" href="/assets/album/zen-maru-900.woff2?v=20261227" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/base-camp.css?v=snow-20261227" />
-    <link rel="stylesheet" href="/home.css?v=graph-paper-20261227" />
+    <link rel="stylesheet" href="/styles.css?v=home-20261227" />
+    <link rel="preload" href="/assets/album/zen-maru-900.woff2?v=home-20261227" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/base-camp.css?v=home-nav-20261227" />
+    <link rel="stylesheet" href="/home.css?v=home-20261227" />
     <link rel="stylesheet" href="/analytics.css?v=navy-weather-20261208" />
+    <script src="/home.js?v=20261227" defer></script>
     <script src="/news.js" defer></script>
     <script src="/weather.js?v=snow-20261227" defer></script>
     <script src="/snow.js?v=20261227" defer></script>
     <script src="/analytics.js?v=settings-20261208" defer></script>
   </head>
   <body class="camp home" data-weather="sunny">
-    <a class="skip-link" href="#works">作品一覧へ</a>
+    <a class="skip-link" href="#intro">本文へ</a>
+    <a class="skip-link" href="#works">みんなの作品へ</a>
     <header class="site-header camp-header">
       <a class="brand" href="/" aria-label="524のひみつ基地 トップ">
         <img class="brand-icon" src="/assets/favicon-524.png" width="46" height="46" alt="" />
@@ -42,10 +44,11 @@
         <img class="brand-lettering" src="/assets/album/himitsu-kichi.png" width="1199" height="301" alt="ひみつ基地" />
       </a>
       <nav class="main-nav" aria-label="メインナビゲーション">
-        <a href="/projects/" title="Webで遊べる作品">作品</a>
+        <a href="#intro">524って？</a>
         <a href="/works/">ギャラリー</a>
-        <a href="/wallpapers/">壁紙</a>
-        <a href="/x-headers/">おまけ</a>
+        <a href="/projects/">あそぶ</a>
+        <a href="#use">つかう</a>
+        <a href="#create">つくる</a>
         <button class="weather-cycle weather-option" type="button" data-weather-cycle aria-labelledby="weather-action weather-current" title="クリックで天気を切り替える" hidden>
           <img src="/assets/mizuiro-icons/79-sun-A.webp" alt="" width="28" height="28" />
           <span id="weather-action" class="visually-hidden">天気を切り替える</span>
@@ -65,8 +68,26 @@
           <p>不思議生命体524と、<br class="small-break" />みんなの創作が集まる場所。</p>
           <div class="sky-links">
             <a class="button button-primary" href="/works/">ギャラリーを見る <span class="chevron" aria-hidden="true"></span></a>
-            <a class="author-link" href="#author">作者について</a>
+            <a class="create-link" href="#create">524をつくる</a>
           </div>
+        </div>
+      </section>
+
+      <section class="intro section-wrap" id="intro" aria-labelledby="intro-title">
+        <div class="intro-portrait">
+          <img src="/assets/album/524-origin.webp" width="512" height="512" alt="水色の空にぷかぷか浮かぶ、黄色い524の原画" />
+          <svg viewBox="0 0 280 208" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M48 107C-12 148 2 177 94 163C174 151 287 92 271 67C265 57 246 57 235 58" stroke="#fffdf6" stroke-width="4"/>
+            <path d="M48 107C-12 148 2 177 94 163C174 151 287 92 271 67C265 57 246 57 235 58" stroke="#1a7789" stroke-width="2.4" stroke-dasharray="6 8"/>
+            <path d="M240 17Q239 37 220 41Q242 43 244 63Q246 43 263 37Q243 36 240 17Z" fill="#ffdf36" stroke="#ffdf36" stroke-width="4"/>
+            <path d="M41 175Q41 188 29 191Q43 191 44 204Q46 191 57 188Q44 188 41 175Z" fill="#ff9e46" stroke="#ff9e46" stroke-width="3"/>
+            <circle cx="31" cy="75" r="6" fill="#69d6da"/>
+          </svg>
+        </div>
+        <h2 id="intro-title">524ってなに？</h2>
+        <div class="intro-story">
+          <p>3つの目に、左から「5」「2」「4」。<br /><a href="#author">R-524</a>が描いた黄色い不思議生命体です。</p>
+          <p>おにぎりになったり、三日月で眠ったり。<br />あなたなら、どんな524にする？</p>
         </div>
       </section>
 
@@ -79,21 +100,18 @@
           <li>
             <a class="pick" href="/works/?post=2124529043643281717">
               <div class="pick-print"><img src="/assets/work-previews/party-time-by-asa.webp" alt="カラフルな仲間たちが、ぎゅっと食卓を囲む" width="640" height="360" /></div>
-              <h3>524ぱーりぃたいむ</h3>
               <p>あさ <span>@66nerumu</span></p>
             </a>
           </li>
           <li>
             <a class="pick" href="/works/?post=2114575567161008437">
               <div class="pick-print"><img src="/assets/work-previews/3d-plate-by-hawkie.webp" alt="木の机に並ぶ、黄色の3Dプリントプレート" width="900" height="508" /></div>
-              <h3>「入退社芸人」のプレート</h3>
               <p>ほーきー <span>@hawkymisc</span></p>
             </a>
           </li>
           <li>
             <a class="pick" href="/works/?post=2103367386036617645">
               <div class="pick-print"><img src="/assets/work-previews/character-sheet-by-saber.webp" alt="黄色いパーカーを着た524のキャラクターシート" width="800" height="1000" /></div>
-              <h3>524を擬人化してみたら</h3>
               <p>せいばー <span>@Saber5656</span></p>
             </a>
           </li>
@@ -104,8 +122,208 @@
           <a href="/works/?category=グッズ">グッズ</a>
           <a href="/works/?category=写真">写真</a>
           <a href="/works/?media=video">動画・GIF</a>
-          <a href="/works/?collection=author">R-524の投稿</a>
+          <a class="share-work" href="#submit">作品の掲載方法<span class="chevron" aria-hidden="true"></span></a>
         </nav>
+      </section>
+
+      <section class="book-shelf section-wrap" id="series" aria-labelledby="shelf-title">
+        <div class="camp-heading">
+          <h2 id="shelf-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>R-524のシリーズ</h2>
+          <a href="/works/?collection=author">作者の投稿<span class="chevron" aria-hidden="true"></span></a>
+        </div>
+        <ul class="shelf-grid" role="list">
+          <li>
+            <a href="/works/proverbs/">
+              <img src="/assets/proverbs/lighthouse.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async" />
+              <h3>524のことわざ</h3>
+            </a>
+          </li>
+          <li>
+            <a href="/works/524-hamuzu/">
+              <img src="/assets/hamuzu/apple-room.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+              <h3>524はむず</h3>
+            </a>
+          </li>
+          <li>
+            <a href="/works/oyasumi-524/">
+              <img src="/assets/work-previews/oyasumi-524/crescent.webp" width="640" height="640" alt="" loading="lazy" decoding="async" />
+              <h3>おやすみ524</h3>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="play section-wrap" id="projects" aria-labelledby="projects-title">
+        <div class="play-copy">
+          <h2 id="projects-title">524とあそぶ</h2>
+          <p>524をつないだり、飛ばしたり。<br />ブラウザですぐに遊べるよ。</p>
+          <a class="button button-primary" href="/projects/">ゲーム・Webアプリを見る <span class="chevron" aria-hidden="true"></span></a>
+        </div>
+        <div class="play-console" aria-hidden="true">
+          <img src="/assets/home-features/web-pop-play.webp" width="1080" height="565" alt="" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <section class="daily section-wrap" id="use" aria-labelledby="use-title">
+        <div class="camp-heading">
+          <h2 id="use-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>524と暮らす</h2>
+        </div>
+        <ul class="daily-grid" role="list">
+          <li id="wallpapers">
+            <a href="/wallpapers/">
+              <span class="daily-art">
+                <img src="/assets/wallpapers/kamogawa-seasons-delta-stepping-stones.webp" width="800" height="450" alt="京都・鴨川の飛び石のそばに浮かぶ524" loading="lazy" decoding="async" />
+              </span>
+              <h3 id="wallpapers-title">壁紙<span class="chevron" aria-hidden="true"></span></h3>
+              <p>スマホやPCの背景に。</p>
+            </a>
+          </li>
+          <li id="stickers">
+            <a href="https://5ni4.github.io/524-line-stickers/">
+              <span class="daily-art">
+                <img src="/assets/home-features/stickers-onigiri.webp" width="180" height="180" alt="おにぎりになった524" loading="lazy" decoding="async" />
+                <img src="/assets/home-features/stickers-sushi.webp" width="180" height="180" alt="お寿司になった524" loading="lazy" decoding="async" />
+                <img src="/assets/home-features/stickers-family-restaurant.webp" width="180" height="180" alt="ドリアになった524" loading="lazy" decoding="async" />
+              </span>
+              <h3 id="stickers-title">LINEスタンプ<wbr />・絵文字<span class="chevron" aria-hidden="true"></span></h3>
+              <p>いつものトークに。</p>
+            </a>
+          </li>
+          <li id="extras">
+            <a href="/x-headers/">
+              <span class="daily-art">
+                <img src="/assets/x-headers/i-wanna-be-big.webp?v=20261220" width="1050" height="350" alt="小さなポップコーンが大きな524になるヘッダー" loading="lazy" decoding="async" />
+                <img src="/assets/x-headers/r-524-profile-icon.png" width="800" height="800" alt="" loading="lazy" decoding="async" />
+              </span>
+              <h3 id="extras-title">Xヘッダー<wbr />・アイコン<span class="chevron" aria-hidden="true"></span></h3>
+              <p>R-524とおそろいに。</p>
+            </a>
+          </li>
+          <li id="pets">
+            <a href="/works/codex-pets/">
+              <span class="daily-art">
+                <img src="/assets/codex-pets/rabbit-524-preview.webp" width="192" height="208" alt="うさぎの姿の524" loading="lazy" decoding="async" />
+              </span>
+              <h3>Codex Pets<span class="chevron" aria-hidden="true"></span></h3>
+              <p>作業のおともに。</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="creation" id="create" aria-labelledby="create-title">
+        <div class="creation-start section-wrap">
+          <div class="creation-copy">
+            <div class="camp-heading">
+              <h2 id="create-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>524をつくる</h2>
+            </div>
+            <p>描いても、縫っても、立体にしても。<br />あなたの524も載せてみませんか？</p>
+            <nav aria-label="創作と作品掲載のご案内">
+              <a href="#about">素材規約</a>
+              <a href="#hashtags">ハッシュタグ</a>
+              <a href="#submit">作品の掲載方法</a>
+            </nav>
+          </div>
+          <a class="model-link" href="/works/3d-models/">
+            <img src="/assets/models/large-color.webp" width="640" height="480" alt="たい焼きになった524の立体" loading="lazy" decoding="async" />
+            <div>
+              <h3>524の3Dモデル</h3>
+              <p>3Dプリント用のデータをダウンロードできます。</p>
+              <span class="model-action">モデルを見る<span class="chevron" aria-hidden="true"></span></span>
+            </div>
+          </a>
+        </div>
+
+        <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
+          <div class="about-inner">
+            <h3 id="about-title">#入退社素材規約<wbr />524条</h3>
+            <ol class="about-articles" role="list">
+              <li>
+                <h4><span>第1条</span>自由な創作</h4>
+                <p>不思議生命体524について、自由な創作を歓迎します。</p>
+              </li>
+              <li>
+                <h4><span>第2条</span>AIを使った創作</h4>
+                <p>原作者の<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524</a>も、524の原画をもとにAIを使って創作しています。みなさんも気兼ねなくAIを利用して創作してください。</p>
+              </li>
+              <li>
+                <h4><span>第3条</span>公式設定・公式素材への採用</h4>
+                <p>みなさんのアイデアの一部を、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524</a>が公式設定や公式素材として選ぶことがあります。</p>
+              </li>
+              <li>
+                <h4><span>第4条</span>創作物の権利</h4>
+                <p>524の創作物の権利は、それぞれの作者に帰属します。</p>
+              </li>
+              <li>
+                <h4><span>第5条</span>他の作者の作品の利用</h4>
+                <p>他の人の524作品をAI生成に利用しても構いませんが、許される範囲を見極めてください（やるなら楽しくやって）。</p>
+              </li>
+            </ol>
+            <div class="about-attribution">
+              <p class="about-credit">原作者：R-524</p>
+              <nav class="about-author-links" aria-label="R-524のリンク">
+                <a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524のX ↗</a>
+                <a href="https://portfolio.r524.workers.dev/" target="_blank" rel="noopener noreferrer">ポートフォリオ ↗</a>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <section class="hashtag-section section-wrap" id="hashtags" aria-labelledby="hashtags-title">
+          <header class="section-heading hashtag-heading">
+            <div>
+              <h3 id="hashtags-title">524のハッシュタグ</h3>
+              <p class="section-description">タグを選ぶと、Xの投稿が見られます。<a class="tag-search" href="/works/?tag=related">規約タグと関連作品を見る</a></p>
+            </div>
+          </header>
+          <div class="hashtag-grid">
+            <a class="hashtag-card" href="https://x.com/hashtag/%E5%85%A5%E9%80%80%E7%A4%BE%E7%B4%A0%E6%9D%90%E8%A6%8F%E7%B4%84524%E6%9D%A1" target="_blank" rel="noopener noreferrer">
+              <span>#入退社素材規約524条</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E6%A6%82%E5%BF%B5%E6%93%AC%E4%BA%BA%E5%8C%96%E3%82%AC%E3%83%81%E3%83%A3" target="_blank" rel="noopener noreferrer">
+              <span>#524概念擬人化ガチャ</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/%E3%81%8A%E3%82%84%E3%81%99%E3%81%BF524" target="_blank" rel="noopener noreferrer">
+              <span>#おやすみ524</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E3%82%B0%E3%83%83%E3%82%BA%E6%80%9D%E3%81%84%E4%BB%98%E3%81%8D" target="_blank" rel="noopener noreferrer">
+              <span>#524グッズ思い付き</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E3%82%92%E6%8E%A2%E3%81%9B" target="_blank" rel="noopener noreferrer">
+              <span>#524を探せ</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%AE%E6%A6%82%E5%BF%B5%E3%81%A8%E3%81%99%E3%81%94%E3%81%998%E6%9C%88" target="_blank" rel="noopener noreferrer">
+              <span>#524の概念とすごす8月</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%B1%E3%83%BC%E3%82%8A%E3%81%83%E3%81%9F%E3%81%84%E3%82%80" target="_blank" rel="noopener noreferrer">
+              <span>#524ぱーりぃたいむ</span>
+            </a>
+            <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%B1%E3%83%BC%E3%82%8A%E3%81%83%E3%81%AA%E3%81%84%E3%81%A8" target="_blank" rel="noopener noreferrer">
+              <span>#524ぱーりぃないと</span>
+            </a>
+          </div>
+
+          <aside class="inside-joke-note" aria-labelledby="inside-joke-title">
+            <h4 id="inside-joke-title">中の人ネタはこちら！</h4>
+            <ul class="inside-joke-tags" aria-label="中の人ネタのハッシュタグ">
+                <li><a href="https://x.com/hashtag/%E5%85%A5%E9%80%80%E7%A4%BE%E8%8A%B8%E4%BA%BA" target="_blank" rel="noopener noreferrer">#入退社芸人</a></li>
+                <li><a href="https://x.com/hashtag/%E3%82%84%E3%82%8C%E3%82%88524" target="_blank" rel="noopener noreferrer">#やれよ524</a></li>
+                <li><a href="https://x.com/hashtag/%E3%82%84%E3%81%A3%E3%81%A6%E3%81%BE%E3%81%99524" target="_blank" rel="noopener noreferrer">#やってます524</a></li>
+                <li><a href="https://x.com/hashtag/%E3%81%8C%E3%82%93%E3%81%B0%E3%82%8C524" target="_blank" rel="noopener noreferrer">#がんばれ524</a></li>
+              </ul>
+          </aside>
+        </section>
+
+        <section class="submit-section section-wrap" id="submit" aria-labelledby="submit-title">
+          <div class="submit-card">
+            <div class="submit-copy">
+              <h3 id="submit-title">あなたの524も、見せて！</h3>
+              <p>作品を載せたいときは、Xの公開ポストのリンクをR-524にDMで送ってね。</p>
+              <p class="submit-small">載せた作品を下げたいときも、DMでひとことください。</p>
+            </div>
+            <a class="button button-primary submit-contact-link" href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524のXを開く <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </section>
 
       <section class="news-section section-wrap" id="news" aria-labelledby="news-title">
@@ -115,206 +333,19 @@
             <ul class="news-list">
               <li>
                 <time datetime="2026-12-27">2026.12.27</time>
+                <a href="/#intro">トップに「524ってなに？」を追加しました！</a>
+              </li>
+              <li>
+                <time datetime="2026-12-27">2026.12.27</time>
                 <a href="/works/oyasumi-524/">「おやすみ524」に12枚追加！ 全26枚になりました</a>
               </li>
               <li>
                 <time datetime="2026-12-27">2026.12.27</time>
                 <a href="/works/">ギャラリーで524のイラストや3Dプリントを探せます！</a>
               </li>
-              <li>
-                <time datetime="2026-12-19">2026.12.19</time>
-                <a href="/#extras">トップに「おまけ」ができました！</a>
-              </li>
             </ul>
           </div>
           <a class="news-archive-link" href="/news/">ニュース一覧を見る</a>
-        </div>
-      </section>
-
-      <section class="book-shelf section-wrap" aria-labelledby="shelf-title">
-        <div class="camp-heading">
-          <h2 id="shelf-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>R-524のシリーズ</h2>
-          <a href="/works/?collection=author">作者の作品<span class="chevron" aria-hidden="true"></span></a>
-        </div>
-        <ul class="shelf-grid">
-              <li>
-                <a class="author-series-card" href="/works/proverbs/">
-                  <img src="/assets/proverbs/lighthouse.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async" />
-                  <div class="author-series-caption">
-                    <h3>524のことわざ</h3>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="author-series-card" href="/works/524-hamuzu/">
-                  <img src="/assets/hamuzu/apple-room.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
-                  <div class="author-series-caption">
-                    <h3>524はむず</h3>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="author-series-card" href="/works/oyasumi-524/">
-                  <img src="/assets/work-previews/oyasumi-524/crescent.webp" width="640" height="640" alt="" loading="lazy" decoding="async" />
-                  <div class="author-series-caption">
-                    <h3>おやすみ524</h3>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="author-series-card author-series-card--model" href="/works/3d-models/">
-                  <img src="/assets/models/large-color.webp" width="640" height="480" alt="" loading="lazy" decoding="async" />
-                  <div class="author-series-caption">
-                    <h3>524の3Dモデル</h3>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="author-series-card author-series-card--pet" href="/works/codex-pets/">
-                  <img src="/assets/codex-pets/rabbit-524-preview.webp" width="192" height="208" alt="" loading="lazy" decoding="async" />
-                  <div class="author-series-caption">
-                    <h3>Codex Pets</h3>
-                  </div>
-                </a>
-              </li>
-            </ul>
-      </section>
-
-      <div class="home-features section-wrap">
-        <section class="home-feature-section" id="wallpapers" aria-labelledby="wallpapers-title">
-          <header class="section-heading">
-            <div>
-              <h2 id="wallpapers-title">壁紙</h2>
-              <p class="section-description">524と季節の風景を、スマホやPCの壁紙に。</p>
-            </div>
-          </header>
-          <img class="home-feature-image" src="/assets/wallpapers/kamogawa-seasons-delta-stepping-stones.webp" width="800" height="450" alt="京都・鴨川の飛び石のそばに浮かぶ524" loading="lazy" decoding="async" />
-          <a class="feature-link" href="/wallpapers/">壁紙一覧を見る</a>
-        </section>
-        <section class="home-feature-section" id="projects" aria-labelledby="projects-title">
-          <header class="section-heading">
-            <div>
-              <h2 id="projects-title">Webで遊べる作品</h2>
-              <p class="section-description">お友達メーカーやミニゲームで、524と遊べます。</p>
-            </div>
-          </header>
-          <img class="home-feature-image" src="/assets/home-features/web-pop-play.webp" width="1080" height="565" alt="Webゲーム「ぽんぽん524」で色違いの524が積み重なるイラスト" loading="lazy" decoding="async" />
-          <a class="feature-link" href="/projects/">Web作品一覧を見る</a>
-        </section>
-        <section class="home-feature-section" id="stickers" aria-labelledby="stickers-title">
-          <header class="section-heading">
-            <div>
-              <h2 id="stickers-title">LINEスタンプ・絵文字</h2>
-              <p class="section-description">トークに使える524のスタンプや絵文字を集めました。</p>
-            </div>
-          </header>
-          <div class="home-sticker-preview">
-            <img src="/assets/home-features/stickers-onigiri.webp" width="180" height="180" alt="おにぎりになった524" loading="lazy" decoding="async" />
-            <img src="/assets/home-features/stickers-sushi.webp" width="180" height="180" alt="お寿司になった524" loading="lazy" decoding="async" />
-            <img src="/assets/home-features/stickers-family-restaurant.webp" width="180" height="180" alt="ドリアになった524" loading="lazy" decoding="async" />
-          </div>
-          <a class="feature-link" href="https://5ni4.github.io/524-line-stickers/">スタンプ・絵文字を見る</a>
-        </section>
-        <section class="home-feature-section" id="extras" aria-labelledby="extras-title">
-          <header class="section-heading">
-            <div>
-              <h2 id="extras-title">おまけ</h2>
-              <p class="section-description">524のポップコーン柄を、Xのヘッダーにどうぞ。</p>
-            </div>
-          </header>
-          <img class="home-extra-header" src="/assets/x-headers/i-wanna-be-big.webp?v=20261220" width="1050" height="350" alt="I wanna be BIG. の文字と、小さなポップコーンの粒から大きな524へ続くイラスト" loading="lazy" decoding="async" />
-          <a class="feature-link" href="/x-headers/#x-header-gallery-title">ほかの柄を見る</a>
-        </section>
-      </div>
-
-      <section class="hashtag-section section-wrap" id="hashtags" aria-labelledby="hashtags-title">
-        <header class="section-heading hashtag-heading">
-          <div>
-            <h2 id="hashtags-title"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="m5 13 12 12M25 5l3 14M4 32l10 1"/></svg>524のハッシュタグ</h2>
-            <p class="section-description">タグをタップすると、Xの投稿が見られます。<a class="tag-search" href="/works/?tag=related">規約タグと関連作品を見る</a></p>
-          </div>
-        </header>
-        <div class="hashtag-grid">
-          <a class="hashtag-card" href="https://x.com/hashtag/%E5%85%A5%E9%80%80%E7%A4%BE%E7%B4%A0%E6%9D%90%E8%A6%8F%E7%B4%84524%E6%9D%A1" target="_blank" rel="noopener noreferrer">
-            <span>#入退社素材規約524条</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E6%A6%82%E5%BF%B5%E6%93%AC%E4%BA%BA%E5%8C%96%E3%82%AC%E3%83%81%E3%83%A3" target="_blank" rel="noopener noreferrer">
-            <span>#524概念擬人化ガチャ</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/%E3%81%8A%E3%82%84%E3%81%99%E3%81%BF524" target="_blank" rel="noopener noreferrer">
-            <span>#おやすみ524</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E3%82%B0%E3%83%83%E3%82%BA%E6%80%9D%E3%81%84%E4%BB%98%E3%81%8D" target="_blank" rel="noopener noreferrer">
-            <span>#524グッズ思い付き</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E3%82%92%E6%8E%A2%E3%81%9B" target="_blank" rel="noopener noreferrer">
-            <span>#524を探せ</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%AE%E6%A6%82%E5%BF%B5%E3%81%A8%E3%81%99%E3%81%94%E3%81%998%E6%9C%88" target="_blank" rel="noopener noreferrer">
-            <span>#524の概念とすごす8月</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%B1%E3%83%BC%E3%82%8A%E3%81%83%E3%81%9F%E3%81%84%E3%82%80" target="_blank" rel="noopener noreferrer">
-            <span>#524ぱーりぃたいむ</span>
-          </a>
-          <a class="hashtag-card" href="https://x.com/hashtag/524%E3%81%B1%E3%83%BC%E3%82%8A%E3%81%83%E3%81%AA%E3%81%84%E3%81%A8" target="_blank" rel="noopener noreferrer">
-            <span>#524ぱーりぃないと</span>
-          </a>
-        </div>
-
-        <aside class="inside-joke-note" aria-labelledby="inside-joke-title">
-          <h3 id="inside-joke-title">中の人ネタはこちら！</h3>
-          <ul class="inside-joke-tags" aria-label="中の人ネタのハッシュタグ">
-              <li><a href="https://x.com/hashtag/%E5%85%A5%E9%80%80%E7%A4%BE%E8%8A%B8%E4%BA%BA" target="_blank" rel="noopener noreferrer">#入退社芸人</a></li>
-              <li><a href="https://x.com/hashtag/%E3%82%84%E3%82%8C%E3%82%88524" target="_blank" rel="noopener noreferrer">#やれよ524</a></li>
-              <li><a href="https://x.com/hashtag/%E3%82%84%E3%81%A3%E3%81%A6%E3%81%BE%E3%81%99524" target="_blank" rel="noopener noreferrer">#やってます524</a></li>
-              <li><a href="https://x.com/hashtag/%E3%81%8C%E3%82%93%E3%81%B0%E3%82%8C524" target="_blank" rel="noopener noreferrer">#がんばれ524</a></li>
-            </ul>
-        </aside>
-      </section>
-
-      <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
-        <div class="about-inner">
-          <h2 id="about-title">#入退社素材規約<wbr />524条</h2>
-          <ol class="about-articles" role="list">
-            <li>
-              <h3><span>第1条</span>自由な創作</h3>
-              <p>不思議生命体524について、自由な創作を歓迎します。</p>
-            </li>
-            <li>
-              <h3><span>第2条</span>AIを使った創作</h3>
-              <p>原作者の<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524</a>も、524の原画をもとにAIを使って創作しています。みなさんも気兼ねなくAIを利用して創作してください。</p>
-            </li>
-            <li>
-              <h3><span>第3条</span>公式設定・公式素材への採用</h3>
-              <p>みなさんのアイデアの一部を、<a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524</a>が公式設定や公式素材として選ぶことがあります。</p>
-            </li>
-            <li>
-              <h3><span>第4条</span>創作物の権利</h3>
-              <p>524の創作物の権利は、それぞれの作者に帰属します。</p>
-            </li>
-            <li>
-              <h3><span>第5条</span>他の作者の作品の利用</h3>
-              <p>他の人の524作品をAI生成に利用しても構いませんが、許される範囲を見極めてください（やるなら楽しくやって）。</p>
-            </li>
-          </ol>
-          <div class="about-attribution">
-            <p class="about-credit">原作者：R-524</p>
-            <nav class="about-author-links" aria-label="R-524のリンク">
-              <a href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">R-524のX ↗</a>
-              <a href="https://portfolio.r524.workers.dev/" target="_blank" rel="noopener noreferrer">ポートフォリオ ↗</a>
-            </nav>
-          </div>
-        </div>
-      </section>
-
-      <section class="submit-section section-wrap" id="submit" aria-labelledby="submit-title">
-        <div class="submit-card">
-          <div class="submit-copy">
-            <h2 id="submit-title">あなたの524も、見せて！</h2>
-            <p>524の作品をつくったら、作者のR-524にDMしてね。Xの公開ポストのリンクだけでOK！</p>
-            <p class="submit-small">載せた作品を下げたいときも、DMでひとことください</p>
-          </div>
-          <a class="button button-primary submit-contact-link" href="https://x.com/524_party" target="_blank" rel="noopener noreferrer">作者にといあわせる <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>

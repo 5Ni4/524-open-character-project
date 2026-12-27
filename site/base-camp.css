@@ -4,7 +4,7 @@
   font-weight: 900;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/album/zen-maru-900.woff2?v=20261227") format("woff2");
+  src: url("/assets/album/zen-maru-900.woff2?v=home-20261227") format("woff2");
 }
 .camp {
   --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
@@ -36,7 +36,18 @@
   width: min(var(--max), 100% - var(--gutter) * 2);
   margin-inline: auto;
 }
-.camp .camp-header { align-items: center; min-height: 88px; gap: 18px; }
+/* Keep the five destinations handy even deep in the gallery. */
+html { scroll-padding-top: 88px; }
+.camp .camp-header { position: sticky; top: 0; align-items: center; min-height: 88px; gap: 18px; }
+.camp .camp-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--weather-paper, var(--paper));
+  box-shadow: 0 0 0 100vmax var(--weather-paper, var(--paper));
+  clip-path: inset(0 -100vmax);
+}
 .camp .brand { color: #15576a; gap: 0; }
 .camp .brand-icon { height: 46px; width: 46px; border: none; border-radius: 45% 52% 47% 52%; }
 .camp .brand-name {
@@ -47,8 +58,9 @@
 }
 .camp .brand-name span { margin: 0 1px 0 2px; font-size: .75em; }
 .camp .brand-lettering { display: block; width: 111px; height: auto; }
-.camp .main-nav { gap: clamp(18px,3.3vw,50px); font: 900 16px/1.35 var(--display); }
-.camp .main-nav a { position: relative; min-height: 44px; text-decoration: none; }
+.camp .main-nav { flex-wrap: nowrap; gap: clamp(16px, 2.85vw, 42px); font: 900 clamp(16px, 1.42vw, 18px)/1.35 var(--display); }
+.camp .main-nav a { position: relative; isolation: isolate; justify-content: center; min-height: 44px; text-decoration: none; }
+.camp .main-nav a[aria-current] { color: var(--cyan-dark); text-decoration: none; }
 .camp .main-nav a::after {
   content: "";
   position: absolute;
@@ -139,18 +151,23 @@
 .camp .footer-brand { font-size: 14px; }
 .camp .footer-brand .brand-icon { width: 36px; height: 36px; }
 .camp .site-footer a:not(.button):hover { text-decoration: underline; }
-@media (max-width: 890px) {
+@media (max-width: 940px) {
+  html { scroll-padding-top: 78px; }
   .camp .camp-header { min-height: 78px; }
-  .camp .main-nav { gap: 18px; font-size: 15px; }
+  .camp .main-nav { gap: 2vw; font-size: 15px; }
   .camp .brand-name { font-size: 25px; }
   .camp .brand-lettering { width: 96px; }
   .camp .brand-icon { width: 41px; height: 41px; }
   .camp .main-nav .weather-cycle:not([hidden]) { min-width: 78px; padding-inline: 8px; }
 }
-@media (max-width: 740px) {
+@media (max-width: 790px) {
+  /* The logo and weather scroll away, leaving just the navigation row. */
+  html { scroll-padding-top: 54px; }
   .camp { --gutter: clamp(16px, 4.5vw, 30px); }
-  .camp .camp-header { padding-block: 13px 5px; flex-direction: column; align-items: flex-start; gap: 5px; }
-  .camp .main-nav { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 6px; font-size: 15px; }
+  .camp .camp-header { top: -54px; padding-block: 13px 5px; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .camp .camp-header:has(.brand:focus-visible, .weather-cycle:focus-visible) { top: 0; }
+  .camp .main-nav { width: 100%; justify-content: space-between; gap: 4px; font-size: clamp(13px, 4.1vw, 16px); }
+  .camp .main-nav a { min-width: 44px; }
   .camp .main-nav .weather-cycle:not([hidden]) { position: absolute; top: 12px; right: 0; min-width: 84px; min-height: 40px; }
   .camp .main-nav .weather-cycle img { width: 25px; height: 25px; }
   .camp .site-footer { flex-wrap: wrap; }
@@ -161,8 +178,11 @@
 @media (max-width: 360px) {
   .camp .brand-name { font-size: 23px; margin-left: 6px; }
   .camp .brand-lettering { width: 86px; }
-  .camp .main-nav { font-size: 14px; }
   .camp .site-footer { gap: 14px; }
+}
+@media (max-height: 450px) {
+  html { scroll-padding-top: 0; }
+  .camp .camp-header { position: relative; top: 0; }
 }
 
 .camp.interior :is(h1, h2) { font-family: inherit; }
