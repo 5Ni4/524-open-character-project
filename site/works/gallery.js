@@ -59,11 +59,13 @@
     if (!match || lookup.has(match[2])) return;
     const [, handle, id] = match;
     const record = cms ? { title: input.title, creator_name: input.creator_name, comment: input.comment } : input;
-    const day = new Date(Number(BigInt(id) >> 22n) + 1288834974657 + 9 * 3600000).toISOString().slice(0, 10);
+    const localTime = new Date(Number(BigInt(id) >> 22n) + 1288834974657 + 9 * 3600000).toISOString();
+    const day = localTime.slice(0, 10);
     const media = record.media || [];
     const category = CATEGORIES.includes(input.category) ? input.category : (Object.hasOwn(ALIASES, input.category) ? ALIASES[input.category] : "その他");
     const item = {
-      ...record, id, handle, category, day, month: day.slice(0, 7), media, connections: [], relatedWorks: [],
+      ...record, id, handle, category, day, month: day.slice(0, 7), time: localTime.slice(11, 19),
+      media, connections: [], relatedWorks: [],
       title: String(record.title || "524の作品"), url: "https://x.com/" + handle + "/status/" + id,
       series: record.series || [], tags: record.tags || [], author: AUTHOR.has(handle.toLowerCase()),
       motion: media.some(kind => kind === "video" || kind === "gif"),
@@ -86,7 +88,17 @@
   function indexWorks() {
     all = [...lookup.values()].sort((a, b) => b.id.length - a.id.length || b.id.localeCompare(a.id));
     seriesMap.clear();
+    // Two posts from the same account can fall in the same minute.
+    const byMinute = new Map();
     for (const item of all) {
+      item.clock = item.time.slice(0, 5);
+      const key = item.handle + "/" + item.day + "/" + item.clock;
+      const previous = byMinute.get(key);
+      if (previous) {
+        previous.clock = previous.time;
+        item.clock = item.time;
+      }
+      byMinute.set(key, item);
       item.connections.length = 0;
       item.relatedWorks.length = 0;
       for (const name of item.series) {
@@ -244,8 +256,8 @@
   }
 
 
-  // Show the original X post, including its attribution and media controls. If the post
-  // cannot be embedded the caption and source link continue to work on their own.
+  // The archive description helps with search. Show it as a fallback only
+  // when the original post cannot be shown, never as the creator's title.
   let widgetApi;
   function widgets() {
     if (window.twttr?.widgets?.createTweet) return Promise.resolve(window.twttr.widgets);
@@ -299,19 +311,22 @@
     if (!box.isConnected) return;
     box.classList.add("unavailable");
     const message = box.querySelector(".embed-message");
-    if (message) message.textContent = "Xの投稿を表示できませんでした";
+    if (message) {
+      message.before(node("p", "post-description", item.title));
+      message.textContent = "Xの投稿を表示できませんでした";
+    }
     box.setAttribute("aria-busy", "false");
   }
 
   const jobs = new Map();
-  let inFlight = 0;
+  const inFlight = new Set();
   function pump() {
-    while (inFlight < 4 && jobs.size) {
+    while (inFlight.size < 4 && jobs.size) {
       const [box, item] = jobs.entries().next().value;
       jobs.delete(box);
       if (!box.isConnected) continue;
-      inFlight++;
-      embed(box, item).finally(() => { inFlight--; pump(); });
+      inFlight.add(box);
+      embed(box, item).finally(() => { inFlight.delete(box); pump(); });
     }
   }
   const visible = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
@@ -350,6 +365,7 @@
       fallback.append(node("span", "embed-message", "Xの投稿を読み込み中…"));
     } else {
       box.classList.add("source-only");
+      fallback.append(node("p", "post-description", item.title));
       fallback.append(node("span", "embed-message", "この投稿はXでご覧ください"));
     }
     fallback.append(external("Xで見る", item.url, "source-button"));
@@ -368,6 +384,7 @@
         const updated = preview(item);
         visible?.unobserve(box);
         jobs.delete(box);
+        inFlight.delete(box);
         box.replaceWith(updated);
         if (dialog.contains(updated)) embed(updated, item);
         else if (visible) visible.observe(updated);
@@ -400,15 +417,12 @@
     if (mediaLabel(item)) meta.append(node("span", "entry-label", mediaLabel(item)));
     const time = node("time", "", dateLabel(item.day));
     time.dateTime = item.day;
-    meta.append(time);
-    const heading = node("h3");
-    const link = node("a", "", item.title);
-    link.href = pathFor({ ...state, post: item.id });
-    link.dataset.open = item.id;
-    heading.append(link);
+    const identity = "@" + item.handle + " の " + dateLabel(item.day) + " " + item.clock + " の投稿";
+    article.setAttribute("aria-label", identity);
     const poster = makeButton("@" + item.handle, "entry-poster", () => setFilters({ by: item.handle }, true, true));
     poster.setAttribute("aria-label", "@" + item.handle + "の投稿で絞り込む");
-    caption.append(meta, heading, poster);
+    meta.append(poster, time);
+    caption.append(meta);
     if (item.credit) caption.append(credit(item));
     if (state.tag === "related") {
       const tag = item.tags.find(t => RULE_VARIANTS.includes(normalize(t)));
@@ -419,9 +433,9 @@
       item.relatedWorks.length ? "関連作品を見る" :
       item.series.some(name => seriesMap.get(name).length > 1) ? "シリーズを見る" : "詳しく見る";
     const detail = node("a", "entry-more", label);
-    detail.href = link.href;
+    detail.href = pathFor({ ...state, post: item.id });
     detail.dataset.open = item.id;
-    detail.setAttribute("aria-label", item.title + " の" + label);
+    detail.setAttribute("aria-label", label + "（" + identity + "）");
     const arrow = node("span", "chevron");
     arrow.setAttribute("aria-hidden", "true");
     detail.append(arrow);
@@ -434,6 +448,9 @@
     const start = (state.page - 1) * PAGE_SIZE;
     const items = results.slice(start, start + PAGE_SIZE);
     jobs.clear();
+    // A removed widget can take its entire timeout to settle. Don't block
+    // the next page on frames that are no longer on screen.
+    inFlight.clear();
     visible?.disconnect();
     resize?.disconnect();
     grid.setAttribute("aria-busy", "true");
@@ -503,11 +520,11 @@
     kind.append(node("span", "entry-kind", item.category));
     if (item.stage || item.edition) kind.append(node("span", "entry-label", item.stage || item.edition));
     if (mediaLabel(item)) kind.append(node("span", "entry-label", mediaLabel(item)));
-    const title = node("h2", "", item.title);
-    title.id = "post-title";
-    const infoLine = node("div", "by-line");
-    infoLine.append(external("@" + item.handle, "https://x.com/" + item.handle), node("span", "", dateLabel(item.day)));
-    info.append(kind, title, infoLine);
+    const infoLine = node("h2", "by-line");
+    infoLine.id = "post-title";
+    infoLine.append(external("@" + item.handle, "https://x.com/" + item.handle),
+      node("span", "", dateLabel(item.day) + " " + item.clock));
+    info.append(kind, infoLine);
     if (item.credit) info.append(credit(item));
     const source = external("Xで元の投稿を見る", item.url, "button button-primary");
     info.append(source);
@@ -532,14 +549,16 @@
         const link = node("a", "connection");
         link.href = pathFor({ post: other.id });
         link.dataset.open = other.id;
-        link.append(node("span", "", label + "　@" + other.handle), node("strong", "", other.title));
+        const when = dateLabel(other.day) + " " + other.clock;
+        link.append(node("span", "", [label, when, other.category].filter(Boolean).join("　")),
+          node("strong", "", "@" + other.handle));
         li.append(link);
         list.append(li);
       }
       panel.append(node("h3", "", heading), list);
     }
     moreWorks("引用・返信でつながる投稿", item.connections);
-    moreWorks("関連作品", item.relatedWorks.map(other => ({ item: other, label: dateLabel(other.day) })));
+    moreWorks("関連作品", item.relatedWorks.map(item => ({ item })));
     if (item.tag_sources?.length) {
       const via = node("div", "tag-sources");
       for (const url of item.tag_sources) {
