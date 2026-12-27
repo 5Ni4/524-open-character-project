@@ -74,7 +74,7 @@
     item.tag = item.tags.includes(RULE);
     item.tagGroup = item.tags.some(t => RULE_VARIANTS.includes(normalize(t))) || Boolean(item.tag_sources?.length);
     item.find = normalize([item.title, item.also, "@" + handle, item.creator_name, item.credit,
-      item.comment, item.day, item.category, item.legacy_category, item.stage, item.edition,
+      item.comment, item.preview_alt, item.day, item.category, item.legacy_category, item.stage, item.edition,
       item.author ? "R-524 524_party" : "", item.motion ? "動画" : "", item.photo ? "画像" : "",
       item.category === "3Dプリント" ? "3Dプリンター 3Dプリンタ 立体" : "",
       item.category === "カレンダー" ? "暦 スタンプカード" : "",
@@ -143,6 +143,8 @@
     if (!["photo", "video", "multiple"].includes(query.media)) query.media = "";
     if (!months.has(query.month)) query.month = "";
     if (!people.has(query.by)) query.by = "";
+    // Keep bookmarks from the former two-piece series working.
+    if (query.series === "パンのベッド") query.series = "おやすみ524";
     if (!seriesMap.has(query.series)) query.series = "";
     if (query.order !== "old") query.order = "new";
     if (!["1", "related"].includes(query.tag)) query.tag = "";
@@ -249,6 +251,11 @@
     if (active.length || state.q) {
       summary.append(makeButton("条件をクリア", "clear-all", () => setFilters({ ...defaults, collection: state.collection })));
     }
+    if (state.series === "おやすみ524") {
+      const album = node("a", "clear-all", "作品集を見る");
+      album.href = "/works/oyasumi-524/";
+      summary.append(album);
+    }
     summary.hidden = !summary.childElementCount;
     $("album-count").tabIndex = -1;
     $("album-count").replaceChildren(node("strong", "", results.length.toLocaleString("ja")), document.createTextNode(" 件"));
@@ -312,7 +319,7 @@
     box.classList.add("unavailable");
     const message = box.querySelector(".embed-message");
     if (message) {
-      message.before(node("p", "post-description", item.title));
+      if (!box.querySelector(".embed-default img")) message.before(node("p", "post-description", item.title));
       message.textContent = "Xの投稿を表示できませんでした";
     }
     box.setAttribute("aria-busy", "false");
@@ -528,8 +535,8 @@
     if (item.credit) info.append(credit(item));
     const source = external("Xで元の投稿を見る", item.url, "button button-primary");
     info.append(source);
-    if (item.gallery_path === "/works/bread-beds/") {
-      const groupLink = node("a", "read-series", "パンのベッドの作品集");
+    if (item.gallery_path === "/works/oyasumi-524/") {
+      const groupLink = node("a", "read-series", "「おやすみ524」の作品集を見る");
       groupLink.href = item.gallery_path;
       info.append(groupLink);
     }

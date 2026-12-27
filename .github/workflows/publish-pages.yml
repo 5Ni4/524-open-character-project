@@ -42,6 +42,7 @@ jobs:
           set -euo pipefail
           node --check site/app.js
           node --check site/works/gallery.js
+          node --check site/works/oyasumi-524/viewer.js
           node --check site/analytics.js
           node --check site/news.js
           node --check site/weather.js
@@ -134,12 +135,24 @@ jobs:
           series_paths = re.findall(r'href="(/works/[a-z0-9-]+/)"', author_series)
           series_images = re.findall(r'src="(/assets/[^"]+)"', author_series)
           assert len(series_paths) == len(series_images) == len(set(series_paths))
-          required_series = {'/works/proverbs/', '/works/524-hamuzu/', '/works/bread-beds/', '/works/3d-models/', '/works/codex-pets/'}
+          required_series = {'/works/proverbs/', '/works/524-hamuzu/', '/works/oyasumi-524/', '/works/3d-models/', '/works/codex-pets/'}
           assert required_series <= set(series_paths)
           assert all(pathlib.Path('site' + url + 'index.html').is_file() for url in series_paths)
           for url in series_images:
               assert pathlib.Path('site' + url).is_file(), url
           print(f'Validated {len(series_paths)} author series links and covers.')
+
+          oyasumi = pathlib.Path('site/works/oyasumi-524/index.html').read_text()
+          originals = re.findall(r'class="painting" href="([^"]+)" data-large="([^"]+)"', oyasumi)
+          series = {w['post_url']: w for w in works if 'おやすみ524' in w.get('series', [])}
+          assert originals and len(originals) == len(set(src for _, src in originals))
+          assert len(originals) == len(set(url for url, _ in originals))
+          for url, src in originals:
+              assert url in series and series[url]['gallery_path'] == '/works/oyasumi-524/', url
+              assert src.startswith('/assets/oyasumi-524/') and pathlib.Path('site' + src).is_file(), src
+          assert all('パンのベッド' not in w.get('series', []) for w in works)
+          assert re.search(r'^/works/bread-beds/\s+/works/oyasumi-524/\s+301$', pathlib.Path('site/_redirects').read_text(), re.M)
+          print(f'Validated {len(originals)} illustrations and their original posts.')
 
           class WallpaperAssets(HTMLParser):
               def __init__(self):
@@ -238,7 +251,17 @@ jobs:
             ['/works/gallery.css', 'site/works/gallery.css'],
             ['/works/gallery.js', 'site/works/gallery.js'],
             ['/works/3d-models/', 'site/works/3d-models/index.html'],
-            ['/works/bread-beds/', 'site/works/bread-beds/index.html'],
+            ['/works/oyasumi-524/', 'site/works/oyasumi-524/index.html'],
+            ['/works/bread-beds/', 'site/works/oyasumi-524/index.html'],
+            ['/works/oyasumi-524/oyasumi.css', 'site/works/oyasumi-524/oyasumi.css'],
+            ['/works/oyasumi-524/viewer.js', 'site/works/oyasumi-524/viewer.js'],
+            ...fs.readdirSync('site/assets/oyasumi-524').map(name => [
+              '/assets/oyasumi-524/' + name, 'site/assets/oyasumi-524/' + name,
+            ]),
+            ...fs.readdirSync('site/assets/work-previews/oyasumi-524').map(name => [
+              '/assets/work-previews/oyasumi-524/' + name, 'site/assets/work-previews/oyasumi-524/' + name,
+            ]),
+            ['/assets/work-previews/croissant-bed.webp', 'site/assets/work-previews/croissant-bed.webp'],
             ['/works/codex-pets/', 'site/works/codex-pets/index.html'],
             ['/works/author-works.css', 'site/works/author-works.css'],
             ['/assets/models/large-color.webp', 'site/assets/models/large-color.webp'],
@@ -293,6 +316,9 @@ jobs:
                 const response = await fetch(`${origin}${path}`, { signal: AbortSignal.timeout(15000) });
                 const data = await response.json();
                 if (!response.ok || !Array.isArray(data.contents)) throw new Error(`${path} is unavailable.`);
+                if (path === '/api/news' && !data.contents.some(entry => entry.id === 'oyasumi-524' && entry.link === '/works/oyasumi-524/')) {
+                  throw new Error('The Oyasumi 524 announcement is missing from the news archive.');
+                }
                 if (path === '/api/news' && !data.contents.some(entry => entry.id === 'gallery-524' && entry.link === '/works/')) {
                   throw new Error('The gallery announcement is missing from the news archive.');
                 }
