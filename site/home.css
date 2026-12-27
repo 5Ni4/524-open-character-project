@@ -168,34 +168,23 @@
 }
 .daily-art::before { content: ""; inset: -2.25%; background: white; }
 .daily-picture { overflow: hidden; }
-.daily-picture img, .daily-art svg { display: block; position: absolute; width: 100%; height: auto; }
-.daily-art svg { inset: 0; pointer-events: none; }
-
-#wallpapers img {
-  width: 114%; height: 114%; left: 0; top: -8%;
-  object-fit: cover; object-position: left;
+/* Leave the heart, star and curled corner inside the scalloped paper cut. */
+.daily-picture img {
+  display: block;
+  position: absolute;
+  width: var(--art-size, 100%);
+  height: auto;
+  inset: calc((100% - var(--art-size, 100%)) / 2);
+  --feather: transparent, #000 5%, #000 95%, transparent;
+  mask-image: linear-gradient(to right, var(--feather)), linear-gradient(var(--feather));
+  mask-composite: intersect;
 }
-#stickers .daily-picture {
-  background:
-    repeating-linear-gradient(90deg, #ffffff42 0 5%, transparent 5% 10%),
-    repeating-linear-gradient(0deg, #ffffff42 0 5%, transparent 5% 10%), #ffb69f;
-}
-#stickers img { width: 80%; left: 10%; top: 10%; transform: rotate(-3deg); }
-#extras .daily-picture { background: #39bad7; }
-#extras img { width: 78%; left: 11%; top: 13%; transform: rotate(4deg); }
-#pets .daily-picture {
-  background: radial-gradient(#fff9 19%, transparent 24%) center / 10% 10%, #e2cefa;
-}
-#pets .daily-picture::before {
-  content: ""; position: absolute; top: 81%; left: 35%; width: 30%; height: 5%;
-  background: #bda5de; border-radius: 50%;
-}
-/* The rabbit's visible center lies 140px down a 208px transparent sprite. */
-#pets img {
-  width: 85%; left: 7.5%; top: 49%;
-  transform-origin: 50% 67.3%;
-  transform: translateY(-67.3%) rotate(5deg);
-}
+#wallpapers .daily-picture { --art-size: 89%; background: #63e0a5; }
+#stickers .daily-picture { --art-size: 84%; background: #fd8e81; }
+#extras .daily-picture { --art-size: 93%; background: #29c9d9; }
+/* Keep the large cloud flush with the lower right edge. */
+#extras img { inset: auto 0 0 auto; mask-image: none; }
+#pets .daily-picture { --art-size: 90%; background: #bba3f2; }
 .daily-grid h3 { margin: 16px 0 3px; font: 900 clamp(15px, 1.5vw, 21px)/1.55 var(--display); }
 .daily-grid .chevron { vertical-align: .06em; margin-left: .48em; color: var(--accent); font-size: .83em; }
 @media (prefers-reduced-motion: no-preference) {
