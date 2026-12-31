@@ -8,7 +8,7 @@ for (const file of ["site/app.js", "site/works/posts.js"]) {
   vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
 }
 const { items, pickCommunity } = vm.runInContext("GalleryPosts", context);
-const eligible = [...items.values()].filter(item => !/^(524_party|r5ni4)$/i.test(item.handle) && !item.link_only);
+const eligible = [...items.values()].filter(item => !/^(524party|524_party|r5ni4)$/i.test(item.handle) && !item.link_only);
 const homepage = fs.readFileSync("site/index.html", "utf8");
 const previews = [...homepage.matchAll(/class="pick" href="\/works\/\?post=(\d+)"[^>]*>\s*<div class="pick-print"><img [^>]*src="([^"]+)"/g)];
 assert.equal(previews.length, 3);
