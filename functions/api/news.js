@@ -36,13 +36,17 @@ function forPublication(item) {
       item.title = "XのIDを @524_party に変更";
     }
     if (item.body?.includes("twitter-tweet")) {
-      item.body = '<p><a href="https://x.com/nukonuko/status/2121873802732970414">ぬこぬこさん</a>のひと言をきっかけに、<a href="https://x.com/Sagasa8045/status/2121899423861231928">さがさん</a>が新しいIDを募ってくれました。<br>提案や<a href="https://x.com/524_party/status/2123798717539164249">投票</a>で参加してくださったみなさん、ありがとうございました！</p><p><a href="https://x.com/524_party">@524_party をXで見る</a></p>';
+      item.body = '<p><a href="https://x.com/nukonuko/status/2121873802732970414">ぬこぬこさん</a>のひと言をきっかけに、<a href="https://x.com/Sagasa8045/status/2121899423861231928">さがさん</a>が新しいIDを募ってくれました。<br>提案や<a href="https://x.com/524party/status/2123798717539164249">投票</a>で参加してくださったみなさん、ありがとうございました！</p><p><a href="https://x.com/524party">@524party をXで見る</a></p>';
     }
   }
   if (item.id === "j9gm292d0") {
     if (item.title === "壁紙「ウイスキーと524」6点を追加しました") item.title = "壁紙「ウイスキーと524」6枚を追加";
     if (item.link === "/wallpapers/#whisky") item.link = "/wallpapers/whisky/";
   }
+  // Keep historical headlines and original post IDs; refresh the author's links at render time.
+  const currentAuthorLink = text => text.replace(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/(?:524_party|r5ni4)(?![\w])/gi, "https://x.com/524party");
+  if (typeof item.link === "string") item.link = currentAuthorLink(item.link);
+  if (typeof item.body === "string") item.body = currentAuthorLink(item.body).replace(/@524_party をXで見る/g, "@524party をXで見る");
   return item;
 }
 

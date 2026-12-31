@@ -65,7 +65,7 @@
     item.tagGroup = item.tags.some(t => RULE_VARIANTS.includes(normalize(t))) || Boolean(item.tag_sources?.length);
     item.find = normalize([item.title, item.also, "@" + handle, item.creator_name, item.credit,
       item.comment, item.preview_alt, item.day, item.category, item.legacy_category, item.stage, item.edition,
-      item.author ? "R-524 524_party" : "", item.motion ? "動画" : "", item.photo ? "画像" : "",
+      item.author ? "R-524 524party 524_party" : "", item.motion ? "動画" : "", item.photo ? "画像" : "",
       item.category === "3Dプリント" ? "3Dプリンター 3Dプリンタ 立体" : "",
       item.category === "カレンダー" ? "暦 スタンプカード" : "",
       item.category === "LINE" ? "LINEスタンプ 絵文字" : "", ...item.series,
@@ -191,7 +191,7 @@
     for (const card of authorCards) {
       const category = card.dataset.category.split(" ").map(k => ALIASES[k] || k);
       if (card.querySelector('a[href="/works/3d-models/"]')) category.push("モデル・アイデア", "3Dプリント");
-      const words = normalize([card.textContent, card.dataset.search, "R-524 524_party", ...category].join(" "));
+      const words = normalize([card.textContent, card.dataset.search, "R-524 524party 524_party", ...category].join(" "));
       card.hidden = !show || (state.category && !category.includes(state.category)) || !terms.every(t => words.includes(t));
       if (!card.hidden) count++;
     }

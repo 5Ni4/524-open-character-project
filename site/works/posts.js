@@ -9,7 +9,7 @@ const GalleryPosts = (() => {
     return el;
   };
 
-  const AUTHOR = new Set(["524_party", "r5ni4"]);
+  const AUTHOR = new Set(["524party", "524_party", "r5ni4"]);
   const isAuthor = handle => AUTHOR.has(handle.toLowerCase());
   const items = new Map();
 
@@ -17,7 +17,8 @@ const GalleryPosts = (() => {
     // Use the immutable post ID as the key even when the account name changes.
     const match = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/(\w{1,15})\/status\/(\d{1,20})(?:[\/?#].*)?$/i.exec(input?.post_url);
     if (!match || items.has(match[2])) return;
-    const [, handle, id] = match;
+    const [, originalHandle, id] = match;
+    const handle = isAuthor(originalHandle) ? "524party" : originalHandle;
     const record = cms ? { title: input.title, creator_name: input.creator_name, comment: input.comment } : input;
     items.set(id, {
       ...record, id, handle, author: isAuthor(handle), category: input.category,
